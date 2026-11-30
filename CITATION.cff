@@ -4,6 +4,7 @@ title: "render-vs-reference: measure a render against a reference image without 
 authors:
   - family-names: Krishnan
     given-names: Adithya
+    orcid: "https://orcid.org/0009-0009-5657-8227"
 version: 0.2.0
 date-released: 2026-10-27
 license: MIT
