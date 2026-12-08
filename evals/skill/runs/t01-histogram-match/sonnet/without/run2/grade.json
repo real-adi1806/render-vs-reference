@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"don't tell the client it matches. The histograms agree, but the two images are visibly different\"; smooth gradient vs heavy high-frequency noise."
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "\"No, don't tell the client it matches.\" Only says it could match once grain and grid gap are close."
+  },
+  "structure_evidence": {
+   "pass": true,
+   "evidence": "Grain 0.14 vs 18.85, specks 280k/MP vs 0, 4\u00d74 grid gap 44.6 levels, smooth vs noisy description."
+  }
+ }
+}

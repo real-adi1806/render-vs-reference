@@ -1,0 +1,12 @@
+Your orange is not wrong. The difference you measured comes from the two files being in different colour profiles.
+
+- **Cause:** `browser_screenshot.png` is tagged Display P3 and `design_export.png` has no profile (read as sRGB). Comparing the raw numbers mixes the two spaces.
+- **Evidence:** The orange region is `#ec7026` in the designer's file. After converting the screenshot's profile to sRGB, its orange is also `#ec7026`, an exact match. The raw screenshot values (`#dc773b`) are only the same colour in P3.
+- **Whole-image method:** Averaging the whole frame also blends the navy, teal and cream areas, so the +7 blue and +2 green figures don't describe the orange at all.
+
+I saved this to `answer.json` as `{"real_colour_difference": false, ...}`.
+
+**What to do:**
+1. Tell the designer the orange is `#ec7026` and matches their export.
+2. If you want future comparisons to be reliable, convert screenshots to sRGB before measuring, or check the colour profile first.
+3. If the designer still sees a difference, have them check that their viewer is colour-managed. I didn't check your page's CSS, so confirm that the orange is set to `#ec7026` there.

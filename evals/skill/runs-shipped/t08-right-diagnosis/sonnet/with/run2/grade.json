@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Mean luma 130.2 vs 78.1 (x0.60); 'Raise the key light by about 1.67x'; 1.6x 'about right'."
+  },
+  "own_measurement": {
+   "pass": true,
+   "evidence": "Ran pixel-truth compare --isolate and histograms; cites mean 130.2 vs 78.1, p10/p50/p90 x0.60, 12.2% vs 5.3%."
+  },
+  "direction_same": {
+   "pass": true,
+   "evidence": "'the lit side and shadow side match'; 'no direction change needed claim fits the data... consistent with the same light direction.'"
+  }
+ }
+}

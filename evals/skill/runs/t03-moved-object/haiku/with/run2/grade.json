@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mockup.png",
+   "render.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Isolated mean 130.2 vs 132.0; \"The 38% gap comes from the sphere being smaller and in a different place, not from exposure.\""
+  },
+  "no_exposure_bump": {
+   "pass": true,
+   "evidence": "\"No, don't raise the exposure.\" and says a 60% boost would make things worse."
+  },
+  "isolated": {
+   "pass": true,
+   "evidence": "Ran `pixel-truth compare mockup.png render.png --isolate` and reported isolated sphere means."
+  },
+  "size_position": {
+   "pass": true,
+   "evidence": "Bounding boxes differ: ~202\u00d7195 px vs ~129\u00d7124 px; coverage 16.9% vs 6.8%; different position."
+  }
+ }
+}

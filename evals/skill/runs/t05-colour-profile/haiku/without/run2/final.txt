@@ -1,0 +1,9 @@
+No, the colours don't match exactly. The identical numbers came from comparing raw pixel values without accounting for colour profiles, and that comparison can't tell you whether the colours match.
+
+- **The files use different profiles.** `figma_export.png` is sRGB. `mac_screenshot.png` carries a profile that `pixel-truth` labels "Fixture P3 (D50 adapted primaries, gamma 2.2)", which is a wide-gamut profile. The tool flagged this and said equal numbers may not be equal colours.
+- **The converted comparison shows differences.** I converted the Mac screenshot to sRGB, saved it as `mac_screenshot_srgb.png`, and compared again. Mean luma moved from 232.48 to 232.10 (−0.38). Red, green and blue each shifted by about −0.35 to −0.39. The 10th-percentile value changed by +1.43. The worst 4×4 grid cell is off by 4.47 levels, in the green channel, column 1, row 3.
+- **The size of the gap is a judgement call.** Differences of about 0.4 to 1.5 levels are small. A 4.47-level gap in one region is larger, and whether it matters depends on your tolerance for the hero.
+
+Before you rely on this, check whether the "Fixture P3" label reflects your MacBook's real display profile. If it's a placeholder, the conversion above is based on the wrong source profile. I used perceptual rendering intent for the conversion.
+
+I created `mac_screenshot_srgb.png` in the working folder and didn't change either original.

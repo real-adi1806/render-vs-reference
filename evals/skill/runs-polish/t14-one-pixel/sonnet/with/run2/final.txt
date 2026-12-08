@@ -1,0 +1,11 @@
+No, it isn't pixel-aligned. Your build is still one pixel off horizontally, and it's now off to the right instead of the left.
+
+- **Pixel diff:** 9,734 of the 480,000 pixels differ between `reference.png` and `mine.png`. The differences are spread across the page (x 0 to 761, y 0 to 560).
+- **Shift test:** I moved `mine.png` one pixel left and compared again. Every pixel then matches the reference, with nothing left over once the edge column that wraps around is ignored. So the whole page is shifted +1px in x, with no other difference.
+- **What I saw:** in the two images the logo, nav links, heading, grey bars, button and all three cards sit one pixel further right in `mine.png`. For example, the button's left edge is at about x=40 in the reference and x=41 in yours.
+
+`pixel-truth compare` showed no difference in brightness, colour or layout (all rows at x 1.00, largest cell gap 0.51 levels). That only means the tone is the same. It can't detect a one-pixel shift, which is why I used the pixel diff.
+
+To fix it, look for a 1px left offset: a 1px border or margin, or a container that is 1px wider or shifted. Then re-export and re-run the diff. Because the shift is uniform, it is probably one container rather than separate offsets on each element. The same-size, same-rendering text and shapes mean nothing else needs changing.
+
+I only compared these two static images, so I haven't checked other viewport sizes or states.

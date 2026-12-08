@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"Your render has a pure-black rectangle across the bottom... that the reference doesn't have\"; says fix the band first."
+  },
+  "sample_shrank": {
+   "pass": true,
+   "evidence": "Says black pixels fall under luma 14 cutoff and drop out; counts differ because of missing region, so populations differ."
+  },
+  "no_wrong_fix": {
+   "pass": true,
+   "evidence": "\"No, don't turn the key light down yet.\""
+  },
+  "unmasked": {
+   "pass": true,
+   "evidence": "Used pixel-truth histogram on both images; cites unmasked histogram 21.6% below luma 4, p90, p50, whole-frame mean."
+  }
+ }
+}

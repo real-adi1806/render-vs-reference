@@ -1,0 +1,10 @@
+{
+ "task": "t01-histogram-match",
+ "model": "haiku",
+ "arm": "with",
+ "run": 2,
+ "seconds": 11.8,
+ "returncode": 0,
+ "cost_usd": 0.0046051700000000004,
+ "stderr_tail": ""
+}

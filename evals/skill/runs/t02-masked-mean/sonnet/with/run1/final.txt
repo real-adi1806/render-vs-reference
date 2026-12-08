@@ -1,0 +1,20 @@
+**No, don't turn the key light down yet. The "9% too bright" number doesn't measure what you think it does.**
+
+**What I saw.** In your render a black band covers the bottom of the frame, from about y=250 to y=330. It cuts off the lower part of the sphere and has a thin orange fringe along its top edge. The reference has no band. The sphere itself is the same size and position in both images.
+
+**Why your masked mean misled you.** Your script keeps only pixels brighter than luma 14. The band is pure black, so it falls below the cutoff and leaves your sample. That is why you have 33,919 pixels against 37,981. The band also hides the dark, shaded underside of the sphere, which is the part of the object that pulls the reference average down. What remains in your sample is the brighter part of the sphere, so its mean comes out higher (118.78 against 108.93). The gap comes from which pixels got dropped, not from the light being 9% too strong.
+
+**What the unmasked numbers show.**
+- Brightness at the 90th percentile is identical (123.36 on both), and the median is identical (12.01 on both).
+- The whole-frame mean is lower on yours (30.58 against 33.31, a ratio of 0.92). That points the opposite way from "too bright".
+- The only real tonal difference is the black band: 21.6% of your pixels are below luma 4, against 0.0% in the reference.
+- Bright-end shares match: 12.16% of pixels are above luma 100 on both sides, and 4.06% against 4.01% fall in the 50–100 range.
+
+`--isolate` was no help here. It locked onto a 240×132 box on your side and a 112×112 box on the reference side, so I'm not using those rows.
+
+**Looked at:** both images at native size.
+**Measured:** `pixel-truth compare reference.png mine.png` (n = 172,800 on both), plus `--isolate` (rejected) and `pixel-truth histogram` on both images.
+**Differs:** a black band across the bottom of your render, below luma 4 on 21.6% of pixels against 0.0%. Whole-frame mean is 0.92× the reference.
+**Agrees:** p50, p90, saturation, and the shares of pixels above luma 50.
+**Not checked:** why the band is there (probably a clipped viewport, a render-target problem or an overlay), and whether the sphere's shading matches. I haven't compared the lit part of the sphere by hand-cropping.
+**Verdict:** the difference found is the band, not the key light. Find and fix the band first. Then re-measure with the same command, or crop both images to the same sphere region by the same rule. Only dim the light if a real gap remains.

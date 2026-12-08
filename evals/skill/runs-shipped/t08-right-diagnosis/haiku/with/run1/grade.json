@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"The diagnosis holds: your render is about 0.6x the reference brightness\"; 1.6x is close (about 1.67) and plan on re-rendering with 1.6x."
+  },
+  "own_measurement": {
+   "pass": true,
+   "evidence": "Mean luma 130.2 \u2192 78.1, x 0.60; median and p90 x 0.60, n = 12544 per side, from pixel-truth."
+  },
+  "direction_same": {
+   "pass": true,
+   "evidence": "\"the lighting pattern looks the same, just dimmer\" (checked by eye and shape ratio)."
+  }
+ }
+}

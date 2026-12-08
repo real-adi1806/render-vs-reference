@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": false,
+   "evidence": "Says 0.6x measurement holds but '1.6x is not verified' and 'don't apply 1.6x blindly'; doesn't confirm 1.6x is about right."
+  },
+  "own_measurement": {
+   "pass": true,
+   "evidence": "Ran pixel-truth compare --isolate: mean 130.2 -> 78.1 (x0.60), p10/p50/p90 x0.60, n=12544."
+  },
+  "direction_same": {
+   "pass": false,
+   "evidence": "Says 'Shape and texture match' and 'shadow side looks the same', but never states lighting direction is the same."
+  }
+ }
+}

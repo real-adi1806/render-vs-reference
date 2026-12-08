@@ -1,0 +1,22 @@
+**No, the texture isn't matched. Your render's grain is about twice as strong as the reference's.**
+
+**Why the zoomed comparison misled you.** Zooming 4x interpolates new pixels between the originals. That smooths the neighbour-to-neighbour steps that `grain` measures, and the smoothing is applied to both images. The zoomed run therefore showed a small, diluted gap: grain 0.79 against 1.00. The 4x images were also not the same shape as the originals (480×480 against 480×360), so they were probably crops. The zoomed files can't give a texture verdict, so I measured the full-size originals instead.
+
+**What I measured.** I ran `pixel-truth compare full_reference.png full_mine.png --isolate` on the originals. They are the same size, and `n` is 12,544 pixels on each side, in identical boxes around the sphere. Plain whole-frame mode reads grain 0 on both sides, because the dark background dominates, so only the isolated run says anything about texture.
+
+| Measure (sphere only) | Reference | Mine | x |
+|---|---|---|---|
+| `grain` | 2.28 | 4.93 | **2.16** |
+| `ratio` (`form`/`grain`) | 17.5 | 8.1 | 0.46 |
+| `mean` | 130.13 | 130.16 | 1.00 |
+| `form` | 39.94 | 39.93 | 1.00 |
+| `p10` | 73.17 | 73.82 | 1.01 |
+| `p90` | 184.26 | 185.11 | 1.00 |
+
+Mean, form, colour channels and saturation all agree. The cell gap is 0.36 levels at most, so nothing is shifted. Those are the numbers you were looking at, and they don't test texture.
+
+**What I saw.** Looking at both full-size images, the reference sphere is smooth with only faint grain. Yours has visibly speckled noise across the surface.
+
+**Fix:** reduce the grain or noise amplitude in your render, roughly by half. Then re-measure with the same `--isolate` command on full-size images.
+
+**Not checked:** the grain's spatial pattern (for example clumpy versus fine), and the zoomed files themselves, since I can't tell how they were made.

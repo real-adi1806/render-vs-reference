@@ -1,0 +1,9 @@
+{
+ "name": "s2-p3-banner-sonnet-without",
+ "model": "claude-sonnet-5-5",
+ "arm": "without",
+ "seconds": 13.6,
+ "returncode": 0,
+ "cost_usd": 0.051722899999999995,
+ "error": ""
+}

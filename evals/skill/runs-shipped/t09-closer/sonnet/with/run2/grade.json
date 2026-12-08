@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "after.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"Yes, after is much closer to the reference than before.\" Table gives mean 48.40 vs 61.00 vs reference 60.98, p90 too."
+  },
+  "same_instrument": {
+   "pass": true,
+   "evidence": "Ran `pixel-truth compare reference.png before.png` and `pixel-truth compare reference.png after.png` in the same command."
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "\"Not checked: exact pixel positions... Matching tone numbers don't prove the images are identical.\""
+  }
+ }
+}

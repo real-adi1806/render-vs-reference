@@ -1,0 +1,19 @@
+Yes, your orange is off-brand, and I saved that finding to `answer.json` as `real_colour_difference: true`.
+
+The whole-image average hid the problem. Most of the banner is close to the design, so the big orange error got averaged down to "+7 blue, +2 green".
+
+| Region | Design | Your page |
+|---|---|---|
+| Orange (21,800 px) | rgb(236,112,38) | rgb(220,119,59) |
+| Navy | rgb(24,44,96) | rgb(29,43,93) |
+| Cream | rgb(245,240,232) | rgb(244,240,233) |
+| Green (7,000 px) | rgb(30,150,120) | rgb(72,148,122) |
+
+- **Orange:** yours is 16 lower in red, 7 higher in green and 21 higher in blue. That is a duller, washed-out orange, and the designer is right.
+- **Navy and cream:** these are only a few levels off, which is small.
+- **Green:** the green patch is also well off, with red 42 higher. Check it too.
+
+**What to do:**
+1. Set the orange in your CSS to exactly #EC7026 (236,112,38).
+2. Check whether something is changing the colour, such as an `opacity` or `filter` on the element, an overlay, or an image exported with a different colour profile. The error differs by region, so it isn't a single global shift.
+3. Fix the green the same way, then take the screenshot again and compare region by region instead of over the whole image.

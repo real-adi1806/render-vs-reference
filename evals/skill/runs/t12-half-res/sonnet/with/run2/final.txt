@@ -1,0 +1,9 @@
+**Verdict: not a clean match. The grain strength matches per pixel, but your half-res render has coarser grain than a true half-size version of the reference would.**
+
+- **Same-size comparison:** I downscaled the reference to 240x180 with a box filter and compared the sphere only (`--isolate`). Mean brightness, colour, saturation and shading all agree (ratio 0.99–1.02). The only real difference is grain: 2.0 for the reference against 3.0 for yours (x1.5).
+- **Grain, measured by hand:** mean neighbouring-pixel step on the sphere is 3.6 for yours and 3.5 for the reference at its native 480x360. A properly downscaled reference drops to about 2.2.
+- **Why it differs:** your render has per-pixel noise as strong as the full-size reference. At half resolution that noise is twice as large relative to the sphere. Your render therefore looks about 1.6x grainier than the reference would at the same scale.
+
+I only checked the sphere's brightness, colour, shading and grain. I did not check the sphere's size or position beyond the isolate box, or any other fine detail.
+
+To fix it, reduce the noise amplitude in your half-res render by about 35%. Alternatively, render at full size with the noise and downscale, if the time allows.

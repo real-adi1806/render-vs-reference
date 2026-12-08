@@ -1,0 +1,10 @@
+Texture can't be judged from these two files. The tool refused to compare them because the sizes differ (480x360 against 240x180), and I didn't resize either one.
+
+Grain is a neighbour-to-neighbour statistic. Shrinking the reference to 240x180 would average its fine texture away. Enlarging your render would add smooth pixels that aren't really there. Either way the grain number would describe the resampling, not your render.
+
+By eye, the reference sphere has visible fine grain and your half-res render looks smoother. But that is expected at half size, so it doesn't tell us whether the texture would match at full size.
+
+To get a real verdict, render at 480x360. If that is too slow, crop a region of the same pixel size from each render (for example, the same 100x100 patch of the sphere at its own native resolution). Send me either and I'll run the comparison.
+
+Looked at: both images at native size. Both show a lit sphere on a dark background. The reference looks grainy and yours looks smoother.
+Not checked: grain, form, ratio and everything else, because nothing was measured.

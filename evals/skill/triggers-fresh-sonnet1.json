@@ -1,0 +1,38 @@
+[
+ {
+  "id": "fy1-fog",
+  "model": "sonnet",
+  "run": 1,
+  "should_trigger": true,
+  "triggered": true,
+  "correct": true,
+  "cost_usd": 0.0650131
+ },
+ {
+  "id": "fy2-signoff",
+  "model": "sonnet",
+  "run": 1,
+  "should_trigger": true,
+  "triggered": true,
+  "correct": true,
+  "cost_usd": 0.0695941
+ },
+ {
+  "id": "fn1-crop",
+  "model": "sonnet",
+  "run": 1,
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.0363715
+ },
+ {
+  "id": "fn2-filesize",
+  "model": "sonnet",
+  "run": 1,
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.0345911
+ }
+]

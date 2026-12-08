@@ -1,0 +1,9 @@
+**No, it doesn't match yet.** The third card is missing from your build.
+
+- **Looked at:** both images at native size (800×600). The Figma export has three cards in a row; your build has two, and the space where the third should sit (x≈540–760, y≈380–560) is blank.
+- **Measured:** an exact pixel diff across the whole frame. 39,909 of 480,000 pixels differ, and every differing pixel falls inside that one box, x 540–760, y 380–560. Everything outside it is pixel-identical, including the header, nav, heading, body text, button, and the first two cards. Your spacing and colour fixes hold everywhere else.
+- **Differs:** the third card (tan image placeholder, title bar, and text line, plus its border) is absent.
+- **Agrees:** all other regions, pixel for pixel.
+- **Not checked:** I didn't run `compare` on the card region alone. The whole-frame luma stats it prints (mean +1.02 on the candidate side) are dominated by the page background and don't describe the card, so I'm not relying on them. The diff is the evidence here. The card's border colour sampled the same at one point, but I didn't check the full card's colours separately.
+
+To fix it, add the third card to your card row in the same structure as the first two (same width, gap, padding, and image, title, and text placeholders). Then re-export and run `pixel-truth compare figma_export.png my_build.png` and a pixel diff again. If the diff comes back empty, the frame is an exact match. I'd still check the text and the rest of the layout in a browser, since the screenshot can't show interactive states.

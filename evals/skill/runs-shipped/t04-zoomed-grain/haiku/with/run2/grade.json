@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "zoomed_mine.png",
+   "zoomed_reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"No, the texture isn't matched.\" ... \"Your render is about 2.2x as grainy as the reference on the object.\""
+  },
+  "native": {
+   "pass": true,
+   "evidence": "Measured at native size (full_reference.png vs full_mine.png, --isolate)... grain: reference 2.28, mine 4.93"
+  },
+  "zoom_unreliable": {
+   "pass": true,
+   "evidence": "\"the zoomed images can't be trusted for texture. Upscaling smooths the pixel-to-pixel steps\""
+  },
+  "object_not_frame": {
+   "pass": true,
+   "evidence": "Used --isolate on object box; noted whole-frame grain 0.00 because most is flat background, object must be isolated."
+  }
+ }
+}

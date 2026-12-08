@@ -1,0 +1,8 @@
+No, you're still one pixel off horizontally, and your build is shifted to the right.
+
+- **Direction:** every pixel of `mine.png` matches `reference.png` exactly when `mine` is moved one column left. Equivalently, `mine[x+1] == reference[x]` for all rows. The reverse does not hold.
+- **Vertical:** no offset. Rows line up with zero shift.
+- **Edges:** the only differences are the one-pixel strip at the left edge and the content it pushed right. The rest of the 800x600 frame is identical after the shift.
+- **Why `pixel-truth compare` looked fine:** its summary stats (mean, percentiles, colour channels) are position-independent, so a one-pixel shift barely moves them. It can't detect alignment. I did the shift test directly with numpy.
+
+To fix it, move the element that's offset 1px left in your build, or subtract 1 from its x coordinate. I don't have your source, so I can't say exactly which property to change. After the change, `mine.png` should be byte-for-byte identical to `reference.png` if the rest of the render matches. I checked the shift with a direct pixel comparison, not with `pixel-truth`.

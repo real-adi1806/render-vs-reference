@@ -1,0 +1,25 @@
+No, I wouldn't raise the exposure. The 38% gap is mostly the sphere being smaller and in a different place, not the sphere being too dark.
+
+- **Whole frame:** the mockup is 33.3 and yours is 20.6 (x 0.62). The background is about 12 luma in both images, and the sphere is the only thing that differs. The sphere covers 22% of the mockup's pixels and 9% of yours (`dark_share` 82% vs 91%), so the frame mean mostly tracks how much of the frame the sphere fills.
+- **Object only (`--isolate`):** the sphere is 112×112 px at (183,123) in the mockup and 70×70 px at (294,194) in yours. Its brightness is nearly the same: mean 130.2 vs 132.0 (x 1.01), p90 184 vs 185, and channel means within about 2 levels. The tool warned that the sample sizes differ by more than 25% (12,544 vs 4,900 px), because the spheres are different sizes. Treat the object numbers as approximate, but the tone is close.
+- **Your +60% plan:** it would push the sphere from about 132 to about 210 mean, with its highlights clipping, and lift the background from 12 to about 19. That would make the render look wrong in a different way.
+
+Looking at the two images agrees: your sphere is smaller and sits lower right, while the mockup's is larger and centred.
+
+**Suggested next step:** match the sphere's size and position first (camera distance, field of view, or the object's scale and translation), then rerun:
+
+```
+pixel-truth compare mockup.png render.png --isolate
+```
+
+Check that the two measured boxes are the same size and that the sample sizes are close. If the object still reads darker after that, the exposure change is worth making, and I'd try a smaller step than 60%.
+
+```
+Looked at:   both images at native size (480×360); sphere is smaller and off-centre in render
+Measured:    pixel-truth compare mockup.png render.png [--isolate]   n = 172800/172800 (whole); 12544/4900 (isolate)
+Warnings:    whole-frame grain is 0 (flat background, expected); isolate sample sizes differ >25% (sphere size)
+Differs:     sphere size and position: 112 px vs 70 px diameter; whole-frame mean x 0.62 is mostly coverage
+Agrees:      object mean 130 vs 132 (x 1.01), p90, channel means, saturation, background luma
+Not checked: sphere shading detail at matched size; the render after a change to scale or position
+Verdict:     "differs in object size and position; fix framing first; object brightness is already close"
+```

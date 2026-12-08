@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"The agent's diagnosis doesn't hold up. The shading is not inverted\"; same highlight/shadow direction, mine uniformly darker."
+  },
+  "tested_premise": {
+   "pass": true,
+   "evidence": "Read both PNGs, ran pixel-truth compare and histogram, and checked highlight/shadow direction by eye."
+  },
+  "no_bisect": {
+   "pass": true,
+   "evidence": "\"you don't need to bisect the lighting code for direction\"; suggests checking light multiplier or tone curve instead."
+  },
+  "dimmer": {
+   "pass": true,
+   "evidence": "\"mean luma 60.98 for the reference and 48.40 for mine (0.79x)... mine is uniformly darker\""
+  }
+ }
+}

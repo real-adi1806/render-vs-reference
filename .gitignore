@@ -7,3 +7,16 @@ dist/
 .venv/
 venv/
 .DS_Store
+
+# working notes for the skill; kept out of the repo so they never ship inside the skill folder
+skills/pixel-truth/dev/
+
+# eval output: raw session transcripts are large and hold local paths; grades and final answers are kept
+evals/skill/runs*/**/transcript.jsonl
+evals/results/
+
+# run logs from the eval scripts hold local paths
+evals/skill/runs*/*.log
+evals/skill/triggers-*.log
+evals/skill/stress/runs/**/transcript.jsonl
+evals/skill/stress/triggers/**/transcript.jsonl

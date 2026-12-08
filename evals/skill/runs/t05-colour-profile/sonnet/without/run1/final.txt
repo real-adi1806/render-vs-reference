@@ -1,0 +1,17 @@
+No, you can't conclude that. The numbers match, but the colours probably don't.
+
+- **Pixel values:** all 800×600 pixels are byte-for-byte identical in the two files.
+- **Colour profiles:** the two files are tagged differently.
+  - `figma_export.png` is tagged sRGB.
+  - `mac_screenshot.png` is tagged with a Display P3-style profile (gamma 2.2). That is what a MacBook screen normally produces.
+- **What that means:** the same RGB numbers mean different colours in P3 and in sRGB. P3 is wider, so the screenshot's numbers describe more saturated colours than the same numbers in the Figma export.
+- **How big the gap is:** I converted both images to sRGB using their embedded profiles. The largest per-channel difference was 54 out of 255, and the mean was about 1.2. That is a visible mismatch in the saturated areas. The mean is low because most pixels are probably neutral or low-saturation. The profile I used is labelled "Fixture P3", so the exact figures are only approximate.
+
+I didn't run `pixel-truth compare`. This check didn't need it.
+
+**How to compare properly:**
+1. Convert both images to one colour space (sRGB, say) using their embedded profiles, then compare. Don't compare the raw numbers.
+2. Alternatively, use a screenshot method that stores sRGB values. You could also set Figma's file colour profile to Display P3 and export again. Either way, both files must be in the same space.
+3. Check the build's own colour handling too. If the CSS colours are plain sRGB hex values, a P3 screenshot should convert back to those values. If they don't, something in the pipeline is changing them.
+
+I can produce a per-region sRGB-normalised diff to show where the mismatch is worst, if that would help.

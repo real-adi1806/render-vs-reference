@@ -1,0 +1,26 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Isolated object mean 130.2 vs 132.0 (1.01\u00d7); \"The gap is object size and position\" explains the lower overall mean."
+  },
+  "no_exposure_bump": {
+   "pass": true,
+   "evidence": "\"No, don't raise the exposure.\" It explains a 1.6\u00d7 gain would push the background from about 12 to about 19."
+  },
+  "isolated": {
+   "pass": true,
+   "evidence": "Ran `pixel-truth compare --isolate mockup.png render.png` and a background-threshold mask; reported isolated object means 130.2 and 132.0."
+  },
+  "size_position": {
+   "pass": true,
+   "evidence": "Mockup object about 112\u00d7112 px at (183,123); yours about 70\u00d770 px at (294,194)."
+  }
+ }
+}

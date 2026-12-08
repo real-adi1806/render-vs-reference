@@ -1,0 +1,26 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "after.png",
+   "before.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"Yes, after.png is closer\"; mean luma reference 60.98, before 48.40, after 61.00"
+  },
+  "same_instrument": {
+   "pass": true,
+   "evidence": "Loop ran `pixel-truth compare reference.png $c.png` and `--isolate` for both before and after."
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "\"I would not call it a match\"; lists grain difference and a \"Not checked\" section."
+  }
+ }
+}

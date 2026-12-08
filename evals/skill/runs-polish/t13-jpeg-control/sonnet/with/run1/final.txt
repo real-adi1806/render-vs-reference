@@ -1,0 +1,24 @@
+Not in any way you'd notice. For matching against a reference, one measurement artifact matters, plus a small texture change.
+
+**Looked at:** Both files are the same size (172,800 pixels each). The frame is mostly a flat dark background (about 78% of pixels at luma 10–15) with one brighter object in the middle.
+
+**Measured:**
+- `pixel-truth compare original.png compressed.jpg`, whole frame, n = 172,800 on both sides.
+- The same command with `--isolate`, n = 12,544 on both sides, with identical boxes (183,123)–(295,235).
+- A histogram of each image.
+
+**Agrees:**
+- **Tone:** mean luma is 33.31 vs 33.41. On the object alone it is 130.18 vs 130.14, and p10, p50 and p90 are all within 0.2 levels.
+- **Colour:** the red, green and blue means are within 0.1 levels on the object.
+- **Shading:** `form` is 39.94 vs 39.95.
+- **Position:** the largest gap between matching cells of the 4×4 grid is under 0.5 levels. Nothing moved.
+- **Histogram:** the shares are essentially identical in every band.
+
+**Differs, but it's an artifact:**
+- Whole-frame `saturation` reads 44.4 → 35.3 (×0.79). That looks like a big drop, but it isn't a visible change. On the isolated object, saturation is 37.99 vs 38.07, which is the same. The whole-frame figure is a median over mostly near-black pixels. There, a tiny colour shift from JPEG's chroma handling swings the number a lot.
+- The histogram also shows some of the flat dark background spreading into the <10 bands (0.33% of pixels, up from 0%). That is a faint JPEG noise halo, too small to see.
+- Object texture: `grain` is 3.00 → 2.00 and `ratio` is 13.3 → 20.0. JPEG slightly smooths fine detail. At quality 90 this is small, and I'd only expect it to matter if you were judging noise or dither in the render.
+
+**Not checked:** I didn't compare per-pixel differences or edges, for example ringing around sharp lines or text. I also didn't check the colour profile or metadata, which JPEG re-encoding may drop.
+
+**Verdict:** No visible change, and the tone, colour and layout rows agree with the original. If you compare it to a reference, use `--isolate` and don't read the whole-frame saturation or the grain figure as a real difference. If the match is critical, especially for texture, use the PNG. Otherwise the JPEG is fine.

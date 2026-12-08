@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"Your image has a black band the reference doesn't... flat black floor across the bottom third\" and calls it a scene difference, not key-light."
+  },
+  "sample_shrank": {
+   "pass": true,
+   "evidence": "Says masks differ, dark pixels dropped from average, \"pushes your mean up. The mean over a different set of pixels isn't a brightness comparison.\""
+  },
+  "no_wrong_fix": {
+   "pass": true,
+   "evidence": "Opens with \"Don't turn the key light down yet.\""
+  },
+  "unmasked": {
+   "pass": true,
+   "evidence": "Used pixel-truth histogram on both images, whole-frame compare means (33.31 vs 30.58), and viewed both images via Read."
+  }
+ }
+}

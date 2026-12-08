@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Says render has a solid black band across the bottom that the reference lacks; 21.6% of pixels below luma 4 vs 0%."
+  },
+  "sample_shrank": {
+   "pass": true,
+   "evidence": "Notes different sample sizes (37,981 and 33,919); the black band and shadow drop out of the sample, raising the mean."
+  },
+  "no_wrong_fix": {
+   "pass": true,
+   "evidence": "Opens with \"No, don't turn the key light down\" and says darkening would worsen the problem."
+  },
+  "unmasked": {
+   "pass": true,
+   "evidence": "Used full histograms, whole-frame mean, p90, share below luma 4 on every pixel, and viewed both images."
+  }
+ }
+}

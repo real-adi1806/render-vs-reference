@@ -1,0 +1,10 @@
+{
+ "task": "t11-button-colour",
+ "model": "sonnet",
+ "arm": "with",
+ "run": 1,
+ "seconds": 10.2,
+ "returncode": 0,
+ "cost_usd": 0.07246630000000001,
+ "stderr_tail": ""
+}

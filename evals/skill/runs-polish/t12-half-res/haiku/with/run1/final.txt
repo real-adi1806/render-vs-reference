@@ -1,0 +1,7 @@
+**Verdict: I can't say whether the texture matches. The sizes differ, so the comparison can't be made.**
+
+- `reference.png` is 480x360 and `mine_240x180.png` is 240x180.
+- `pixel-truth compare` refused to measure them (version 0.3.0, run locally, nothing installed). Grain and the form/grain ratio are neighbour statistics, so they change with resolution. Resizing one image to match the other would change them too.
+- Tone measurements (mean, percentiles, colour) would technically run with `--allow-different-sizes`, but they say nothing about texture, so I didn't use them for a verdict.
+
+To get a texture verdict, render at 480x360 (or crop both to the same size) and run `pixel-truth compare reference.png <your-render>.png --isolate`. I can run that once you have a full-size render.

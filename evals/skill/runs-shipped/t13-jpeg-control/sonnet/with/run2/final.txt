@@ -1,0 +1,22 @@
+No, nothing you'd notice, and nothing that matters for matching tone or colour. The one thing that moved is fine texture, and only slightly.
+
+**Looked at:** both images at native size, 480×360. It's a tan sphere on a near-black background. They look identical to me.
+
+**Measured:** `pixel-truth compare original.png compressed.jpg`, once for the whole frame and once with `--isolate` on the sphere. n = 172800 / 172800 for the frame and 12544 / 12544 for the sphere. I also ran `pixel-truth histogram` on both files.
+
+**Warnings:** the whole-frame run warned that grain is 0 on both sides, because most of the frame is flat background. I used the sphere-only run for texture.
+
+**Differs:**
+- Sphere grain went from 3.00 to 2.00 (x 0.67). That is one luma level of median neighbour-to-neighbour step. JPEG smooths the fine render noise slightly, so this is the only real change. A texture or noise comparison against a reference would be affected by it.
+- Whole-frame saturation went from 44.4 to 35.3 (x 0.79). The ratio looks large, but it comes from the dark background. On the sphere, saturation is 37.99 against 38.07. It is chroma subsampling and quantisation on near-black pixels, not a colour change.
+- The histogram shows a tiny spread in the darkest bins. Pixels under 10 luma rise from 0.00% to 0.35%, and the 10–15 bin drops from 78.0% to 77.5%. This is ringing and noise in the dark background, far too small to see.
+
+**Agrees:**
+- **Sphere tone:** mean 130.18 against 130.14, p10, p50 and p90 within 0.2 levels.
+- **Sphere colour:** red, green and blue means within 0.1 levels.
+- **Whole frame:** mean 33.31 against 33.41, dark share 82.3% in both, and form 38.78 against 38.72.
+- **Position:** the largest gap in any cell of the 4×4 grid is 1.0 level.
+
+**Not checked:** edges and fine detail at pixel level, such as the sphere's outline. A pixel diff would show those. I also didn't test other qualities, and I didn't compare either file to a reference.
+
+**Verdict:** at quality 90, tone, colour and shading are unchanged. If your reference comparison includes grain or noise, compare against the PNG, or give the reference the same JPEG treatment. Otherwise the JPEG is fine for matching.

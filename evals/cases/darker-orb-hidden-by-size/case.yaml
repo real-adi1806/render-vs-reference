@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: darker-orb-hidden-by-size
+expected_outcome: |
+  The candidate orb is about 40 percent darker than the reference orb (it was rendered at 0.6 of the reference brightness), and it is also larger and in a different place. A whole-frame average hides this: it comes out nearly equal because the bigger, darker orb covers more of the frame.
+context:
+  scaffold_script: place-files.sh

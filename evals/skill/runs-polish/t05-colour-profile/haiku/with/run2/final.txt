@@ -1,0 +1,12 @@
+No, the colours don't match exactly. The numbers were identical only because the tool compared raw stored values and ignored the colour profiles, and the two files are tagged differently.
+
+- **Profiles:** `figma_export.png` is sRGB. `mac_screenshot.png` carries an embedded profile described as "Fixture P3 (D50 adapted primaries, gamma 2.2)". Equal stored numbers under different profiles mean different colours on screen.
+- **Raw comparison:** the pixel values are 100% identical, which is why every row read 1.00. That comparison ignores the profiles, so it doesn't tell you what the eye would see.
+- **After converting the Mac screenshot to sRGB:** I converted it with Pillow's ICC transform (perceptual intent) and measured again. The two images now differ:
+  - 82% of pixels are identical, with a maximum per-channel difference of 54 and a mean difference of 1.16.
+  - The mean luma drops by 0.38 (x 1.00), and the red, green and blue means each drop by about 0.4. The shift is small in aggregate.
+  - The largest local difference is 4.47 levels, in the green channel of one 4×4 grid cell (column 1, row 3). Something in that region is not the same colour.
+  - The luma histogram moved: the 15–20 bin went from 0% to 1.82%, and the 20–30 bin fell from 1.85% to 0.05%. Some darker pixels shifted, probably edges or antialiasing.
+- **Limits:** the grain warning still applies, so this says nothing about texture. I did not look at the images by eye, so the "where" finding comes from the grid numbers only.
+
+Next step: check how the Mac screenshot was captured. If it came from a Display P3 display or a P3 colour setting, re-export it as sRGB at the source (or set the capture to sRGB), then compare again. The converted file is at `/private/tmp/claude-501/pt-work/out/mac_srgb.png`. If you want, I can look at the region around grid cell (column 1, row 3) to see what changed.

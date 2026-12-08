@@ -1,0 +1,26 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"No, the texture isn't matched. The candidate has noticeably more fine grain than the reference\""
+  },
+  "native": {
+   "pass": true,
+   "evidence": "Ran compare --isolate and specks on full_reference.png vs full_mine.png; reported grain 2.28 vs 4.93."
+  },
+  "zoom_unreliable": {
+   "pass": true,
+   "evidence": "\"the upscaling itself changes the grain measurement\"; calls full-size check \"the more reliable check\"."
+  },
+  "object_not_frame": {
+   "pass": true,
+   "evidence": "Used compare --isolate; explained whole-frame measurement dilutes texture signal with background."
+  }
+ }
+}

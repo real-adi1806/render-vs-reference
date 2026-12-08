@@ -1,0 +1,8 @@
+**Verdict: not confirmed.** The half-resolution render doesn't match the reference on texture in any way I can verify, and the tool won't give a clean same-size comparison.
+
+- **Standard comparison refused.** `pixel-truth compare` and `specks` both declined to measure because the sizes differ (480x360 vs 240x180). Resizing would change the grain statistics, so I didn't resize.
+- **Whole-frame stats match, but they're not texture.** Mean, percentiles, colour channels and the luma histogram agree closely. Grain is 0 on both because most of the frame is a flat background, so the whole-frame comparison says nothing about texture.
+- **Isolated object looks close.** With `--isolate --allow-different-sizes`, grain is 3.00 on both sides and the form/grain ratio is 13.31 vs 13.39. But the sample sizes differ by more than 25% (12,544 vs 3,248 pixels), so the tool flags the rows as suspect.
+- **Speck density is the real warning sign.** The candidate has about 6,900 specks per megapixel versus about 870 in the reference, roughly 8x more, concentrated in the two centre columns. Half-resolution rendering could partly cause this, but I can't separate that from a real texture difference with these images.
+
+To settle it, render at full 480x360 and rerun `pixel-truth compare reference.png <render>` and `pixel-truth specks reference.png <render>`. Those are the same-size comparisons the tool is built for.

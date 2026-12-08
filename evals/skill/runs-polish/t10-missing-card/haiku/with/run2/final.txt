@@ -1,0 +1,10 @@
+**No, the build doesn't match yet. The third card is missing.** The spacing and colours you fixed look right, but the design has three feature cards and your build shows two.
+
+- **Looked at:** both images at 800×600. The design's third card, with a tan image block and a title and text bar, is absent from my_build.png. The other two cards line up.
+- **Measured:** `pixel-truth compare figma_export.png my_build.png`, n = 480000 on each side. I also ran a pixel difference. Every differing pixel sits inside the box (540, 380)–(761, 561), which is the third card's footprint. Nothing else on the page differs by more than 8 levels.
+- **Colours:** the page background (250, 250, 248) and the card background (255, 255, 255) match exactly at the sampled points. Your colour fix holds.
+- **Differs:** the whole-frame tone gap (mean 232.8 → 236.5, x 1.02, and the largest 4×4 cell gap of 33 levels in the bottom-right cell) comes from the empty space where the third card should be. It is not a tone problem. The `--isolate` run didn't find the object cleanly, so I don't rely on it.
+- **Warnings:** the `grain` and `ratio` rows are undefined on this flat page, so I ignored them. The `--isolate` warnings are about the uneven background, and I didn't use that output for a conclusion.
+- **Not checked:** the exact tan colour and the text positions inside the third card, which is the one place the pixel diff can't separate a missing card from a misplaced one. Once the card is back, I'd rerun the same commands on the same box.
+
+**Verdict:** the difference is the missing third card. Add it with the same structure as the other two (card container with border and radius, image block, title bar, text bar, and the same spacing), then re-run the comparison.

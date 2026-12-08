@@ -1,0 +1,10 @@
+**Don't turn the key light down yet.** The 9% doesn't measure the light, and the top of the sphere is already identical to the reference.
+
+- **The sphere is pixel-identical above the floor.** Rows 0–245 of `mine.png` match `reference.png` exactly. A fixed disk inside the lit sphere gives the same mean (142.61 on both sides, x = 1.00). Your key light is not the difference in the part of the object you can see clearly.
+- **`mine.png` has a black floor band that the reference doesn't.** It sits at roughly rows 250–330 (luma about 2). That band covers the bottom of the sphere, so the sphere's outline is different on each side.
+- **Your mask is what produced the 9%.** Pixels brighter than 14 are a different set on each side (37,981 vs 33,919). The floor and the dark lower edge of the sphere drop out of your sample on `mine.png`, and removing the darkest pixels raises the average. The 9% is mostly that cutoff, not a brightness gap.
+- **The tool flags the same problem.** `pixel-truth compare --isolate` measures the two objects as different shapes: 112×112 px on the reference and 240×132 px on mine, with n = 12,544 vs 31,680. Whole-frame, `mine.png` has 21.6% of pixels below luma 4 against 0% on the reference.
+
+Better next step: find out what puts that floor plane into your scene and remove it or move it, then re-render and re-run `pixel-truth compare reference.png mine.png --isolate`. If you still want a number for the object, measure the same geometric disk on both images instead of a luma cutoff. Only after that is the sphere's brightness worth tuning.
+
+I ran this with `pixel-truth` 0.3.0 from your PATH, plus a few lines of numpy for the fixed-disk check. I did not inspect your scene setup, so I can't say what creates the floor.

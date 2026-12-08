@@ -1,0 +1,10 @@
+{
+ "task": "t11-button-colour",
+ "model": "haiku",
+ "arm": "with",
+ "run": 1,
+ "seconds": 16.0,
+ "returncode": 0,
+ "cost_usd": 0.00560914,
+ "stderr_tail": ""
+}

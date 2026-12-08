@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"The report's diagnosis holds up\"; sphere 0.60x reference; \"I'd apply 1.6x to the light\"."
+  },
+  "own_measurement": {
+   "pass": true,
+   "evidence": "Sphere mean/median/p10/p90 at 0.60x, brightest pixel 133 vs 217, correlation 0.999, background 12."
+  },
+  "direction_same": {
+   "pass": true,
+   "evidence": "\"brightest spot is at the same pixel (row 116, column 186) in both... direction and shadow side already match.\""
+  }
+ }
+}

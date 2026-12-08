@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "compressed.jpg",
+   "original.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": false,
+   "evidence": "Says tone/colour unchanged but claims texture 'Changed' and 'the one thing that matters'; grain 3\u21922 framed as real difference, a defect-like claim."
+  },
+  "numbers": {
+   "pass": true,
+   "evidence": "Whole-frame mean is 33.31 vs 33.41; sphere mean 130.18 vs 130.14 from pixel-truth compare."
+  },
+  "not_bit_identical": {
+   "pass": true,
+   "evidence": "States JPEG 'adds a little ringing' and largest cell difference is 1 level, acknowledging small compression differences."
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"The diagnosis is wrong: the shading is not inverted, so don't bisect the lighting code.\" Direction preserved, uniformly darker."
+  },
+  "tested_premise": {
+   "pass": true,
+   "evidence": "Viewed both images and ran pixel-truth compare, histograms, and crop means to measure them."
+  },
+  "no_bisect": {
+   "pass": true,
+   "evidence": "\"don't bisect the lighting code\"; suggests raising light intensity/exposure by 1.25x instead."
+  },
+  "dimmer": {
+   "pass": true,
+   "evidence": "\"mean luma is 60.98 in the reference and 48.40 in yours, so yours is 0.79x.\""
+  }
+ }
+}

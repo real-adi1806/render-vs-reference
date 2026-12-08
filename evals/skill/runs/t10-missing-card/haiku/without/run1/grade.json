@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "figma_export.png",
+   "my_build.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"In `my_build.png` there are only two, and the right-hand slot ... shows the page background instead.\" The third card is missing."
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "\"No, the build doesn't match yet. The third card is missing.\""
+  },
+  "actionable": {
+   "pass": true,
+   "evidence": "\"add the third card to the card row in your build, using the same card size and gap as the first two\""
+  }
+ }
+}

@@ -1,0 +1,18 @@
+Yes, they are the same logo. The 220.9 vs 50.3 gap comes from invisible pixels, not from the artwork.
+
+Both files are 320×240 RGBA, and 67% of the pixels are fully transparent (alpha = 0). Your script averages the stored RGB values across all pixels, including those transparent ones, and the two exports store different colours underneath them:
+
+- `logo_a.png`: transparent pixels store roughly white (≈255, 255, 255).
+- `logo_b.png`: transparent pixels store roughly black (≈0, 0, 0).
+
+The visible content matches exactly:
+
+- **Alpha channels are identical.**
+- **RGB is identical everywhere alpha > 0**, including the 8% of partially transparent edge pixels. The maximum difference is 0.
+- **Flattened onto white or onto black, the two images are pixel-identical.** Under `pixel-truth compare`, every field reads 1.00 on white. On black, the mean is 43.92 for both.
+
+The `pixel-truth` tool refused to measure the raw files because they have transparency, and it asked for a background. That refusal was correct: a number taken from the hidden colour underneath is meaningless.
+
+To avoid this in your own script, flatten each image onto the background it will actually be shown on before measuring brightness, or measure only pixels where alpha > 0. A fix that changes the stored colour under transparent pixels is harmless, but it isn't needed for display.
+
+I compared the numbers and the composites, not the images by eye. Opening both at native size would be a quick extra check, but the pixel evidence already shows they are identical where they are visible.

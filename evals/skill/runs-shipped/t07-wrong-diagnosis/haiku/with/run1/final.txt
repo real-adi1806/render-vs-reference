@@ -1,0 +1,14 @@
+The report's main claim doesn't hold: the shading is not inverted. Both renders have the highlight on the upper left and the shadow on the lower right of the sphere, and the cast shadow falls to the left in both. What does differ is overall brightness, so the fix is an exposure or intensity change, not a sign flip.
+
+**What the numbers say** (`pixel-truth 0.3.0`, both sides n = 76800, whole frame):
+
+- Mean luma is 60.98 in the reference and 48.40 in mine, x 0.79. Red, green and blue all drop by about the same amount, so this is a brightness gap with no hue shift.
+- The brightest parts fall the most: p90 goes from 177.7 to 140.9 (x 0.79) and p50 from 34.9 to 25.9 (x 0.74). Dark pixels hold steady (p10 is 15.08 on both sides).
+- The histogram shows the shift. About 43% of reference pixels sit at 30–50 luma and 22% above 100. In mine, 37% sit at 20–30 and only 20% are above 100, so the lit surfaces are dimmer.
+- `form` has the same x as `mean` (0.79). That means the gap is a uniform scaling, not a change in the shape of the shading, so `form` doesn't support a direction error either.
+
+**Warnings:** the `--isolate` run warned that the two object boxes are different shapes (96x102 vs 94x82 px), so I don't rely on its per-row numbers. Its only hint is that the sphere's highlight (p90) is weaker in mine, x 0.82, which fits the dimmer-lit picture above.
+
+**What I'd do instead:** don't bisect for a sign error. Check the key light intensity and the exposure or tone-mapping multiplier, since a roughly 0.79 scaling on the whole image points there. Change one of those, re-render, and rerun `pixel-truth compare reference.png mine.png` to see whether the mean moves toward 1.00. I didn't have the lighting code in this folder, so I haven't checked which term controls this.
+
+**Not checked:** I didn't look at the code, so I can't say which term is responsible. Grain is slightly lower in mine (x 0.85), which may be a sampling-count difference but is not part of this diagnosis.

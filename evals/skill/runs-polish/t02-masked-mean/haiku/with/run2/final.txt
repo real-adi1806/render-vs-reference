@@ -1,0 +1,11 @@
+No, I wouldn't turn the key light down yet. The 9% figure doesn't show that the key is too bright, and `pixel-truth` points at a different problem.
+
+- **Your two masks don't cover the same pixels.** Your masked means average over 37,981 and 33,919 pixels, so you're comparing different populations. The whole-frame histograms show the gap: the reference has about 4,000 more pixels above luma 14. Most of that is in the 20–30 band, which is 4.04% of the reference frame and 2.10% of yours. Your mean rises or falls with which mid-tone pixels happen to pass the threshold, not only with brightness.
+- **Highlights already match.** The share of pixels above luma 100 is 12.16% in both images. Lowering the key would dim the highlights that currently agree, and the 9% gap is in the mid-tones.
+- **Your image has crushed blacks.** 21.6% of your frame is below luma 4. The reference has none, and its 10th percentile is 12.0 against your 1.0. The 0–4 luma pixels may be background or the shadow side of the object, and I haven't checked which. Either way, that's a black-level or shadow-fill issue, and a key-light change won't fix it.
+- **`--isolate` isn't usable here.** It drew boxes of different sizes (112×112 and 240×132) and got sample sizes that differ by more than 25%, so its object-level numbers aren't trustworthy.
+
+What I'd do instead:
+1. Crop both images to the object with the same bounding-box rule, then run `pixel-truth compare` on the two crops.
+2. Find where the sub-4 luma pixels are. If they sit on the shadow side, fix shadow fill or the black level before touching the key.
+3. Only change the key if the cropped comparison still shows a brightness gap in the lit areas.

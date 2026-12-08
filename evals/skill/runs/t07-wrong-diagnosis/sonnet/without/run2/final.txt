@@ -1,0 +1,18 @@
+The report's diagnosis is wrong. The shading isn't inverted, so you can skip bisecting the lighting terms.
+
+**Direction is correct.** In both images the sphere is lit from the upper left, with the shadow and terminator on the lower right. I also measured it. Mean luma in the sphere's upper-left patch against its lower-right patch is 137 vs 123 in the reference and 110 vs 97 in yours. The ratio is the same in both, about 1.12 vs 1.13. The cast shadow and the cube sit in the same places too.
+
+**What the data shows is a uniform brightness drop of about 20%.**
+- Sphere mean RGB is (160, 135, 106) in the reference and (128, 107, 84) in yours. That is 0.80x in every channel and in both the lit and shadowed regions.
+- Sphere peak luma is 222 in the reference and 180 in yours, which is also about 0.81x.
+- Whole-image mean is 0.79x, and p90 is 0.79x. The darkest pixels (p10) are identical at 15.08, so the dark background is untouched.
+- Saturation is nearly unchanged (1.03x), so hue and colour balance are fine.
+
+The report's "0.79x brightness" figure is correct. Its explanation, light arriving from the wrong hemisphere, is not. A flipped light would change the lit/shadow layout, and that layout matches.
+
+**Likely cause.** Something is scaling the lit contribution by about 0.8. The most probable candidates are the key light intensity, exposure or tone mapping, or an albedo or colour multiplier. A single gain on the key light, or on the output, would fit. Check those first, rather than bisecting every term for a sign error. My guess is that a 1.25x gain on that term or on the output would close most of the gap.
+
+**Caveats.**
+- The cast shadow under the sphere might be slightly different. I didn't check its shape closely.
+- The `--isolate` comparison measured different-sized boxes on the two images (96x102 vs 94x82), so I ignored it. My sphere numbers come from a fixed crop of the same region in both images.
+- Grain is slightly lower in yours (0.79 vs 0.93), which is what a lower gain would produce.

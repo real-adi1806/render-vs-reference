@@ -1,0 +1,9 @@
+I can't give a verdict on texture from these two files, and the tool wouldn't measure them.
+
+`pixel-truth` refused the pair because they are different sizes (480x360 and 240x180). Texture is measured from the differences between neighbouring pixels (grain, and the form/grain ratio). Those numbers change with resolution. Shrinking the reference to 240x180 would average its fine texture away, and enlarging your render would add smooth pixels that aren't really there. Either way, I'd be measuring the resizing and not your render. So I didn't resize anything.
+
+To get a real answer, do one of these:
+- Render at 480x360, or at least render a crop of the same pixel size as the reference crop, and I'll compare them.
+- Take a same-size crop from each image, for example a 240x180 region of the reference against your full half-res render. The two must show the same content, so the crop has to line up with your render. That is a rough check, because a half-res render is a different sampling of the scene.
+
+I could compare brightness and colour only, by passing `--allow-different-sizes`. That wouldn't tell you anything about texture, so I haven't run it.

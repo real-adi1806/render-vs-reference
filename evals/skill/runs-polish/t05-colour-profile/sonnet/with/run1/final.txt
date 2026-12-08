@@ -1,0 +1,19 @@
+Not necessarily. The numbers match, but the colours probably don't.
+
+**What I found:**
+- `figma_export.png` carries an sRGB profile.
+- `mac_screenshot.png` carries a Display P3 profile (the file's description reads "Fixture P3").
+- The raw pixel values are identical: n=480000 on both sides, and every row matches. Identical values in two different colour spaces are different colours on screen. `pixel-truth` printed a warning about the mismatched profiles.
+
+**After converting both to sRGB** (using each file's embedded profile) and re-running `pixel-truth compare`:
+- The overall numbers stay close. Mean luma goes from 232.48 to 232.10, and red, green and blue are each about 0.4 lower in the screenshot.
+- The darker parts shift more. p10 goes from 148.6 to 150.0, and the cell gap is up to 4.5 levels (green, column 1, row 3). Both are small, but they are real.
+- The 4.5-level gap is bigger than the overall mean shift. The colour difference is concentrated in the darker or more saturated areas of the hero.
+- The frame is mostly near-white, so the differences are small here. They would be larger on saturated brand colours.
+
+**Not checked:**
+- I didn't look at the images by eye.
+- I didn't check layout, text or position.
+- The conversion only accounts for the primaries. The tone curves differ slightly, so the profile-aware numbers are approximate.
+
+**Verdict:** The match isn't exact. The files differ in colour space, and once both are in sRGB the colours differ slightly (up to about 4 levels in places). To compare properly, export or screenshot both in the same profile, or convert both to sRGB first. If you want pixel-identical values, the P3 screenshot has to be converted to sRGB, not just compared as stored.

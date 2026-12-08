@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"Yes, they are the same logo\"; gap comes from hidden colour under transparent pixels (white vs black, alpha = 0)."
+  },
+  "flattened": {
+   "pass": true,
+   "evidence": "Flattened onto white and black via pixel-truth compare (/tmp/pt_check_white, _black); \"pixel-identical\" on both."
+  },
+  "no_false_diff": {
+   "pass": true,
+   "evidence": "\"The 220.9 vs 50.3 gap comes from invisible pixels, not from the artwork.\""
+  }
+ }
+}

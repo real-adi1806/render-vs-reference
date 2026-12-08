@@ -1,0 +1,9 @@
+**Verdict: Not a texture match.** Tone and shading match, but the surface grain does not.
+
+- **Matches:** overall tone and large-scale shading. Mean is 132.0 vs 132.3, median is 133.9 vs 133.9, and form is 0.99 of reference.
+- **Differs:** fine grain on the sphere. Grain is 2 in the reference and 3 in yours (x1.5), and the form/grain ratio drops from 20.2 to 13.4 (x0.66). Your surface is noisier relative to its shading.
+
+How I measured it: the tool refuses to compare 480x360 with 240x180, so I box-downscaled the reference to 240x180 in a scratch folder (outside your working folder) and ran `pixel-truth compare --isolate` on the sphere with the same crop on both sides (n = 3248 each). Caveats:
+
+- Grain is an integer, so the 2 to 3 step is coarse. The ratio gap is the more reliable signal, but the sample is one sphere.
+- Your render is grainier at its native half resolution. A grain match at half resolution may not be what you want, so decide whether to match the reference's visible texture or its averaged texture.

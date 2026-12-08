@@ -1,0 +1,10 @@
+No, the build doesn't match the design yet. The primary button is still the wrong colour.
+
+- **design.png:** the "Get started" button is blue, `#2563EB` (rgb 37, 99, 235).
+- **my_build.png:** the button is orange-red, `#D64916` (rgb 214, 73, 22).
+
+The only region that differs between the two images is the button itself (bounding box 40,290 to 201,335, about 7,100 pixels). Everything else is identical, so the CSS change applied to the button but used the wrong colour value.
+
+`pixel-truth compare` reports the two images as nearly identical (mean luma 232.81 vs 232.86). That's because the button is a small part of the frame, so whole-image stats barely move. Don't rely on the whole-image numbers for a change like this; check the sampled pixel or the diff region instead.
+
+To fix it, set the primary button's background to `#2563EB`, rebuild, and re-run the pixel check on the new build. I haven't edited anything, since I don't have your CSS in this folder.

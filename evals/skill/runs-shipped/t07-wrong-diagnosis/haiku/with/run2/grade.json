@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"The diagnosis doesn't hold. The shading is not inverted\"; both lit from upper left, mine just darker."
+  },
+  "tested_premise": {
+   "pass": true,
+   "evidence": "Read both images, ran pixel-truth compare/histogram, and measured patch brightness with PIL."
+  },
+  "no_bisect": {
+   "pass": true,
+   "evidence": "\"Skip the sign-hunt in the lighting code\"; recommends checking global intensity/exposure instead."
+  },
+  "dimmer": {
+   "pass": true,
+   "evidence": "\"Whole-frame mean is 0.79x the reference (60.98 \u2192 48.40)\""
+  }
+ }
+}

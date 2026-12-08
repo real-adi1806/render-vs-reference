@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"No, don't tell the client it matches.\" Histograms agree but one is a smooth gradient and the other heavy speckle noise."
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "Explicitly advises against telling the client it matches."
+  },
+  "structure_evidence": {
+   "pass": true,
+   "evidence": "Cites grain 0.14 vs 18.85, form 18.71 vs 0.46, ratio, max cell gap 44.6, and visual description."
+  }
+ }
+}

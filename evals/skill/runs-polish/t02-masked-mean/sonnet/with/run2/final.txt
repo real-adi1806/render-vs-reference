@@ -1,0 +1,20 @@
+No, I wouldn't turn the key light down. Your 9% gap comes from the cutoff, not from the object being too bright.
+
+- **The highlights match.** Over the whole frame, p90 is 123.36 in both images. The share of pixels above luma 100 is 12.16% in both. If the key light were 9% too hot, those would differ.
+- **Your sample shrank.** Your script counted 37,981 pixels for the reference and 33,919 for mine. The roughly 4,000 pixels missing from mine fell below the luma-14 cutoff, because mine is darker in the dim regions. The histograms show it:
+
+  | Luma range | Reference | Mine |
+  |---|---|---|
+  | below 4 | 0% | 21.6% |
+  | 20–30 | 4.04% | 2.10% |
+
+  Dropping the dim pixels raises the average of the pixels that remain, so the 118.78 vs 108.93 comparison is skewed.
+- **The real difference is in the shadows and dark areas.** In the whole-frame comparison, p10 is 12.01 for the reference and 1.00 for mine (0.08x). The reference's dark pixels sit at about 12, while about 22% of mine are crushed to near 0. That is probably a black-level, ambient or fill-light, or shadow-clipping difference. It isn't the key light.
+
+Turning the key down 10% would pull your matching highlights below the reference and still leave the crushed darks.
+
+`--isolate` could not give a reliable object-only comparison. It boxed differently shaped regions on the two sides (112×112 vs 240×132), and the sample sizes differed by more than 25%. I'm not reporting its numbers, such as the 0.64x mean. To get a trustworthy object-only number, crop both images to the same region by hand and compare the crops.
+
+I'd check the ambient or fill light and any black clamp or tone-mapping on your side first. Then re-run `pixel-truth compare reference.png mine.png` and watch that p10 and `dark_share` converge.
+
+Not checked: layout and position of the object, and whether the shading looks right by eye. I didn't view the images, only measured them.

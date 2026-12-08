@@ -1,0 +1,9 @@
+{
+ "name": "trig-N2-should-not",
+ "model": "claude-haiku-5-5",
+ "arm": "with",
+ "seconds": 3.6,
+ "returncode": 0,
+ "cost_usd": 0.00225828,
+ "error": ""
+}

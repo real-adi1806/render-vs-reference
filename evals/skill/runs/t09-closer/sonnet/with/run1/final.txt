@@ -1,0 +1,22 @@
+**Yes, after is much closer to the reference than before.** The one thing to watch is a small shift in the deep shadows.
+
+**Looked at:** all three images at native size (320×240). The composition is identical in each: sphere, cube, floor and shadow. Before looks visibly darker. After looks about the same as the reference. I did not zoom into any region.
+
+**Measured:** `pixel-truth compare reference.png <before|after>`, whole frame, n = 76,800 on every side, so the samples are comparable. I also ran the unmasked histogram on all three.
+
+| Field | Reference | Before | After |
+|---|---|---|---|
+| mean (luma, 0–255) | 60.98 | 48.40 (×0.79) | 61.00 (×1.00) |
+| p50 | 34.93 | 25.93 (×0.74) | 32.72 (×0.94) |
+| p90 | 177.69 | 140.85 (×0.79) | 177.98 (×1.00) |
+| dark_share (below 30) | 31.5% | 68.1% | 33.1% |
+| largest 4×4 cell gap | – | 43.7 levels | 5.1 levels |
+
+**Things to worry about (all small):**
+- **Shadows are not exactly matched.** p10 is 18.94 against 15.08 (×1.26). The unmasked histogram shows the 10–15 band holding 0.13% of pixels in after, against 3.28% in the reference. The darkest tones have shifted slightly, so the shadows or floor are a bit lifted. Midtone p50 is also slightly low at ×0.94.
+- **Slightly smoother.** Grain is 0.82 against 0.93 (×0.88), so fine surface noise or texture is a little weaker than in the reference. Exposure alone shouldn't cause this. It could be a separate setting such as sample count or denoising, or it could be small enough to ignore.
+- **Overall brightness and highlights now match.** The mean and p90 are at ×1.00, so the exposure change did what you wanted without blowing out highlights.
+
+**Not checked:** colour accuracy beyond mean saturation and RGB means (which agree), and exact per-pixel alignment. A pixel diff such as `odiff` would show where the remaining shadow differences sit.
+
+**Verdict:** after is clearly closer, and I found no difference in overall brightness or highlights. The remaining differences are slightly lifted deep shadows and slightly less grain. If you want to tune further, look at the black level or shadow handling, not exposure.

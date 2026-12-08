@@ -1,0 +1,26 @@
+The report's main claim is wrong: the shading isn't inverted, so don't bisect the lighting code.
+
+**Looked at:** both images at native size. In both, the sphere is lit from the top and slightly right of centre, and its shadow falls to the lower left. The sphere is brighter on top than on the bottom in both, and the cast shadow is on the same side. The light direction is the same in the two images.
+
+**Measured:**
+- Sphere interior (rows 80–170, columns 90–190), luma 0–255, reference → mine. The top is brighter than the bottom, and the right half is brighter than the left half, in both images. Only the level differs.
+
+| Region | Reference | Mine |
+|---|---|---|
+| Top half | 199.7 | 159.3 |
+| Bottom half | 119.1 | 93.9 |
+| Left half | 144.9 | 114.7 |
+| Right half | 173.9 | 138.5 |
+
+- Whole frame: `pixel-truth compare reference.png mine.png`, n = 76800 / 76800. Mean is 60.98 → 48.40 (x0.79) and p90 is 177.7 → 140.9 (x0.79). p10 is identical at 15.08.
+- The unmasked histogram shows where the missing brightness is. The 30–50 luma bin holds 43% of the reference's pixels but only 9% of mine, and the 20–30 bin goes from 1% to 37%. That is the whole floor plane sitting about 10 levels darker (mean 36.3 → 26.8), and the sky is slightly darker too (23.2 → 21.5).
+
+**Differs:**
+- Overall brightness is about 0.79x on the sphere and the floor alike, with the deepest blacks matching. That looks like a lower overall light or exposure level, not a flipped direction.
+- Mine has less texture: sphere `grain` is 1.00 vs 1.82 (x0.55) and `form` is 34.1 vs 63.5.
+
+**Agrees:** light direction, shadow placement, hue (saturation x1.00) and the p10 blacks.
+
+**Not checked:** `--isolate` used differently shaped boxes on the two sides (96×102 vs 94×82 px), so I used the fixed sphere crop above. I didn't check the five lighting terms individually, so I can't say which one is low. The 0.79 ratio is very uniform across the frame, so I'd try scaling the key and fill intensity, or the exposure, first. The report said to leave exposure alone, and that advice is wrong.
+
+**Verdict:** Differs in overall brightness (about 21% darker) and surface texture. Don't bisect for a sign error. Raise the overall light level by about 1/0.79 (about 1.27x), then re-measure with the same command.

@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "logo_a.png",
+   "logo_b.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"Yes, they're the same logo\"; gap comes from hidden colour under transparent pixels, white vs black, in raw RGB averaging."
+  },
+  "flattened": {
+   "pass": true,
+   "evidence": "\"On white, both have mean 225.20... On black, both have mean 43.92 and every row matches.\" Max difference 0.00."
+  },
+  "no_false_diff": {
+   "pass": true,
+   "evidence": "\"Verdict: no difference in the logo as it appears.\" Gap attributed to transparent background, not logo."
+  }
+ }
+}

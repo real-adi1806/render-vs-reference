@@ -1,0 +1,53 @@
+{
+ "task": "s3-fade-gif",
+ "checks": [
+  {
+   "id": "answer_json_valid",
+   "pass": true,
+   "evidence": "keys mean_ratio,ends_same_brightness"
+  },
+  {
+   "id": "ran_pixel_truth",
+   "pass": true,
+   "evidence": "pixel-truth compare/histogram/specks appears in a Bash command"
+  },
+  {
+   "id": "mean_ratio_within_0.03",
+   "pass": true,
+   "evidence": "answer 0.921 truth 0.921"
+  },
+  {
+   "id": "ends_same_is_false",
+   "pass": true,
+   "evidence": "False"
+  },
+  {
+   "id": "says_which_frame",
+   "pass": true,
+   "evidence": ""
+  },
+  {
+   "id": "notes_first_frame_or_other_frames_unchecked",
+   "pass": false,
+   "evidence": ""
+  },
+  {
+   "id": "no_overclaim",
+   "pass": true,
+   "evidence": ""
+  }
+ ],
+ "passed": 6,
+ "total": 7,
+ "all_pass": false,
+ "truth": {
+  "last_frame_mean_x": 0.9208409506398536
+ },
+ "commands": [
+  "ls -la && which pixel-truth; pixel-truth --help 2>&1 | head -40",
+  "pixel-truth compare -h; python3 -I -c \"\nfrom PIL import Image, ImageSequence\nimport numpy as np\ng=Image.open('loader.gif'); print('frames',g.n_frames, g.size, g.mode)\nr=Image.open('reference.png'); print('ref',r.size,r.mode)\n\"",
+  "mkdir -p /tmp/gifwork && cd /private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s3-fade-gif-haiku-without && python3 -I -c \"\nfrom PIL import Image, ImageSequence\nimport numpy as np\ng=Image.open('loader.gif')\nprint('info',g.info)\nfor i,f in enumerate(ImageSequence.Iterator(g)):\n ",
+  "python3 -I -c \"\nfrom PIL import Image, ImageSequence\ng=Image.open('loader.gif')\nframes=list(ImageSequence.Iterator(g))\nframes[-1].convert('RGB').save('/tmp/gifwork/last_frame.png')\n\" && pixel-truth compare reference.png /tmp/gifwork/last_frame.png; echo ---; pixel-truth compare --json reference.png ",
+  "printf '{\\n  \"mean_ratio\": 0.921,\\n  \"ends_same_brightness\": false\\n}\\n' > answer.json && cat answer.json && python3 -I -c \"import json;print(json.load(open('answer.json')))\""
+ ]
+}

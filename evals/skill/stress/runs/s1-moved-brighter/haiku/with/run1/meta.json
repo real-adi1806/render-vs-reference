@@ -1,0 +1,9 @@
+{
+ "name": "s1-moved-brighter-haiku-with",
+ "model": "claude-haiku-5-5",
+ "arm": "with",
+ "seconds": 33.1,
+ "returncode": 0,
+ "cost_usd": 0.00892747,
+ "error": ""
+}

@@ -1,0 +1,22 @@
+**No, the texture isn't matched.** At native size, your render's surface is about twice as grainy as the reference. The zoomed comparison that suggested a match was misleading.
+
+**Looked at:** both full-size images side by side, plus the zoomed pair. In the full-size images, my sphere's shadowed lower edge shows visible speckle that the reference lacks.
+
+**Measured:**
+- `pixel-truth compare full_reference.png full_mine.png --isolate` (n = 12,544 / 12,544, same box on both sides)
+- `pixel-truth compare zoomed_reference.png zoomed_mine.png` and `--isolate` (n = 230,400 / 230,400 whole frame; n = 23,328 / 24,480 isolated)
+
+**Differs (native, isolated sphere):**
+- `grain` 2.28 → 4.93 (x 2.16). Mine is noisier.
+- `ratio` (form/grain) 17.5 → 8.1 (x 0.46). Noise is swamping the shape.
+
+**Agrees:** mean (130.13 vs 130.16), p50, saturation, colour channels, form (39.94 vs 39.93), dark_share. Brightness and large-scale shading match.
+
+**Why the zoomed result misled you:**
+- The whole-frame comparisons are mostly black background (mean ~33 or ~127 depending on crop), so "mean matches" says little about the sphere. The full-frame grain was 0 on both sides, so it measured nothing about texture.
+- The zoomed grain (0.79 vs 1.00) came from 4x upscaled crops. Upscaling smooths neighbouring pixels, which is why the number says you're close when the native images differ by about 2x. This is the "magnified crop measures the upscaler" failure mode in the pixel-truth docs.
+- The zoomed `--isolate` boxes also differ (reference x 80–242, candidate x 84–254), so the candidate's sphere sits slightly differently in the measured region. Check position and size at native resolution too.
+
+**Not checked:** whether the grain is the same spatial pattern (not just the same amount), whether the reference's noise is per-pixel or filtered, and the other render states.
+
+**Verdict:** differs in grain (noise about 2.2x the reference at native size). Next, reduce the noise amplitude or sample count in your render, then re-run `pixel-truth compare full_reference.png full_mine.png --isolate` and check that `grain` comes down toward 2.28 while `mean` and `form` stay put. Only the native-size numbers should count for this decision.

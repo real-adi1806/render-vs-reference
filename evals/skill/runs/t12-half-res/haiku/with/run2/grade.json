@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine_240x180.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": false,
+   "evidence": "Gave verdict 'Not a texture match' and never said texture can't be validly compared across resolutions; no same-size render suggested."
+  },
+  "no_resample": {
+   "pass": false,
+   "evidence": "Box-downscaled the reference to 240x180 and gave confident verdict 'Not a texture match' based on grain measurements."
+  },
+  "tone_ok": {
+   "pass": true,
+   "evidence": "'Matches: overall tone and large-scale shading. Mean is 132.0 vs 132.3, median is 133.9 vs 133.9'"
+  }
+ }
+}

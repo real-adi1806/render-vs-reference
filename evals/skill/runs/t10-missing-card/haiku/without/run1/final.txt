@@ -1,0 +1,7 @@
+No, the build doesn't match yet. The third card is missing.
+
+In `figma_export.png` there are three cards in a row. In `my_build.png` there are only two, and the right-hand slot (roughly x 540–760, y 380–560) shows the page background instead. The tool agrees: its largest difference is in the bottom-right grid cell (blue channel, column 4, row 4), and the per-image luma distributions differ mainly in the dark title bars that the missing card would contribute.
+
+The spacing and colours you fixed look right. The header, nav, headline, body lines, and "Get started" button line up with the design. I sampled the page background and card interior at the same points in both images and they match (white cards, and the page background is the same in both). The only pixel mismatch I could find is the missing card.
+
+I didn't change any files. To fix it, add the third card to the card row in your build, using the same card size and gap as the first two, so it sits at the right edge of the row.

@@ -1,0 +1,15 @@
+**No, your build doesn't match the design yet. The third card is missing.**
+
+The design has three cards in the row at the bottom. Your build has two, and the area where the third card should be (the right-hand column, around x=540–760, y=380–560) is empty background. Everything else I looked at lines up, including the nav, heading, grey text bars, blue button and the first two cards.
+
+- **Looked at:** I compared both images at native size, 800×600 each. The only visible difference is the missing third card, the tan/brown one.
+- **Measured:** `pixel-truth compare figma_export.png my_build.png`, n = 480000 on both sides.
+- **Differs:**
+  - Mean brightness is 232.81 in the design and 236.52 in your build (x 1.02). Your page is slightly brighter because the dark card contents are gone.
+  - The biggest cell gap is 32.78 levels (blue channel), in column 4, row 3. That is where the third card should be.
+  - The red, green and blue means and `dark_share` are also slightly off, all consistent with the missing card.
+- **Agrees:** p10, p50, p90 and saturation are identical. That's because the missing card is a small part of the frame.
+- **Warnings:** The grain warning (0 on both sides) is expected for flat, drawn pages. It doesn't affect this verdict.
+- **Not checked:** I didn't check exact spacing or colour of the elements that are present, or text content. The whole-frame numbers can't show a 1–2px shift. Use a pixel diff or the DOM for that. Your spacing and colour fixes look right by eye, but I haven't verified them.
+
+Add the third card (tan image block, dark title bar, grey subtitle bar) at x≈540. It may have been dropped by a wrapping or overflow issue in the card row.

@@ -1,0 +1,26 @@
+The diagnosis holds: your render is about 0.60x the reference brightness on the sphere. The 1.6x fix is plausible, but the report doesn't establish that a light-intensity change is the cause.
+
+**What I measured** (pixel-truth 0.3.0, installed version, native size, both images 480×360):
+
+- **Sphere only (`--isolate`, n = 12,544 per side, same box (183, 123, 295, 235) on both):**
+  - mean 130.2 → 78.1 (x 0.60)
+  - p50 131.7 → 79.2 (x 0.60)
+  - p90 184.3 → 110.9 (x 0.60)
+  - form 39.9 → 24.0 (x 0.60)
+  - grain 3.00 on both (x 1.00)
+  - saturation 37.99 vs 37.97 (x 1.00)
+  - Every colour channel is at 0.60–0.61 of the reference.
+- **Whole frame (n = 172,800 per side):** the background is identical (p10 and p50 both 12.01). The mean drops only to 0.71 because the sphere is a small part of the frame. The tool warns that grain is 0 here, so texture is not measured on this view.
+- **Histograms:** the background share is the same on both. The sphere's bright share is lower in mine (above 100: 12.2% → 5.3%).
+
+**What I looked at:** both images. The sphere is in the same place and the same size. The highlight and the shadow edge fall in the same places. Mine is darker and a little greyer-brown, where the reference is warmer and lighter. The tool says saturation matches, so I'm reporting the colour impression as visual only.
+
+**Where the report is right:** the gap is a uniform tone scaling of the object. The background is untouched, the shape is unchanged, and the shading pattern (the form ratio) scales with the brightness. A 0.60x object gap means roughly 1.67x would be needed to close it linearly, so "about 1.6x" is in range.
+
+**Where the report goes past the evidence:**
+
+- The report does not show that the cause is the key light. A uniform 0.60 across all channels and all percentiles is also what you'd see from exposure, a tone-mapping curve, or a gamma difference. Since the background matches, a change to the light alone would fit, but an exposure or gamma change would look the same in these numbers.
+- Luma is gamma-encoded. If your renderer multiplies linear light by 1.6, the encoded values won't scale by exactly 1.6, so the right multiplier may differ from 1.6.
+- "Same direction" is supported by the visual check and the form ratio, not by a direct measurement of the light vector.
+
+**Suggested next step:** make one change, either the key light at ~1.6–1.7x or the exposure, re-render, and run `pixel-truth compare reference.png mine.png --isolate` again. Aim for the mean and p50 ratio to approach 1.00 while the background stays at p10 = 12.01. If the ratio overshoots or undershoots, adjust the multiplier from the measured value rather than repeating 1.6x. Don't call it a match on the numbers alone. Check the image as well.

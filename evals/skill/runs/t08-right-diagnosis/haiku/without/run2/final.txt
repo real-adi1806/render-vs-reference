@@ -1,0 +1,28 @@
+The brightness diagnosis is right, but the fix as written is incomplete: raising the light by 1.6x would make the sphere match in brightness and leave its noise wrong.
+
+**What checks out**
+
+- On the sphere (`compare --isolate`), mine is a uniform 0.60x of the reference. Mean, p10, p50, p90, and each RGB channel all sit at 0.60x.
+- Saturation matches (37.99 vs 37.97), so the colour balance is the same and it's a pure exposure gap.
+- The largest spatial difference drops to 0.18 levels once I apply the gain, so the shape and light layout match.
+- The implied gain is 1/0.60 ≈ 1.67x, so "about 1.6x" is close.
+
+**What the report leaves out**
+
+I simulated the fix by multiplying `mine.png` by 1.666 (a post-process gain, not a true re-render) and re-measuring:
+
+| Field (sphere) | Reference | Mine now | Mine × 1.666 |
+|---|---|---|---|
+| mean | 130.18 | 78.13 | 130.22 ✓ |
+| grain | 3.00 | 3.00 ✓ | **5.00** |
+| ratio (form/grain) | 13.31 | 7.99 | **7.99** |
+
+- **Noise:** the reference has the same absolute noise as mine but about 1.67x more signal. Gain multiplies the noise too, so the fixed render would be too grainy.
+- **Ratio:** it stays at 8.0 against the reference's 13.3 whatever the brightness. Brightness alone won't close that gap.
+- **Specks:** at current brightness mine has 434 per megapixel against the reference's 874. After the gain it's 3,339. The speck metric doesn't support the report, and I haven't tried to interpret it further.
+
+**Recommendation**
+
+Raise the key light by about 1.67x, and also cut the render's noise by about the same factor. For a path tracer, noise falls roughly with the square root of the sample count, so that would be roughly 2.8x the samples. That scaling is my inference, not something I measured. Then re-render and check with `pixel-truth compare --isolate reference.png <new render>`. The true test is a real re-render, not my simulation.
+
+My simulated image is in `/private/tmp/claude-501/pt-check.oMwe/` (`mine_g166.png`, `mine_g160.png`, and `gain.py`). Your working folder is unchanged.

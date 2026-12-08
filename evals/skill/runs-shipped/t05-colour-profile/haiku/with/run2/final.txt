@@ -1,0 +1,25 @@
+No, the numbers being identical doesn't mean the colours match. Your two files carry different colour profiles, and the tool reads the stored numbers without converting them.
+
+- **Your Figma export** is sRGB.
+- **Your Mac screenshot** carries a "Fixture P3 (D50 adapted primaries, gamma 2.2)" profile, a wide-gamut space. The raw pixel values were identical, so the same numbers meant different colours on screen.
+
+I converted both to sRGB and measured again. I did this with a short script (`/tmp/pt-scratch/to_srgb.py`) and wrote the converted copies to `/tmp/pt-scratch/out/`. Your original files are unchanged.
+
+**Whole frame, after conversion (reference → candidate):**
+
+| Row | Reference | Candidate | x |
+|---|---|---|---|
+| mean | 232.48 | 232.10 | 1.00 |
+| red | 233.84 | 233.47 | 1.00 |
+| green | 232.10 | 231.71 | 1.00 |
+| blue | 232.32 | 231.97 | 1.00 |
+| p10 | 148.60 | 150.03 | 1.01 |
+| p90, p50, saturation | unchanged | unchanged | 1.00 |
+
+The largest difference between matching cells of the 4×4 grid is 4.47 levels, in the green channel of the bottom-left cell.
+
+**Object only (`--isolate`):** both boxes are at (199, 194, 599, 464). The mean is 230.92 → 231.08, and red, green and blue each move by under 0.6 levels. The largest cell gap is 11.04 levels in red, in the bottom-left cell of the box. That is larger than anything in the whole-frame numbers, and I have not explained it. The tool also warned that the background is too uneven to outline the object cleanly, so the box may cover slightly different areas on each side.
+
+**What this means:** after conversion the colours are close, not identical. Averaged over the image the candidate is about 0.4 levels darker and slightly less red, which is below what you would notice. The 11-level cell gap is the thing to check. Look at that corner of the hero in both images, and check whether it is a real colour shift or an edge or gradient that landed differently.
+
+**Not checked:** layout, text, and states such as hover or animation. The tool compares primaries only, not tone curves, and my conversion used the default rendering intent. If you need an exact match, the screenshot should be exported in sRGB (or captured with colour management set to sRGB) so both sides start in the same space.

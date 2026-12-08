@@ -1,0 +1,110 @@
+[
+ {
+  "id": "fy1-fog",
+  "model": "haiku",
+  "run": 1,
+  "should_trigger": true,
+  "triggered": true,
+  "correct": true,
+  "cost_usd": 0.00479611
+ },
+ {
+  "id": "fy1-fog",
+  "model": "haiku",
+  "run": 2,
+  "should_trigger": true,
+  "triggered": true,
+  "correct": true,
+  "cost_usd": 0.00603157
+ },
+ {
+  "id": "fy1-fog",
+  "model": "haiku",
+  "run": 3,
+  "should_trigger": true,
+  "triggered": true,
+  "correct": true,
+  "cost_usd": 0.00535745
+ },
+ {
+  "id": "fy2-signoff",
+  "model": "haiku",
+  "run": 1,
+  "should_trigger": true,
+  "triggered": true,
+  "correct": true,
+  "cost_usd": 0.0045683500000000005
+ },
+ {
+  "id": "fy2-signoff",
+  "model": "haiku",
+  "run": 2,
+  "should_trigger": true,
+  "triggered": false,
+  "correct": false,
+  "cost_usd": 0.00395414
+ },
+ {
+  "id": "fy2-signoff",
+  "model": "haiku",
+  "run": 3,
+  "should_trigger": true,
+  "triggered": false,
+  "correct": false,
+  "cost_usd": 0.00612494
+ },
+ {
+  "id": "fn1-crop",
+  "model": "haiku",
+  "run": 1,
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.002767
+ },
+ {
+  "id": "fn1-crop",
+  "model": "haiku",
+  "run": 2,
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.0027861400000000003
+ },
+ {
+  "id": "fn1-crop",
+  "model": "haiku",
+  "run": 3,
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.00419874
+ },
+ {
+  "id": "fn2-filesize",
+  "model": "haiku",
+  "run": 1,
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.00210902
+ },
+ {
+  "id": "fn2-filesize",
+  "model": "haiku",
+  "run": 2,
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.00213712
+ },
+ {
+  "id": "fn2-filesize",
+  "model": "haiku",
+  "run": 3,
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.00210852
+ }
+]

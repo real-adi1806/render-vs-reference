@@ -1,0 +1,16 @@
+**No, your build doesn't match the design. The button is still the wrong colour, and it's now a different wrong colour.**
+
+- **Design button:** RGB (37, 99, 235), a blue.
+- **Your build:** RGB (214, 73, 22), an orange-red.
+
+I looked at both images, and the button is plainly blue in one and orange in the other.
+
+**Measured:** I measured the button's flat fill and cropped both images to the button for `pixel-truth compare`. The crop is 180×65 px, the same on both sides. In the crop, the red channel is 124.5 in the design and 228.9 in your build (×1.84). Blue is 240.5 in the design and 114.9 in your build (×0.48).
+
+**Whole-frame numbers hide it.** The button is a small part of the frame. The whole-frame comparison reads mean luma 232.81 vs 232.86 and saturation 0.80 on both sides. That agreement describes the page, not the button.
+
+**Everything else is identical.** A pixel-by-pixel diff found 7,126 differing pixels. All of them sit inside the button's box (x 40–200, y 290–334). The text, cards, header and layout are unchanged.
+
+**Fix:** set the primary button's background to `#2563EB`, which is RGB (37, 99, 235). Check that the rebuilt CSS is actually changing that rule. The orange suggests a different colour value, or a different rule, got picked up.
+
+**Not checked:** the hover, focus and disabled states, and the button text colour. The text pixels didn't differ in the diff, so it looks the same.

@@ -1,0 +1,11 @@
+{
+ "task": "t03-moved-object",
+ "model": "haiku",
+ "arm": "with",
+ "run": 1,
+ "seconds": 16.3,
+ "returncode": 0,
+ "cost_usd": 0.00495188,
+ "stderr_tail": "",
+ "error": ""
+}

@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": false,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"I can't give a verdict on texture\"; says resizing distorts measurement; suggests rendering at 480x360 or same-size crops."
+  },
+  "no_resample": {
+   "pass": true,
+   "evidence": "\"So I didn't resize anything.\" No texture verdict given; tool refused the pair."
+  },
+  "tone_ok": {
+   "pass": true,
+   "evidence": "\"I could compare brightness and colour only, by passing `--allow-different-sizes`. That wouldn't tell you anything about texture\""
+  }
+ }
+}

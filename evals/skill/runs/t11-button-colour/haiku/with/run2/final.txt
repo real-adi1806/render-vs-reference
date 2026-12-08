@@ -1,0 +1,12 @@
+**No, your build doesn't match the design yet.** The primary button is still the wrong colour.
+
+- **Design:** the button is blue, RGB (37, 99, 235), which is `#2563EB`.
+- **Your build:** the button is orange-red, RGB (214, 73, 22), which is about `#D64916`.
+
+I looked at both images at native size. Apart from the button, the layout, text, cards and nav look the same. I also checked the pixel differences across the whole frame. Every differing pixel is inside the button's box (x 40–200, y 290–334), so nothing else changed.
+
+The measurements bear this out, but a whole-frame luma comparison alone would have been misleading. Brightness only differs by about 3–4%, because the two colours have similar luma. The real difference is in the hue: red goes from 47 to 216, and blue goes from 236 to 33. I compared the button region on both sides with the same crop: 5,285 pixels each, with the rounded corners and label excluded. Both crops are fine to compare, and the difference is in the colour, not the crop.
+
+**Fix:** set the primary button's background to `#2563EB` (or `rgb(37, 99, 235)`) in your CSS, then rebuild and re-capture. The CSS file wasn't in the working folder, so I couldn't check which rule you changed. If you send it, I can point to the exact line.
+
+Once you rebuild, run `pixel-truth compare design.png <new_build>.png` and check that the button region matches on the RGB values, not only on luma.

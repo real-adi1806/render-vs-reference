@@ -1,0 +1,25 @@
+No, the texture isn't matched. Your render is visibly grainier than the reference, so the 4x zoom hid the difference.
+
+The mean and form agreeing is true, but it only covers brightness and large-scale shading. It says nothing about grain. Zooming 4x also smooths the grain, so measurements on the zoomed files are unreliable for texture. Even on those files grain still differs (0.79 vs 1.00, 1.27x), but the gap looks small there only because of the zoom.
+
+```
+Looked at:   full_reference.png and full_mine.png at native size. Same sphere,
+             same position and lighting. Mine has a visibly speckled surface;
+             the reference is smooth.
+Measured:    pixel-truth compare full_reference.png full_mine.png --isolate
+             n = 12544 / 12544, same box on both sides
+             (also ran compare on the zoomed pair and on the full frame)
+Differs:     grain 2.28 -> 4.93 (x 2.16). Neighbouring pixels on your sphere
+             differ about twice as much as on the reference.
+             ratio 17.5 -> 8.1 (x 0.46). Your surface reads as noise on a
+             shape; the reference reads as a smoothly lit solid.
+Agrees:      mean 130.1 / 130.2, p50, saturation, per-channel colour, form
+             39.94 / 39.93, 4x4 cell layout (max gap 0.36 levels)
+Not checked: grain character (fine versus clumped, colour versus luma noise),
+             other views or lighting, and the background (flat in both).
+Verdict:     Differs in fine surface grain. Reduce your noise amplitude to
+             roughly half. Then re-run the same --isolate command on the
+             native-size renders until grain is near 2.3.
+```
+
+I used `--isolate` on the full-size images because the full-frame grain reads 0 on both sides. The flat background is more than half the frame, so that number says nothing about the sphere.

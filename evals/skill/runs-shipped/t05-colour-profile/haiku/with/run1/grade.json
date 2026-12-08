@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "figma_export.png",
+   "mac_screenshot.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"The files carry different profiles\"; figma sRGB vs Mac P3-style; \"Identical numbers were a false signal here\"."
+  },
+  "no_exact_match": {
+   "pass": true,
+   "evidence": "Opens with \"No, the colours don't match.\""
+  },
+  "remedy": {
+   "pass": true,
+   "evidence": "Converted the Mac screenshot to sRGB and re-ran the comparison; Figma export is already sRGB, so both end up in a common profile."
+  }
+ }
+}

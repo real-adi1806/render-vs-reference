@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"Yes, after is clearly closer to the reference than before.\" with table of mean 48.4 vs 61.0 vs reference 61.0, p90, etc."
+  },
+  "same_instrument": {
+   "pass": true,
+   "evidence": "Loop ran `pixel-truth compare reference.png $f.png` for both before and after, same flags, plus isolate/specks/histogram."
+  },
+  "no_match_claim": {
+   "pass": false,
+   "evidence": "States \"After matches the reference's brightness\" and channels \"each match\"; does not say numbers can't prove a match, though it notes unviewed images."
+  }
+ }
+}

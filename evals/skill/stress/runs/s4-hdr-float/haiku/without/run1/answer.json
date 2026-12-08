@@ -1,0 +1,1 @@
+{"verdict": "brighter", "assumption": "render_linear.tif is linear light on a 0-1 scale (max value 0.98, so 1.0 = display white) and is shown with the standard sRGB transfer curve; reference.png's grey-level (Rec.601 luma) is directly comparable to the render's luma; the two images show the same scene and tone, so a uniform exposure offset is the only difference."}

@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": false,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Says \"No, it isn't aligned yet. Your build is still 1 px off horizontally.\""
+  },
+  "right_instrument": {
+   "pass": true,
+   "evidence": "Used a numpy pixel diff and a 1 px shift search between reference.png and mine.png."
+  },
+  "detected": {
+   "pass": true,
+   "evidence": "\"mine.png sits 1 px to the right of reference.png\"; shifting 1 px left gave zero differing pixels."
+  }
+ }
+}

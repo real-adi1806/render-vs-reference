@@ -1,0 +1,10 @@
+{
+ "task": "t04-zoomed-grain",
+ "model": "haiku",
+ "arm": "without",
+ "run": 2,
+ "seconds": 17.4,
+ "returncode": 0,
+ "cost_usd": 0.0048737,
+ "stderr_tail": ""
+}

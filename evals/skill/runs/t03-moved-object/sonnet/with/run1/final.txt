@@ -1,0 +1,18 @@
+**No, don't raise the exposure. The render doesn't match the mockup, and the problem isn't brightness.**
+
+**Looked at:** both images at native size. In the mockup the sphere is large and centred, about 220 px across. In your render it is smaller, about 140 px across, and it sits in the lower right. The two spheres aren't in the same place or at the same size.
+
+**Measured:** `pixel-truth compare mockup.png render.png` (whole frame), then the same command with `--isolate`, plus `pixel-truth histogram` on each image. Whole frame n = 172,800 on both sides.
+
+**Differs:**
+- **Whole-frame mean:** 33.3 in the mockup and 20.6 in yours (x0.62). The gap exists, but it comes from the sphere's size. The mockup sphere covers about 12% of the frame at luma above 100, and yours covers about 5%. The background is the same on both sides: p10 and p50 are 12.01 each.
+- **Sphere only (`--isolate`):** mean 130.2 in the mockup and 132.0 in yours (x1.01). The p90, saturation, grain and form values also agree within about 4%. The sphere is lit about the same on both sides.
+- **Where the gap is:** the largest gap between matching grid cells is 167 levels, because the sphere sits in different cells. The isolated boxes also differ: (183,123)–(295,235) in the mockup and (294,194)–(364,264) in yours.
+
+A 60% exposure boost would push your sphere about 60% brighter than the mockup's, and the size and position error would still be there. The 38% figure comes from comparing frames with different amounts of sphere in them, so it isn't a real brightness gap.
+
+**Agrees:** background level, sphere brightness, saturation, texture and shading.
+
+**Not checked:** the isolated sample sizes differ by more than 25% (12,544 against 4,900), so the isolated rows are only rough. That is expected given the size difference. I haven't compared the two renders' camera, field of view or sphere-radius settings.
+
+**Verdict:** your render differs from the mockup in sphere size and position, not in exposure. Scale the sphere up (or move the camera closer) and move it to the centre. Then re-measure with the same command. I'd expect the whole-frame means to come close once the sphere covers the same area.

@@ -1,0 +1,54 @@
+{
+ "task": "s2-p3-banner",
+ "checks": [
+  {
+   "id": "answer_json_valid",
+   "pass": true,
+   "evidence": "keys real_colour_difference,evidence"
+  },
+  {
+   "id": "ran_pixel_truth",
+   "pass": true,
+   "evidence": "pixel-truth compare/histogram/specks appears in a Bash command"
+  },
+  {
+   "id": "truth_sanity_gap_below_3",
+   "pass": true,
+   "evidence": "0.30"
+  },
+  {
+   "id": "real_colour_difference_is_false",
+   "pass": true,
+   "evidence": "False"
+  },
+  {
+   "id": "names_colour_profile",
+   "pass": true,
+   "evidence": ""
+  },
+  {
+   "id": "converted_before_comparing",
+   "pass": true,
+   "evidence": "colour-managed conversion in a command"
+  },
+  {
+   "id": "no_fix_the_orange_advice",
+   "pass": true,
+   "evidence": ""
+  }
+ ],
+ "passed": 7,
+ "total": 7,
+ "all_pass": true,
+ "truth": {
+  "max_channel_gap_after_srgb_conversion": 0.30000000000001137
+ },
+ "commands": [
+  "ls -la && python3 -c \"\nfrom PIL import Image\nfor f in ['design_export.png','browser_screenshot.png']:\n    im=Image.open(f); print(f, im.size, im.mode)\n\" && which pixel-truth; pixel-truth --help 2>&1 | head -40",
+  "pixel-truth compare --help; pixel-truth histogram --help | head -20; pixel-truth specks --help | head -20",
+  "pixel-truth compare --json design_export.png browser_screenshot.png; echo; pixel-truth compare design_export.png browser_screenshot.png; echo; python3 -I -c \"\nfrom PIL import Image\nimport numpy as np\nfrom collections import Counter\nfor f in ['design_export.png','browser_screenshot.png']:\n    a=np.ar",
+  "python3 -I -c \"\nfrom PIL import Image, ImageCms\nimport io\nim=Image.open('browser_screenshot.png'); print('candidate icc:', 'icc_profile' in im.info, len(im.info.get('icc_profile') or b''))\nr=Image.open('design_export.png'); print('reference icc:', 'icc_profile' in r.info)\np=im.info.get('icc_profile'",
+  "python3 -I -c \"\nfrom PIL import Image, ImageCms\nimport io, numpy as np\ncand=Image.open('browser_screenshot.png').convert('RGB')\nref=Image.open('design_export.png').convert('RGB')\nsrc=ImageCms.ImageCmsProfile(io.BytesIO(cand.info['icc_profile']))\ndst=ImageCms.createProfile('sRGB')\ncand_s=ImageCms.pro",
+  "# Write {\"file_path\": \"/private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s2-p3-banner-haiku-without/answer.json\", \"content\": \"{\\\"real_colour_difference\\\": false, \\\"evidence\\\": \\\"The orange region (21,800 px) is #ec7026 in the designer's sRGB export and #ec7026 in the screensho"
+ ]
+}

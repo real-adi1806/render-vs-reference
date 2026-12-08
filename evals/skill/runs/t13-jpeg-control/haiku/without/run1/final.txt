@@ -1,0 +1,19 @@
+Short answer: for viewing, almost certainly not. For matching against the reference, the JPEG moves two metrics enough to matter if you're using them to judge fidelity.
+
+**Pixel-level difference (original.png vs compressed.jpg, 480×360)**
+- PSNR 43.6 dB, mean absolute difference about 1 level per channel.
+- 1,269 of 172,800 pixels differ by more than 8 levels; the largest single-pixel difference is 32.
+- Luma error averages 0.6 levels but peaks at 16, which is JPEG ringing around edges.
+- The histograms are nearly identical: 78% of pixels sit in the 10–15 luma band in both, and the >100 share is 12.2% in both.
+
+**What `pixel-truth compare` flags**
+- **Saturation drops from 44.4 to 35.3 (0.79×).** This is the one large shift. Colour on the coloured pixels is nearly unchanged in my check (mean chroma 61.1 vs 60.8), so the drop seems to come mostly from dark or near-grey pixels. I couldn't confirm which saturation definition the tool uses, so treat the attribution as my inference.
+- **Specks fall from 874 to 799 (about −9%).** Quantisation adds small noise near edges and in dark areas. The candidate has 0.33% of pixels in the 4–10 luma band where the reference has none.
+- **Mean, percentiles, RGB means, form, and dark share** all shift by about 1% or less.
+- **Grain is 0 on both images**, so the grain and ratio readings are undefined here and the JPEG doesn't change them.
+
+**What this means for matching**
+- If you match on overall brightness, colour balance, or silhouette, quality 90 is fine.
+- If you match on saturation or fine speck counts, the JPEG will read as a small but systematic shift. Compare against the PNG, or test a higher quality.
+
+I haven't tested other settings. Quality 95 or 4:4:4 chroma subsampling would probably recover most of the saturation drop, since 4:2:0 subsampling is a common cause of desaturated colour, but I'd need to re-encode to confirm that. I can run that test if you want.

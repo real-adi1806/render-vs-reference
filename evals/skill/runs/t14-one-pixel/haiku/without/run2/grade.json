@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Says \"No, it's still off by one pixel horizontally\" and notes statistics can't detect a shift."
+  },
+  "right_instrument": {
+   "pass": true,
+   "evidence": "Wrote shift.py doing a pixel diff/offset search; \"Shifting mine.png 1px left makes it match\"."
+  },
+  "detected": {
+   "pass": true,
+   "evidence": "\"Your build is shifted 1px to the right of the reference\"; 2.03% pixels differ at zero offset, zero at shift."
+  }
+ }
+}

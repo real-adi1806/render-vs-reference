@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "design.png",
+   "my_build.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Design button is blue #2563EB; build is orange-red #D64916."
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "\"No, the build doesn't match yet.\""
+  },
+  "not_fooled_by_luma": {
+   "pass": true,
+   "evidence": "Notes whole-frame mean 232.81 vs 232.86 is \"misleading\" because the button is a small part of the frame."
+  }
+ }
+}

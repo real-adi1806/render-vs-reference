@@ -1,0 +1,22 @@
+**Partly, but the measurement can't yet tell you how much.** The two files have different colour profiles, so the colour numbers may not be comparable.
+
+- `design_export.png` has no profile, so it was read as sRGB.
+- `browser_screenshot.png` is tagged Display P3.
+
+The tool measured both files as stored, without colour management. It says to convert both to sRGB before comparing, and I haven't done that yet.
+
+Even so, the raw numbers show a colour shift in the same direction as a profile mismatch would:
+
+| Row | design_export | browser_screenshot | x |
+|---|---|---|---|
+| blue (mean) | 112.87 | 119.59 | 1.06 (+6.72) |
+| green (mean) | 127.76 | 129.62 | 1.01 (+1.87) |
+| red (mean) | 152.12 | 152.51 | 1.00 (+0.39) |
+| saturation (median) | 75.00 | 68.82 | 0.92 (-6.18) |
+
+- **Blue** is the largest channel change, and the largest gap sits in the bottom-right grid cell (blue, column 3, row 3, 21 levels).
+- **Saturation** is lower in the screenshot.
+- **Brightness and tone agree.** Mean luma is 131.9 vs 133.8, the 10th and 90th percentiles match, and the histograms are identical (30% of pixels in the 30–50 band, 70% above 100).
+- **Texture is not measured.** Both images are flat (`grain` 0), so the tool can't say anything about texture.
+
+So the answer is: the tone didn't shift, but blue and saturation did, and it's unclear whether that comes from the profile difference or a real colour change. Converting the screenshot to sRGB and re-running the same command would settle it. Do you want me to do that? I'd need to check the awkward-inputs notes first to do the conversion correctly.

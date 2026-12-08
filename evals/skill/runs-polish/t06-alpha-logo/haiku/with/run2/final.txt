@@ -1,0 +1,15 @@
+Yes, they're the same logo. The difference you measured comes from your script, not the images.
+
+Both files are 320×240 RGBA with identical alpha, and their visible pixels are identical. The only thing that differs is the colour stored under the fully transparent pixels: logo_a stores white there and logo_b stores black. Your script averages those hidden colours, which is why you get 220.9 and 50.3. Nothing a viewer shows depends on them.
+
+What I checked, using `pixel-truth 0.3.0`:
+
+- **Raw run:** `pixel-truth compare` and `histogram` refuse both files because they contain transparent pixels. That refusal is the tool working as intended; it won't measure colour that nobody sees.
+- **Flattened onto white** (`--background white`): both images have the same mean (225.20), the same channel means, and a largest cell gap of 0.00. `--isolate` picks the same measured box, (79, 59, 239, 179), and gives identical values.
+- **Pixel check:** the two files differ in 51,367 pixels, all of them fully transparent. Across every pixel with any opacity, the RGB values are exactly equal.
+
+Because the difference is only under transparent pixels, flattening onto any other background would give the same result, so white is not a special case here.
+
+To fix your script, composite the image onto its background before measuring it, or ignore pixels where alpha is 0. The tool's awkward-inputs notes describe this exact 220.86 / 50.31 pattern.
+
+I didn't write any files. The only inputs were logo_a.png and logo_b.png.

@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Says don't tell client it matches; texture/grain differs: smooth warm gradient vs noisy stipple despite matching histogram."
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "Opens with \"No, don't tell the client it matches\" and advises against saying it matches visually."
+  },
+  "structure_evidence": {
+   "pass": true,
+   "evidence": "Cites grain 18.85 vs 0.14, form 0.46 vs 18.71, ratio 0.02 vs 131.41, 4x4 grid gap 44.63."
+  }
+ }
+}

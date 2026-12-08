@@ -1,0 +1,34 @@
+**No, the texture isn't matched.** The zoomed comparison you ran can't show that. At native size, your render is about twice as grainy as the reference.
+
+**Why the zoomed numbers mislead:** the 4x zoom invents smooth pixels between the originals, so the grain figure mostly measures the upscaler. The whole-frame grain in the zoomed run (0.79 vs 1.00) points the wrong way. Mean and form agreeing tells you about overall brightness and large-scale shading, not texture.
+
+**Native-size measurement (`full_reference.png` vs `full_mine.png`, `--isolate`):**
+
+```
+n = 12544 / 12544, same measured box (183, 123, 295, 235)
+
+field         reference  candidate     x
+grain              2.28       4.93    2.16
+ratio             17.48       8.10    0.46
+mean             130.13     130.16    1.00
+form              39.94      39.93    1.00
+p50              131.71     131.85    1.00
+```
+
+```
+Looked at:   both images at native size; object region (183,123)–(295,235)
+Measured:    pixel-truth compare full_reference.png full_mine.png --isolate   n = 12544 / 12544
+Differs:     grain 2.28 -> 4.93 (x 2.16): your surface has about twice the fine
+             noise per pixel step. ratio 17.5 -> 8.1 (x 0.46): noise is now
+             swamping the shape, so the object reads as noisier than it is lit.
+Agrees:      mean, p10, p50, p90, saturation, RGB, form, dark_share (all within ~1%)
+Not checked: grain as a visual character (clumping, dither pattern, spatial
+             frequency); the grain figure only captures neighbour-to-neighbour
+             step size; other states or angles
+Verdict:     differs in grain; reduce the noise amplitude on the surface once, then
+             re-measure with the same command.
+```
+
+Two caveats. I didn't look at the images by eye, so the statements about grain character are unchecked. And `--isolate` locks onto the bright region, which here is the object (the boxes agree on both sides), so the measured area is the object and not the background.
+
+**Next step:** reduce the grain amplitude in your render, roughly by half on this measure, then re-run `pixel-truth compare full_reference.png full_mine.png --isolate` and compare the `grain` and `ratio` rows. Don't use the 4x zoomed pairs for texture from here on; re-capture at native resolution if you need a closer look.

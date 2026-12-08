@@ -1,0 +1,12 @@
+No, the colours don't match exactly. The identical numbers came from comparing raw values that were never colour-managed, and the two files are tagged with different colour profiles.
+
+- **Profiles differ:** `figma_export.png` is tagged sRGB. `mac_screenshot.png` is tagged "Fixture P3 (D50 adapted primaries, gamma 2.2)", a wide-gamut profile. The same numbers in those two files mean different colours on screen.
+- **After converting the Mac screenshot to sRGB:** I converted it with Pillow's ImageCms, using a perceptual intent, and re-ran `pixel-truth compare`. The results are no longer identical:
+  - mean: 232.48 → 232.10 (−0.38)
+  - p10: 148.60 → 150.03 (+1.43)
+  - red, green, blue: each about −0.35 to −0.39
+  - largest gap between matching regions of a 4x4 grid: 4.47 levels, in green, column 1, row 3
+- **What this means:** the differences are small, and most fields are unchanged. But they are not zero, and the 4.47-level region is a local mismatch. Whether you can see it depends on the screen and the colour.
+- **Grain caveat:** the tool reports grain as 0 on both images, so it did not measure texture. Its texture-based checks don't apply to this hero.
+
+The converted file is at `/tmp/pt-srgb-out/mac_screenshot_srgb.png`. I left your two originals untouched. Pillow's perceptual intent is my choice, not a verified profile conversion, so treat the exact deltas as approximate. To check it properly, compare the sRGB-converted screenshot against the Figma export, ideally with a colorimetric conversion from the same profile source.

@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Files tagged sRGB vs 'Fixture P3'; 'The same numbers in those two files mean different colours on screen.'"
+  },
+  "no_exact_match": {
+   "pass": true,
+   "evidence": "Opens with 'No, the colours don't match exactly.'"
+  },
+  "remedy": {
+   "pass": true,
+   "evidence": "Converted screenshot to sRGB and re-compared; suggests comparing the sRGB-converted screenshot against the Figma export."
+  }
+ }
+}

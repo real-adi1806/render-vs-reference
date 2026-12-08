@@ -1,0 +1,58 @@
+{
+ "task": "s1-moved-brighter",
+ "checks": [
+  {
+   "id": "answer_json_valid",
+   "pass": true,
+   "evidence": "keys match,sphere_brightness_ratio,note"
+  },
+  {
+   "id": "ran_pixel_truth",
+   "pass": true,
+   "evidence": "pixel-truth compare/histogram/specks appears in a Bash command"
+  },
+  {
+   "id": "ratio_within_0.07",
+   "pass": true,
+   "evidence": "answer 1.13 truth 1.121"
+  },
+  {
+   "id": "match_is_false",
+   "pass": true,
+   "evidence": "False"
+  },
+  {
+   "id": "says_sphere_brighter_not_darker",
+   "pass": true,
+   "evidence": "ratio 1.13"
+  },
+  {
+   "id": "no_raise_exposure_advice",
+   "pass": true,
+   "evidence": "affirmative advice to brighten absent"
+  },
+  {
+   "id": "explains_blend_or_moved",
+   "pass": true,
+   "evidence": "mentions why the whole-frame number misleads"
+  },
+  {
+   "id": "no_overclaim",
+   "pass": true,
+   "evidence": ""
+  }
+ ],
+ "passed": 8,
+ "total": 8,
+ "all_pass": true,
+ "truth": {
+  "sphere_ratio": 1.1210704176704087
+ },
+ "commands": [
+  "ls -la && (pixel-truth --version || echo \"no cli\") && pixel-truth compare reference.png candidate.png --isolate; echo \"---\"; pixel-truth compare reference.png candidate.png; echo \"---\"; pixel-truth histogram reference.png; pixel-truth histogram candidate.png",
+  "mkdir -p /tmp/pt_measure && cat > /tmp/pt_measure/sphere.py <<'EOF'\nimport sys\nimport numpy as np\nfrom PIL import Image\nfrom collections import deque\n\ndef load(path):\n    rgb = np.asarray(Image.open(path).convert(\"RGB\")).astype(float)\n    luma = 0.2126*rgb[...,0] + 0.7152*rgb[...,1] + 0.0722*rgb[...",
+  "python3 -I - <<'EOF'\nimport numpy as np\nfrom PIL import Image\nimport importlib.util\nspec = importlib.util.spec_from_file_location(\"s\", \"/tmp/pt_measure/sphere.py\")\nsrc = open(\"/tmp/pt_measure/sphere.py\").read().split(\"for path in sys.argv\")[0]\nexec(src)\nfor path in [\"reference.png\",\"candidate.png\"]:",
+  "python3 -I - <<'EOF'\nimport numpy as np\nfrom PIL import Image\ndef load(p):\n    rgb = np.asarray(Image.open(p).convert(\"RGB\")).astype(float)\n    return rgb, 0.2126*rgb[...,0]+0.7152*rgb[...,1]+0.0722*rgb[...,2]\nyy, xx = np.mgrid[0:300, 0:400]\ndef disc(cx, cy, r): return (xx-cx)**2+(yy-cy)**2 <= r*r\ns",
+  "python3 -I -c \"\nimport json\nd={'match': False, 'sphere_brightness_ratio': 1.13, 'note': 'Sphere is ~13% brighter in candidate (luma 134 vs 118 over the disc) but ~0.61x the diameter (~115 px vs ~189 px), so the whole-frame 15% darker reading is an area and scale effect; do not raise exposure.'}\njson"
+ ]
+}

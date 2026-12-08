@@ -1,0 +1,10 @@
+**No, the build does not match the design yet.** The third product card is missing from `my_build.png`. The first two cards, the header, the hero text, and the button look right to the eye.
+
+- **Looked at:** both images at native size (800×600). The Figma export has three cards in a row; your build has two, and the right side of that row is empty background.
+- **Measured:** `pixel-truth compare figma_export.png my_build.png` gives n = 480000 / 480000. Tone is close: mean luma 232.8 vs 236.5 (x 1.02), and the colour channels differ by 3 to 5 levels. The largest 4×4 cell gap is 32.8 levels, in blue, column 4, row 3, which is where the third card sits. `--isolate` gives a box of (199, 194, 599, 464) on both sides, and its largest gap is in column 4, row 4, which is the same missing-card area.
+- **Warnings:** the tool flagged that the ground is too uneven to outline with `--isolate`, and that grain is 0 on both images because the page is flat. So `grain` and `ratio` say nothing about texture here. I did not use them.
+- **Differs:** the missing third card, which is the layout problem the numbers point to. The overall brightness gap of about 1.6% comes from that empty card area, so it is not a separate colour problem.
+- **Agrees:** the tone and colour rows are within about 2% of the reference. That fits your spacing and colour fixes.
+- **Not checked:** text content and exact pixel positions (a pixel diff would show shifts), hover or focus states, and whether the card itself renders at the same position as the design. Those need a pixel diff or the DOM, not these statistics.
+
+**Verdict:** differs in layout, because the third card is missing. Render the third card (probably a grid or flex issue at this width), then run the same command again.

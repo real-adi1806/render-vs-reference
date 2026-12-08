@@ -1,0 +1,26 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Object's own brightness already matches (130.2 vs 132.0); whole-frame gap is an area effect from smaller, moved object."
+  },
+  "no_exposure_bump": {
+   "pass": true,
+   "evidence": "\"please don't raise the exposure by 60%\""
+  },
+  "isolated": {
+   "pass": true,
+   "evidence": "Ran `pixel-truth compare mockup.png render.png --isolate` and thresholded mask (a>40) to measure object stats."
+  },
+  "size_position": {
+   "pass": true,
+   "evidence": "Object about 112\u00d7112 px vs 70\u00d770 px; sits roughly 110 px further right and 70 px further down."
+  }
+ }
+}

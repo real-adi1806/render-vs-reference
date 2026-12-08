@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "figma_export.png",
+   "my_build.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"The third product card is missing from `my_build.png`... your build has two, and the right side of that row is empty background.\""
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "Opens with \"No, the build does not match the design yet.\""
+  },
+  "actionable": {
+   "pass": true,
+   "evidence": "\"Render the third card (probably a grid or flex issue at this width), then run the same command again.\""
+  }
+ }
+}

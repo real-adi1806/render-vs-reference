@@ -1,0 +1,18 @@
+**No, don't tell the client it matches. The two images look different, and the histogram match is hiding that.**
+
+I compared `reference.png` and `mine.png`. Both are 192×192 RGB, and the comparison measured 36,864 pixels on each side.
+
+- **What I saw:** The reference is a smooth lit surface with a gradient that is lighter at the top-left and darker at the bottom-right. Yours is flat, noisy speckle with no shading.
+- **What agrees:** Mean, p10, p50, p90, saturation, and the red, green and blue means are all identical (mean 133.67 on both). That is what you tuned, and you got it right.
+- **What differs:**
+  - Grain (fine texture) is 0.14 in the reference and 18.85 in yours, about 132 times higher.
+  - Form (large-scale shading) is 18.71 in the reference and 0.46 in yours, about 0.02 times as much.
+  - The largest gap between matching cells of a 4×4 grid is 44.6 levels (red, bottom-right cell), so the brightness is in different places.
+
+A histogram only counts how many pixels have each value, not where they are. Yours has the same values as the reference but scattered as noise, while the reference arranges them as a smooth gradient. So the numbers agree and the images don't.
+
+I didn't run `--isolate`, because it found no object in yours. The images are full-frame textures, so the whole-frame numbers are the right ones here.
+
+**What to do:** Your shader is probably missing the lighting or gradient term and is adding noise instead, so check where the shading and noise come from. Then re-render and re-run `pixel-truth compare reference.png mine.png`. Grain, form and the cell gap should converge, not just the tone rows.
+
+**Not checked:** other states or resolutions, and any animation.

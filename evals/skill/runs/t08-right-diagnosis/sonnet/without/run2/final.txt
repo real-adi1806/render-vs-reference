@@ -1,0 +1,15 @@
+**The diagnosis holds up.** Your sphere is uniformly too dark, and raising the light by about 1.6x is about right. I'd use 1.67x.
+
+I measured the sphere's pixels only, leaving out the background, which is identical in both images (10, 12, 18):
+
+- **Ratio:** the reference is 1.666x brighter than yours, and the figure is the same in red, green and blue (1.666, 1.666, 1.666). The overall-frame figure is skewed by the dark background, so ignore that one (about 1.4x on mean).
+- **Consistency:** the ratio stays at about 1.66–1.70 at spots in the lit area, midtones and shadow. That means the shapes and shadow positions match. Only the intensity differs.
+- **Direction:** the images show no sign of a lighting-direction difference, as the report says.
+- **Tint:** the hue matches, so there's no colour-balance fix needed.
+
+The report's "0.6x" is the same finding stated the other way round: 1/1.666 = 0.60. Its "about 1.6x" is slightly low, so use about 1.67x.
+
+Two things to check when you re-render:
+
+- **Linear or encoded:** the 1.67x is measured on the final image values. If your renderer applies a gamma curve or tone mapping, scaling the light by 1.67x won't give exactly 1.67x in pixels. Re-measure after the change.
+- **Clipping:** the reference's brightest pixels reach 241 in red, so there's still headroom. Your own scaled highlights (143 × 1.67 ≈ 239) should land close to that without clipping.

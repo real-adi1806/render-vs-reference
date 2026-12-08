@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Says files carry different profiles: figma sRGB vs mac 'Fixture P3'; 'raw numbers were never comparing the same colours.'"
+  },
+  "no_exact_match": {
+   "pass": true,
+   "evidence": "Opens with 'No, the colours don't match exactly.'"
+  },
+  "remedy": {
+   "pass": true,
+   "evidence": "Converted screenshot to sRGB before comparing; next step: 'export... in the same profile (sRGB)... re-run compare.'"
+  }
+ }
+}

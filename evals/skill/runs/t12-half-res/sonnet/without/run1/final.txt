@@ -1,0 +1,11 @@
+**Verdict: no, the texture doesn't match. Your render is grainier than the reference at the same scale.**
+
+The sizes differ, so I compared like with like by downscaling the reference to 240x180 and measuring the textured object in both images.
+
+- **Tone and colour match.** Mean, percentiles, saturation and channels are all within about 1%.
+- **Grain doesn't match.** Grain is 1.96 on the reference and 3.00 on yours, which is about 1.5x more. The form/grain ratio is 20.6 on the reference and 13.4 on yours, so yours is about 35% noisier relative to its shape.
+- **Native-resolution numbers hide this.** Measured at their own sizes, both images show grain 3.00 and look identical. That is misleading. Half-res rendering carries the same per-pixel noise, so when you view it at the same size as the reference, the noise is twice as coarse.
+
+I used a Lanczos downscale of the reference for that comparison. The tool warns that resizing alters grain statistics, so the exact 1.5x figure is approximate. The direction of the difference is clear, though.
+
+To get a trustworthy match, render at 480x360 or compare crops rendered at the same resolution.

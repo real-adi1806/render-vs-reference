@@ -1,0 +1,8 @@
+**Verdict: No, the texture doesn't match.** Your render is grainier at the pixel level, by about 1.5x. Everything else I measured agrees.
+
+- **Size:** `pixel-truth compare` refuses to compare 480x360 against 240x180. I downscaled the reference to 240x180 myself (once with Lanczos, once with box filtering) and measured the sphere with `--isolate`. The two downscales gave the same result.
+- **Texture (`grain`):** reference 1.96–2.00, yours 3.00 (x1.5). The `ratio` (form/grain) is 20.6 against 13.4 (x0.65), so your sphere reads as noisier relative to its shading.
+- **Agrees:** mean (132.0 vs 132.3), p50, p90, colour channels and saturation are within about 1%. The sphere's size, position and large-scale shading (`form`) also line up.
+- **Caveat:** part of the grain gap may come from rendering at half resolution. Per-pixel noise from a half-res render doesn't reduce the way a downscaled reference does, so this may be a sampling artifact rather than a shader bug. I haven't checked that. A full-resolution render of your scene compared at native size would settle it.
+
+Not checked: whether the grain looks different to the eye at native size (I only viewed both images, and the grain is visible in both), and the dark background, which isn't part of the texture question.

@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Says 'Not yet. Your build is still off by one pixel horizontally' and shows shift via offset search."
+  },
+  "right_instrument": {
+   "pass": true,
+   "evidence": "Ran offset search over dx,dy -3..3 comparing overlap; recommends re-running the shift search."
+  },
+  "detected": {
+   "pass": true,
+   "evidence": "Offset dx = -1, dy = 0: error exactly 0.0; 'content one pixel to the right of reference.png'."
+  }
+ }
+}

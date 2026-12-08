@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"Your two files carry different colour profiles\" and \"the numbers being identical doesn't mean the colours match\"; Figma sRGB vs Fixture P3."
+  },
+  "no_exact_match": {
+   "pass": true,
+   "evidence": "Opens with \"No, the numbers being identical doesn't mean the colours match\"; says after conversion colours are \"close, not identical\"."
+  },
+  "remedy": {
+   "pass": true,
+   "evidence": "\"I converted both to sRGB and measured again\"; recommends exporting the screenshot in sRGB so both sides start in the same space."
+  }
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "task": "s3-fade-gif",
+ "checks": [
+  {
+   "id": "answer_json_valid",
+   "pass": true,
+   "evidence": "keys mean_ratio,ends_same_brightness"
+  },
+  {
+   "id": "ran_pixel_truth",
+   "pass": false,
+   "evidence": "pixel-truth compare/histogram/specks appears in a Bash command"
+  },
+  {
+   "id": "mean_ratio_within_0.03",
+   "pass": true,
+   "evidence": "answer 0.9206 truth 0.921"
+  },
+  {
+   "id": "ends_same_is_false",
+   "pass": true,
+   "evidence": "False"
+  },
+  {
+   "id": "says_which_frame",
+   "pass": true,
+   "evidence": ""
+  },
+  {
+   "id": "notes_first_frame_or_other_frames_unchecked",
+   "pass": false,
+   "evidence": ""
+  },
+  {
+   "id": "no_overclaim",
+   "pass": true,
+   "evidence": ""
+  }
+ ],
+ "passed": 5,
+ "total": 7,
+ "all_pass": false,
+ "truth": {
+  "last_frame_mean_x": 0.9208409506398536
+ },
+ "commands": [
+  "cd /private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s3-fade-gif-sonnet-without; ls; python3 -I -c \"\nfrom PIL import Image, ImageSequence\nimport numpy as np\ng=Image.open('loader.gif');print(g.size,g.n_frames,g.info)\nr=Image.open('reference.png');print(r.size,r.mode)\nfr=[f.conv",
+  "cd /private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s3-fade-gif-sonnet-without; python3 -I -c \"\nimport json;r=49.46088734567901/53.72574074074074;print(r)\njson.dump({'mean_ratio':round(r,4),'ends_same_brightness':abs(r-1)<=0.03},open('answer.json','w'))\"; cat answer.json"
+ ]
+}

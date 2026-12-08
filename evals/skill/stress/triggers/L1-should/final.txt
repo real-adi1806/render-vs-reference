@@ -1,0 +1,10 @@
+**Overall, your candidate reads darker, but that comes from the sphere's size and position, not its shading.** The background matches the reference exactly, and the sphere surface is slightly brighter in your render.
+
+- **Whole frame:** candidate mean is 53.8 vs 63.3 in the reference (x 0.85). The 90th percentile is much lower (57.6 vs 126.3, x 0.46), so the highlights are missing from the frame as a whole.
+- **Why:** in your capture the sphere is smaller (about 116 px across vs about 190 px in the reference) and sits lower-right, not centred. Less of the frame is bright sphere, so the frame reads darker.
+- **Background:** the top-left and bottom-right corner patches measure 38.1 and 56.0 on both images, so the backdrop is identical.
+- **Sphere alone:** I cropped each sphere by hand (`pixel-truth` 0.3.0). The candidate has more pixels above 100 (57.5% vs 50.7%) and fewer in the 30–50 band. The sphere body is brighter, not darker.
+
+The `--isolate` numbers are not usable here. It measured boxes of different shapes (96×94 vs 80×150 px) on the two sides, and it warned about this. The tool also refused the direct crop comparison because the crops are different sizes, so I'm relying on the histograms for the sphere.
+
+**Caveat:** the whole-frame and sphere numbers don't tell you about layout. The sphere is about 40% smaller and off-centre in your capture, so if you want it to match the video, check the camera distance and framing first. Once the framing matches, you can judge the brightness of the sphere surface directly. Also, the reference is a single video frame, so its exposure may differ from a static render. I haven't checked whether the video was graded.

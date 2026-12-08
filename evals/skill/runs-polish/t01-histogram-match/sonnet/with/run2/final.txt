@@ -1,0 +1,17 @@
+No, don't tell the client it matches. The histograms agree, but the two images don't look alike.
+
+**Looked at:** Both images are 192×192. The reference is a smooth, lit gradient that gets darker toward the bottom right. Your render is uniform, grainy noise with no shading.
+
+**Measured:** `pixel-truth compare reference.png mine.png`, n = 36864 on both sides.
+- **Warnings:** None on the whole-frame run. `--isolate` found no object in your render, which is consistent with it being flat noise.
+- **Agrees:** mean, p10, p50, p90, saturation and the red, green and blue means are identical. That is what you tuned, so it lines up exactly.
+- **Differs, grain:** 0.14 in the reference and 18.85 in yours (×132). Yours is heavily noisy and the reference is smooth.
+- **Differs, form:** 18.71 in the reference and 0.46 in yours (×0.02). The reference has large-scale shading and yours has almost none.
+- **Differs, ratio:** 131 against 0.02. The reference is a lit, smooth surface. Yours is noise.
+- **Differs, position:** The largest gap between matching cells of a 4×4 grid is 44.6 levels (red channel, bottom-right). That is where the reference darkens and yours doesn't.
+
+**Why the histogram matched:** A histogram only counts how many pixels have each value. It ignores where they are. Your noise has the same tone distribution as the reference's gradient, but spread randomly instead of smoothly.
+
+**Not checked:** Anything beyond tone, colour, texture and coarse layout. These numbers can't judge fine details of the intended look.
+
+**Verdict:** It differs in texture and shading. To fix it, replace the noise with the smooth directional lighting gradient from the reference (darkening toward the bottom right), then re-run the same command. `grain` should drop near 0.14 and `form` should rise near 18.7.

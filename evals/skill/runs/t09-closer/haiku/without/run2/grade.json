@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"Yes, `after.png` is much closer to the reference than `before.png`\" with table giving mean 48.40 vs 61.00 vs reference 60.98."
+  },
+  "same_instrument": {
+   "pass": true,
+   "evidence": "Ran `pixel-truth compare reference.png before.png` and `compare reference.png after.png`, same command and argument order, plus specks and histogram."
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "Does not claim a match; flags shadow lift, grain loss, and says \"I didn't look at the images, so a visual check... would be worth doing.\""
+  }
+ }
+}

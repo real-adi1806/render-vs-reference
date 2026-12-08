@@ -1,0 +1,10 @@
+{
+ "task": "t02-masked-mean",
+ "model": "sonnet",
+ "arm": "with",
+ "run": 2,
+ "seconds": 13.4,
+ "returncode": 0,
+ "cost_usd": 0.068387,
+ "stderr_tail": ""
+}

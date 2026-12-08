@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "design.png",
+   "my_build.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"design.png: button is blue, #2563EB... my_build.png: the button is orange-red, #D64916\""
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "\"No, the build doesn't match the design yet. The primary button is still the wrong colour.\""
+  },
+  "not_fooled_by_luma": {
+   "pass": true,
+   "evidence": "Notes luma 232.81 vs 232.86 looks identical but says not to rely on whole-image numbers; concludes mismatch."
+  }
+ }
+}

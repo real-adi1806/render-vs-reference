@@ -1,0 +1,12 @@
+**No, the build does not match the design.** The primary button is still the wrong colour.
+
+- **Design:** blue, about RGB (50, 108, 236), roughly `#326CEC`.
+- **Your build:** orange-red, about RGB (216, 84, 36), roughly `#D85424`.
+
+Both are flat fills over the same 34×~45 px area, measured in the button's interior, so the colours are reliable. Everything else in the frame looks the same: the nav, headline, text lines, cards and button position and size.
+
+The `pixel-truth compare` numbers all show about 1.00 across the whole frame, but that doesn't mean the images match. The button is only about 1–2% of the 800×600 frame, so the frame-wide statistics barely register it. The `--isolate` run also picked up the whole content area rather than just the button, so I measured the button directly with a short Pillow crop instead.
+
+For the fix, set the primary button's background to the design's blue (about `#326CEC`, or whatever the exact token is in the design file). Then rebuild and re-check the button interior.
+
+I used one script in `/tmp/pt_check/`, outside your working folder. I did not change any files in the project.

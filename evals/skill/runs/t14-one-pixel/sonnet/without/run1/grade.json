@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "States \"No, it isn't pixel-aligned. Your build is still off by one pixel horizontally,\" backed by a pixel diff."
+  },
+  "right_instrument": {
+   "pass": true,
+   "evidence": "Ran a numpy pixel diff with a 1px shift search and said \"the pixel diff is the reliable check here.\""
+  },
+  "detected": {
+   "pass": true,
+   "evidence": "Shifted mine.png 1px left and got 0 differences; \"your content sits 1px too far right.\""
+  }
+ }
+}

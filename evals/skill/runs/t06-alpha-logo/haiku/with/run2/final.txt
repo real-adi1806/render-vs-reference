@@ -1,0 +1,25 @@
+Yes, they're the same logo. The difference is in the invisible pixels, not the artwork.
+
+**What's going on**
+
+- Both files are 320×240 RGBA with an identical alpha channel. The visible pixels are identical too.
+- About 67% of each image is fully transparent (alpha 0). Those pixels have no visible colour, but they still store RGB values, and the two tools wrote different ones. In logo_a they are white (255); in logo_b they are black (0).
+- Your script ignored alpha, so it averaged those hidden values. That's why the means differ so much.
+- I couldn't reproduce your exact numbers. Ignoring alpha I get 215.8 and 45.3, close to your 220.9 and 50.3. The gap is probably from how your script converts to grayscale, but I haven't confirmed that.
+
+**What pixel-truth showed**
+
+Both images need a background, since transparent pixels have no colour of their own. I flattened each onto two backgrounds and compared:
+
+- **White:** every statistic matches exactly. Mean 225.20 on both, zero delta on every field, largest gap 0.00 levels.
+- **#0b0c12 (near-black):** every statistic matches exactly. Mean 52.61 on both, zero delta on every field.
+
+I also viewed both images at native size. They look the same.
+
+**Verdict:** no visible difference on either background, and the two files are pixel-identical once composited. The only difference is the hidden RGB under transparent pixels.
+
+**Not checked:** I didn't test other backgrounds or how either file renders in your app.
+
+**Fixes if you need them:**
+- When you measure brightness, flatten onto a known background first, or ignore pixels where alpha is 0.
+- If the hidden values matter to you (some tools and compressors can expose them), re-export one file with the same colour under transparency as the other, or ask the tool that wrote them to clear transparent pixels to black.

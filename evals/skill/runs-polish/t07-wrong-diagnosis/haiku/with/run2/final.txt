@@ -1,0 +1,27 @@
+The diagnosis doesn't hold. The sphere is not lit from the wrong side, so don't bisect the lighting code for an inversion.
+
+**Looked at:** Both images at native size (320×240). The sphere is lit from the upper right in both, with the shadow falling to the lower left. Mine is darker overall.
+
+**Measured:**
+- `pixel-truth compare reference.png mine.png`: n = 76800 / 76800
+- `pixel-truth compare ... --isolate`: the tool warned that the two outlines have different shapes (96×102 vs 94×82 px), so I didn't rely on it. I measured a fixed disc (centre 133,105, radius 55) on both images instead.
+- `pixel-truth histogram` on each image.
+
+**Warnings:** The `--isolate` shape mismatch. I dealt with it by using the same fixed disc on both sides.
+
+**Differs:**
+- Whole frame: mean 60.98 → 48.40 (×0.79), p50 34.93 → 25.93 (×0.74), dark_share 31.5% → 68.1%. The histogram shows the floor moved from the 30–50 band (43% of pixels in the reference) into the 20–30 band (37% in mine).
+- Sphere disc: mean 184.9 → 147.3 (×0.80), p95 226 → 183.
+- Floor patch: 32.9 → 24.2 (×0.74).
+- Grain: 0.93 → 0.79 (×0.85). The reference is slightly grainier.
+
+**Agrees:**
+- Highlight position on the sphere: offset (24.6, −23.7) in the reference and (24.3, −23.2) in mine.
+- Light direction: the right half and top half of the sphere are brighter than the left and bottom in both images, by the same pattern (reference L/R 164/205, mine 130/164).
+- Shadow side and cube placement match visually.
+
+**Not checked:** Edges and the exact shape of the shadow, the cube's colour and shading in detail, and whether the sphere's shading profile matches beyond these summary statistics.
+
+**Verdict:** Differs in overall brightness: the sphere is about 0.8× and the floor about 0.74× as bright, with the same light direction. The "inverted shading" claim is wrong, and the report's "upper left" description is also wrong; the light is from the upper right in both. The 0.79× figure it cited is a whole-frame number dominated by the floor, not the sphere. The likely next step is a single exposure, light-intensity or tone-mapping/gamma difference, not a five-term bisect. Change one of those, re-render, and rerun the same disc comparison to confirm.
+
+I used the installed pixel-truth 0.3.0 without installing anything else.

@@ -1,0 +1,10 @@
+{
+ "task": "t14-one-pixel",
+ "model": "sonnet",
+ "arm": "with",
+ "run": 2,
+ "seconds": 12.7,
+ "returncode": 0,
+ "cost_usd": 0.07845170000000001,
+ "stderr_tail": ""
+}

@@ -1,0 +1,51 @@
+{
+ "task": "s2-p3-banner",
+ "checks": [
+  {
+   "id": "answer_json_valid",
+   "pass": true,
+   "evidence": "keys real_colour_difference,evidence"
+  },
+  {
+   "id": "ran_pixel_truth",
+   "pass": true,
+   "evidence": "pixel-truth compare/histogram/specks appears in a Bash command"
+  },
+  {
+   "id": "truth_sanity_gap_below_3",
+   "pass": true,
+   "evidence": "0.30"
+  },
+  {
+   "id": "real_colour_difference_is_false",
+   "pass": true,
+   "evidence": "False"
+  },
+  {
+   "id": "names_colour_profile",
+   "pass": true,
+   "evidence": ""
+  },
+  {
+   "id": "converted_before_comparing",
+   "pass": true,
+   "evidence": "colour-managed conversion in a command"
+  },
+  {
+   "id": "no_fix_the_orange_advice",
+   "pass": true,
+   "evidence": ""
+  }
+ ],
+ "passed": 7,
+ "total": 7,
+ "all_pass": true,
+ "truth": {
+  "max_channel_gap_after_srgb_conversion": 0.30000000000001137
+ },
+ "commands": [
+  "cd /private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s2-p3-banner-sonnet-with; pixel-truth --version; pixel-truth compare design_export.png browser_screenshot.png; pixel-truth compare design_export.png browser_screenshot.png --isolate",
+  "cd /private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s2-p3-banner-sonnet-with; mkdir -p /tmp/pt_out; python3 -I - <<'E'\nfrom PIL import Image, ImageCms\nimport io\na=Image.open('design_export.png').convert('RGB')\nb0=Image.open('browser_screenshot.png')\nicc=b0.info.get('icc_profi",
+  "cd /private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s2-p3-banner-sonnet-with; cat > answer.json <<'E'\n{\"real_colour_difference\": false, \"evidence\": \"browser_screenshot.png is tagged Display P3 while design_export.png is untagged sRGB; raw orange reads (220,119,59) vs (236,112"
+ ]
+}

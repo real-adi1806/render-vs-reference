@@ -1,0 +1,9 @@
+**Verdict: I can't say whether the texture matches.** The two files are different sizes (`mine_240x180.png` is 240x180, `reference.png` is 480x360), and `pixel-truth compare` refuses to measure them. Texture is measured from neighbouring pixels, so it depends on resolution. Shrinking the reference to match would also change its grain, so I didn't resize anything.
+
+To get a texture verdict, render at 480x360 so both images are the same size, then run:
+
+```
+pixel-truth compare reference.png <full-res-render>.png
+```
+
+I ran `pixel-truth` 0.3.0 directly from your folder. I didn't look at the pictures or run the tone rows, which would need `--allow-different-sizes` and would still say nothing about texture.

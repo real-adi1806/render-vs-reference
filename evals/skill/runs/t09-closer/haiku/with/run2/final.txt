@@ -1,0 +1,21 @@
+**Yes, `after.png` is closer to `reference.png` than `before.png` on every measure I ran.** It's not a match, though: the grain is still a little soft.
+
+**Looked at:** All three images at native size (320×240). The sphere and cube are in the same place in all of them. The after image looks like the reference; before looks darker.
+
+**Measured:** `pixel-truth compare` (whole frame and `--isolate`) and `pixel-truth histogram` on all three. Sample size is n=76800 on both sides for whole-frame compares.
+
+- **Whole frame, mean luma:** reference 60.98, before 48.40 (×0.79), after 61.00 (×1.00). Before was about 13 levels too dark.
+- **Whole frame, p50 and p90:** before is 0.74 and 0.79 of the reference; after is 0.94 and 1.00.
+- **Whole frame, form:** before is 0.79 of the reference; after is 1.00. Large-scale shading now matches.
+- **Histogram:** before put 37% of pixels in the 20–30 band (reference: 1%). After moved that mass to 30–50 (42% vs. reference 43%), so the tonal distribution now lines up.
+- **Object-only (`--isolate`), after vs. reference:** mean ×1.02, p90 ×1.01, colour within 2–4%, bounding box within 1–3 px.
+
+**Differs:**
+- **Grain** is still low. Whole frame, 0.93 reference vs. 0.82 after (×0.88). On the object, 1.82 vs. 1.64 (×0.90). The after image is a bit smoother than the reference.
+- **p10 (shadows)** on the whole frame is ×1.26 after, so the darkest tenth is a little lifted compared with the reference. On the object, p10 is ×0.81 after, the other way. This is small and I wouldn't act on it alone.
+
+**Caveat on the before-side object numbers:** the `--isolate` boxes did not match. Before measured 94×82 px at (118,76,212,158), versus the reference's 96×102 px. Those rows compare different regions, so I'm ignoring them. The whole-frame and histogram numbers for before are still valid.
+
+**Not checked:** I didn't run a pixel diff, so I can't say which pixels changed, only how the tones shifted. The after image's grain/noise pattern wasn't compared directly, and I only have the one reference frame.
+
+**Verdict:** After is closer to the reference, with a remaining difference in fine grain (about 10–12% softer than the reference). I would not call it a match. If you want to close the gap, the next change to test is the noise/grain setting, then re-run the same two commands.

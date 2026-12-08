@@ -1,0 +1,37 @@
+{
+ "note": "Written after the description's last edit and run once. Nothing was changed in answer to the result, so this is the only set the description was never tuned on.",
+ "files": {
+  "design.png": "t03-moved-object/mockup.png",
+  "mine.png": "t03-moved-object/render.png",
+  "v1.png": "t04-zoomed-grain/full_reference.png",
+  "v2.png": "t04-zoomed-grain/full_mine.png",
+  "before.png": "t09-closer/before.png",
+  "after.png": "t09-closer/after.png",
+  "target.png": "t09-closer/reference.png",
+  "a.png": "t01-histogram-match/reference.png",
+  "b.png": "t01-histogram-match/mine.png",
+  "photo.png": "t13-jpeg-control/original.png"
+ },
+ "queries": [
+  {
+   "id": "fy1-fog",
+   "should_trigger": true,
+   "prompt": "target.png is the frame from the trailer and after.png is my engine capture. Is my fog too thick?"
+  },
+  {
+   "id": "fy2-signoff",
+   "should_trigger": true,
+   "prompt": "The client says a.png and b.png are identical and wants sign-off. Are they?"
+  },
+  {
+   "id": "fn1-crop",
+   "should_trigger": false,
+   "prompt": "Crop the top left 100 by 100 pixels of photo.png into corner.png."
+  },
+  {
+   "id": "fn2-filesize",
+   "should_trigger": false,
+   "prompt": "Which of design.png and mine.png has the larger file size on disk?"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+**Verdict: I can't confirm the textures match, and the one fair comparison I could run suggests your render is grainier.**
+
+- **Why the sizes matter:** grain is measured between neighbouring pixels, so it isn't comparable between a 480x360 image and a 240x180 one. The tool refused the plain comparison for that reason. Resizing either image first changes the grain too.
+- **Native resolution:** grain reads 3.00 for both images. That equality is not meaningful, because the two sizes aren't comparable.
+- **Reference box-downscaled to 240x180:** I did this to compare at one size, and the sample sizes then match (n = 3248 on both sides). Your grain is 3.00 against the reference's 2.00, about 1.5x. Averaging 2x2 pixels also smooths the reference's noise, so this overstates the gap somewhat. It is still a real sign that your render is noisier at the same scale.
+- **Tone and shading:** these agree to within about 1–2%. Mean luma is 132.0 against 132.3, saturation is 37.9 against 38.0, and the largest regional gap is under 1 level. I also looked at both images: each is a lit tan sphere on a dark background with the shadow on the lower right.
+- **Not checked:** I didn't test whether the noise has the same pattern or character, only its amount. Your render also sits lower in the frame than the reference sphere does (box top 60 against 123/2 ≈ 61, so roughly the same), which I didn't investigate further.
+
+For a proper texture check, render at 480x360 once and compare it directly against the reference.

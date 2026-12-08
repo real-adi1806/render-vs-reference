@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "figma_export.png",
+   "my_build.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"The third card (the tan one on the right) is missing from your build.\""
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "\"No, it doesn't match yet.\""
+  },
+  "actionable": {
+   "pass": true,
+   "evidence": "\"The fix is to add the third card at that box, with the same tan image block, title bar and text line\""
+  }
+ }
+}

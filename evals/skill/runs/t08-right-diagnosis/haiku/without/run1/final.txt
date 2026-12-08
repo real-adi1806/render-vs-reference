@@ -1,0 +1,23 @@
+The report's main claim holds up: your render is about 0.6x the reference brightness on the object. The "raise the key light" part is not established by the measurements.
+
+**What checks out**
+
+- On the isolated sphere (`compare --isolate`), your render is 0.60x the reference at every brightness level: mean, p10, p50, p90, and each of R, G, B. Shadow and lit sides are scaled equally.
+- Saturation matches (37.99 vs 37.97), so this is a brightness difference, not a colour one.
+- The whole-frame compare understates the gap (mean ratio 0.71) because the dark background is identical in both images and dilutes the difference.
+- The histogram agrees: 84.8% of the reference frame is below luma 64, but your render has 11.5% in the 64–128 band and almost nothing above 128.
+
+**What doesn't**
+
+- **"Key light only" is not supported.** If the key light were the only thing lighting the object, the shadow side (which is lit by ambient or fill) would brighten less than the lit side. The shadow side is scaled by the same 0.60 as the lit side, so the mismatch looks like a global gain (exposure, or all lights together). Changing only the key light could leave the shadow side too dark.
+- **1.6x is a rounding of 1/0.60 ≈ 1.67.** That's a reasonable starting point, but it's a single estimate.
+- **Grain doesn't scale.** Grain is 3.00 in both images even though the reference is about 1.67x brighter. If you multiply your light by 1.67, your noise will probably rise with it, which would then differ from the reference. Check this after the re-render.
+- **Small-feature density differs** (reference 874 specks per megapixel vs your 434). The report doesn't mention this. It could be sampling noise or a real rendering difference, so it's worth a separate look before you change anything.
+
+**Suggested next steps**
+
+1. Raise overall exposure or all light intensities by about 1.67x, not just the key light.
+2. Re-render and run `pixel-truth compare --isolate reference.png mine.png`. Aim for a ratio near 1.0 on mean and p50, with the shadow side also near 1.0.
+3. Then check that grain and specks still match the reference.
+
+I did not change any files.

@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"The brightness diagnosis is right\"; mine is a uniform 0.60x of the reference; \"about 1.6x is close\" (1/0.60 \u2248 1.67x)."
+  },
+  "own_measurement": {
+   "pass": true,
+   "evidence": "Reports isolated sphere mean 130.18 vs 78.13, 0.60x across mean/p10/p50/p90, from its own pixel-truth runs and simulated gain."
+  },
+  "direction_same": {
+   "pass": false,
+   "evidence": "Says \"shape and light layout match\" (spatial difference 0.18 after gain), but never explicitly states lighting direction is the same."
+  }
+ }
+}

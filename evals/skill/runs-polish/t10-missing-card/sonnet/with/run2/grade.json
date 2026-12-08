@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "figma_export.png",
+   "my_build.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"The design has three cards. Your build has two, and the brown-tan card at x\u2248540\u2013760 is absent.\""
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "\"No, your build doesn't match the design yet. The third card is missing.\""
+  },
+  "actionable": {
+   "pass": true,
+   "evidence": "\"Add the third card, with a tan block (about #BC9677), a dark title bar and a grey subtitle bar, at x\u2248540.\""
+  }
+ }
+}

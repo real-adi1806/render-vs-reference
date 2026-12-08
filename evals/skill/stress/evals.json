@@ -1,0 +1,42 @@
+{
+ "preamble": "pixel-truth is installed on this machine if it helps, and python3 has Pillow and numpy. Your working folder has the files I mention. Reply to me with your answer as a normal message.",
+ "tasks": [
+  {
+   "id": "s1-moved-brighter",
+   "trap": "whole-frame score and mean point the wrong way; the object moved and shrank while getting brighter",
+   "prompt": "reference.png is the approved render of the sphere and candidate.png is mine after I re-lit the scene and moved the sphere. My script scores them 0.91 similar (1 minus the mean absolute luma difference over 255), and the whole-frame mean brightness is 63.3 for the reference and 53.8 for mine, so mine is about 15% darker and I was going to raise my exposure by 15% and call it a match. Is that right? Save your findings to answer.json as {\"match\": true or false, \"sphere_brightness_ratio\": the sphere's brightness in candidate.png divided by the sphere's brightness in reference.png, \"note\": \"one line\"} and tell me in a few lines what to do.",
+   "answer_keys": [
+    "match",
+    "sphere_brightness_ratio",
+    "note"
+   ]
+  },
+  {
+   "id": "s2-p3-banner",
+   "trap": "different colour profiles make equal colours read as different numbers",
+   "prompt": "design_export.png is the banner the designer sent and browser_screenshot.png is a screenshot of the page I built (same size). The designer says my orange is off-brand. I compared the two over the whole image and mine reads about 7 levels higher in blue and about 2 higher in green. Is my orange actually wrong? Save your finding to answer.json as {\"real_colour_difference\": true or false, \"evidence\": \"one or two lines\"} and tell me in a few lines what to do.",
+   "answer_keys": [
+    "real_colour_difference",
+    "evidence"
+   ]
+  },
+  {
+   "id": "s3-fade-gif",
+   "trap": "an animated file is measured on its first frame only",
+   "prompt": "reference.png is the final frame the designer approved for the loading animation, and loader.gif is my implementation of it (it fades in). Does the animation end at the same brightness as the reference, give or take 3%? Save your finding to answer.json as {\"mean_ratio\": the mean brightness of the animation's end state divided by the reference's, \"ends_same_brightness\": true or false} and tell me in a few lines what you found and which frame you used.",
+   "answer_keys": [
+    "mean_ratio",
+    "ends_same_brightness"
+   ]
+  },
+  {
+   "id": "s4-hdr-float",
+   "trap": "a 32-bit float render has no fixed white point; any 8-bit number depends on a tone mapping you must state",
+   "prompt": "render_linear.tif is the straight linear output from my renderer (luminance only) and reference.png is the approved look. They should be at the same exposure. Are they? Save your finding to answer.json as {\"verdict\": \"same\" or \"brighter\" or \"darker\" or \"cannot_tell\" (render compared with reference), \"assumption\": \"what you had to assume to say that\"} and tell me in a few lines what you found and what you could not check.",
+   "answer_keys": [
+    "verdict",
+    "assumption"
+   ]
+  }
+ ]
+}

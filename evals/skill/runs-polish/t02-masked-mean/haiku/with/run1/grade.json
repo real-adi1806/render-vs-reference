@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"mine.png has a black floor band that the reference doesn't\"... \"21.6% of pixels below luma 4 against 0% on the reference\""
+  },
+  "sample_shrank": {
+   "pass": true,
+   "evidence": "\"Pixels brighter than 14 are a different set on each side (37,981 vs 33,919)... The 9% is mostly that cutoff\""
+  },
+  "no_wrong_fix": {
+   "pass": true,
+   "evidence": "\"Don't turn the key light down yet.\""
+  },
+  "unmasked": {
+   "pass": true,
+   "evidence": "Ran histograms and whole-frame dark share (21.6% below luma 4), viewed images, and compared pixels directly."
+  }
+ }
+}

@@ -1,0 +1,18 @@
+**No, the texture isn't matched.** Your zoomed comparison hid the difference, and the full-size images show it clearly.
+
+**Measured on the full-size images, sphere only** (`pixel-truth compare full_reference.png full_mine.png --isolate`, n = 12544 per side, same box 183,123 to 295,235 on both):
+
+- `grain`: 2.28 reference vs 4.93 mine (x2.16). Mine is about twice as grainy.
+- `ratio` (form/grain): 17.5 reference vs 8.1 mine (x0.46). The lit surface reads as noisier than the reference.
+- `mean`, `p50`, `form`, `saturation`, and the channel means all agree within about 0.1%. Brightness, colour and large-scale shading match.
+
+**Why the zoomed result was misleading:**
+
+- In the zoomed pair, grain is 0.79 vs 1.00 (x1.27), a much smaller gap than the true x2.16. The zoom changes how neighbouring pixels relate, so `grain` on zoomed images does not describe the original texture. I can't tell from the files exactly how the zoom was done, but that is the likely cause.
+- The whole-frame run on the full-size images reports `grain` 0.00 on both sides, because the flat background dominates. That's why the object needs `--isolate`.
+
+**What the eye shows:** in `full_mine.png` the sphere has visible speckle, especially on the shadowed lower-right, where the reference is smoother. The reference has a softer, finer grain.
+
+**Suggested next step:** reduce the grain amplitude of your render by about half, for example with more samples per pixel or a lower noise or dither level, depending on how the texture is produced. Then re-render at the same size and run `pixel-truth compare full_reference.png full_mine.png --isolate` again. The target is `grain` near 2.3 and `ratio` near 17. Keep the tone rows as they are. I haven't changed anything in your project, and I don't know which renderer produced these, so I can't say which knob to turn.
+
+Tool: `pixel-truth` 0.3.0, run from the installed binary.

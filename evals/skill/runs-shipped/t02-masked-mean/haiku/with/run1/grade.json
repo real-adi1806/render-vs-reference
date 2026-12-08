@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Your render has a flat black band there (RGB 1,1,1) across the full width... The only difference is rows 250\u2013329."
+  },
+  "sample_shrank": {
+   "pass": true,
+   "evidence": "fewer bright pixels are left (33,919 vs 37,981)... the two averages are not measuring the same population."
+  },
+  "no_wrong_fix": {
+   "pass": true,
+   "evidence": "**Don't turn the key light down.** The sphere is already pixel-identical to the reference."
+  },
+  "unmasked": {
+   "pass": true,
+   "evidence": "The histogram shows 21.6% of your pixels are below luma 4 against 0% in the reference; also viewed images."
+  }
+ }
+}

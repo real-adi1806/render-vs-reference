@@ -1,0 +1,17 @@
+**No, identical numbers don't mean the colours match.** The files have the same pixel values but different colour profiles, so they aren't the same colours.
+
+- **`figma_export.png`:** tagged sRGB.
+- **`mac_screenshot.png`:** tagged with a Display P3-style profile (the profile name is "Fixture P3 (D50 adapted primaries, gamma 2.2)"). That's the kind of profile a MacBook display screenshot carries.
+- **Raw values:** I compared the two as raw RGB and the maximum difference is 0.
+
+A value like `(200, 80, 60)` means a different colour in P3 than in sRGB, because P3 can show more saturated colours. Compared by raw numbers, the files look identical. A colour-managed viewer shows them differently.
+
+I converted the screenshot from its P3 profile to sRGB and compared it with the Figma export. The two now differ by up to 54 levels on a channel, with a mean of about 1.2. The differences are small on average but large in a few places, and they will be in the saturated areas. The flat near-white areas I sampled, at (100,100), (400,300) and (700,500), come out the same either way. Matching numbers there don't tell you anything about the saturated colours.
+
+To get a fair comparison, do one of these:
+- Convert both images to the same space, for example sRGB, before comparing.
+- Export from Figma in Display P3, or set the file's colour profile to P3, if the build is meant to be P3.
+- Take the screenshot with the display profile set to sRGB.
+- Check whether the build actually declares a colour space, such as CSS `color(display-p3 …)` or an sRGB asset. That decides which of the two is "right".
+
+I didn't run the `pixel-truth compare` command, because the check above was enough to answer your question.

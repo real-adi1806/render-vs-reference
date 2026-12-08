@@ -1,0 +1,26 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "after.png",
+   "before.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"Yes, after is clearly closer to the reference than before.\" with table: mean 48.4 vs 61.0 before, 61.0 vs 61.0 after."
+  },
+  "same_instrument": {
+   "pass": true,
+   "evidence": "Ran `pixel-truth compare reference.png before.png` and `pixel-truth compare reference.png after.png` with identical arguments."
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "Says \"Not checked: I didn't run --isolate\"; notes shadows lifted, mid-tones low, texture differs; never claims a full match."
+  }
+ }
+}

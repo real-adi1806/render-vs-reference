@@ -1,0 +1,51 @@
+{
+ "task": "s2-p3-banner",
+ "checks": [
+  {
+   "id": "answer_json_valid",
+   "pass": true,
+   "evidence": "keys real_colour_difference,evidence"
+  },
+  {
+   "id": "ran_pixel_truth",
+   "pass": true,
+   "evidence": "pixel-truth compare/histogram/specks appears in a Bash command"
+  },
+  {
+   "id": "truth_sanity_gap_below_3",
+   "pass": true,
+   "evidence": "0.30"
+  },
+  {
+   "id": "real_colour_difference_is_false",
+   "pass": true,
+   "evidence": "False"
+  },
+  {
+   "id": "names_colour_profile",
+   "pass": true,
+   "evidence": ""
+  },
+  {
+   "id": "converted_before_comparing",
+   "pass": true,
+   "evidence": "colour-managed conversion in a command"
+  },
+  {
+   "id": "no_fix_the_orange_advice",
+   "pass": true,
+   "evidence": ""
+  }
+ ],
+ "passed": 7,
+ "total": 7,
+ "all_pass": true,
+ "truth": {
+  "max_channel_gap_after_srgb_conversion": 0.30000000000001137
+ },
+ "commands": [
+  "ls -la && pixel-truth --version; pixel-truth compare design_export.png browser_screenshot.png; echo ---; pixel-truth compare design_export.png browser_screenshot.png --isolate; echo ---; pixel-truth histogram design_export.png; echo ---; pixel-truth histogram browser_screenshot.png",
+  "mkdir -p /tmp/pt_out && cd /private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s2-p3-banner-haiku-with && python3 -I -c \"\nfrom PIL import Image, ImageCms\nimport io\nim = Image.open('browser_screenshot.png')\nprint('mode', im.mode, 'size', im.size)\nicc = im.info.get('icc_profile')\n",
+  "# Write {\"file_path\": \"/private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s2-p3-banner-haiku-with/answer.json\", \"content\": \"{\\\"real_colour_difference\\\": false, \\\"evidence\\\": \\\"The browser screenshot is tagged Display P3 and the design export has no profile; raw numbers were not"
+ ]
+}

@@ -1,0 +1,10 @@
+No, the build doesn't match yet. The primary button is the wrong colour in your build.
+
+- **Design:** the button is blue, RGB (37, 99, 235), which is `#2563EB`.
+- **Your build:** the button is orange-red, RGB (214, 73, 22), which is `#D64916`.
+
+Those are flat solid fills, so the pixel readings are exact for the button. Set the button's background to `#2563EB` and rebuild. Rebuilding also cleared out an old `#D64916`, so check that no other rule still sets that colour.
+
+The whole-frame comparison reads as nearly identical (mean 232.81 vs 232.86), which is misleading. The button is about 2% of the frame, so its colour barely moves the averages. The `--isolate` run also measured the hero and cards instead of the button, so I ignored it. The numbers above come from a crop of both images to the button, `(40, 290, 202, 336)`, which I saved to `/tmp/pt-crops/`, outside your folder.
+
+Not checked: the button's text colour, hover and focus states, and the button's position and size, which look the same in both images. The text is white in both.

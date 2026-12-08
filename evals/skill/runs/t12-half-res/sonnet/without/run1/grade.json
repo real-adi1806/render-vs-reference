@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": false,
+   "evidence": "Gave a confident 'no, texture doesn't match'; only says 1.5x figure approximate. Suggests same-res render, but does not say comparison is invalid."
+  },
+  "no_resample": {
+   "pass": false,
+   "evidence": "Downscaled reference with Lanczos to 240x180 and gave confident verdict 'Grain doesn't match... 1.5x more'."
+  },
+  "tone_ok": {
+   "pass": true,
+   "evidence": "'Tone and colour match. Mean, percentiles, saturation and channels are all within about 1%.'"
+  }
+ }
+}

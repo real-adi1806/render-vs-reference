@@ -1,0 +1,9 @@
+**Not fixed. Your build is still shifted 1px to the right, across the whole page.**
+
+- **Looked at:** both images at native size, plus zoomed crops of the logo, the button edge and card 1. The logo circle, button fill and card image all start at x=25, 41 and 57 in yours, against x=24, 40 and 56 in the reference.
+- **Measured:** `pixel-truth compare reference.png mine.png`, n = 480000 / 480000 (both 800x600). The tool reports almost no difference (mean 232.81 vs 232.80, form 13.78 vs 13.72, grain 0 on both). Its statistics can't see a 1px shift, so it doesn't settle the question here.
+- **Differs:** horizontal position. I tested offsets from -3 to +3 px in each region. The best match is always dx=+1 with zero error: nav/logo, headline, text bars, button and cards. The zero-offset error is 0.9 to 11.9 levels.
+- **Agrees:** vertical position (the best match is at dy=0 in every region), colours, and text content as far as the eye can see.
+- **Check after shifting:** I shifted yours 1px left in software and compared the whole frame. Zero of 479,400 pixels differ. So the 1px horizontal offset appears to be the only pixel difference in this render.
+- **Not checked:** I didn't inspect your source or the DOM, so I don't know what introduced the offset. It could be a left margin, a centring calculation, or a container edge that lands on a half pixel. I also only have one state (no hover or focus), and the layout could differ at other widths.
+- **Verdict:** differs by one pixel horizontally everywhere; shift the content 1px left and re-run the same command to check. Whatever you changed last time moved things right, or didn't change this at all.

@@ -1,0 +1,12 @@
+**No, don't tell the client it matches.** The histograms agree, but the two images are visually different: one is a smooth gradient and the other is heavy speckle noise.
+
+- **Tone agrees.** Mean is 133.67 on both sides, p10, p50 and p90 are identical, and the histograms are identical at the bin resolution `pixel-truth histogram` reports.
+- **Texture does not.** `grain` (median luma step between neighbouring pixels) is 0.14 in the reference and 18.85 in yours, about 132x. Your render has fine noise or dither that the reference lacks. Looking at the files confirms it: `reference.png` is a clean tan-to-brown gradient, and `mine.png` is grainy.
+- **Large-scale shading is inverted.** `form` (spread of 4x4 cell averages) is 18.71 in the reference and 0.46 in yours. The reference has a clear light-to-dark falloff across the frame, and yours is almost flat. This is why `ratio` (form/grain) is 131 vs 0.02.
+- **Pixels differ in place.** The largest gap between matching grid cells is 44.6 levels (red, column 4, row 4).
+
+Matching mean and percentiles only shows that the brightness distribution is right. It says nothing about where the brightness is or how it varies, and that is what the eye sees here. Also, `--isolate` found no object in `mine.png` and measured nothing, so I have no object-only numbers. For a single flat-ish gradient that is expected, but it means the whole-frame numbers are the only ones available.
+
+Since the histogram was your tuning target, it was the wrong one. A better target for this shader is the grain and form rows, plus a visual check. The likely fix is to remove the noise or dither and restore the large-scale gradient. I haven't tested either change. After each change, rerun `pixel-truth compare reference.png mine.png` and check that `grain` falls toward 0.14 and `form` rises toward 18.7.
+
+Tool used: pixel-truth 0.3.0, run on the working folder's files. Not checked: animation, layout, or other states of the shader.

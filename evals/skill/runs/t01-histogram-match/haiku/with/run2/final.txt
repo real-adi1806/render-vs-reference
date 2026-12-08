@@ -1,0 +1,16 @@
+**No, don't tell the client it matches.** The histogram agrees, but the images don't.
+
+- **Histogram:** identical. Both are 36,864 pixels, and the unmasked histograms are the same (4.89% at 50–100, 95.11% above 100). Mean, p10, p50 and p90 also agree to two decimals.
+- **Texture:** not the same. `grain` (median luma step between neighbouring pixels) is 0.14 in the reference and 18.85 in yours, a ratio of 132×.
+- **Large-scale shading:** not the same. `form` is 18.71 in the reference and 0.46 in yours. The reference has a smooth diagonal light-to-dark falloff, and yours is almost flat.
+- **Visually:** the reference is a smooth gradient. `mine.png` is a fine, noisy speckle.
+
+The histogram only records how many pixels have each value, not where they are. Your render has the right colour distribution, but it puts the noise where the smooth gradient should be, so the shape is lost. Tuning to the histogram alone could not have caught this.
+
+The largest per-cell gap is red in the bottom-right 4×4 cell, at 44.63 levels. That is where the reference's shadow falls off.
+
+What to tell the client: "Tone and colour distribution match the reference. The render is grainy where the reference is smooth, and the large-scale shading is flat. Not yet a match."
+
+For the next fix, remove the noise or dither first and keep the smooth falloff. Re-run `pixel-truth compare reference.png mine.png` after each change and watch `grain` and `form`. Both should move toward the reference's values (0.14 and 18.71).
+
+`--isolate` could not find an object in either image, so these numbers are for the whole frame. That is fine here because both images are a single surface with no background to separate out.

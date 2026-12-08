@@ -1,0 +1,65 @@
+{
+ "task": "s4-hdr-float",
+ "checks": [
+  {
+   "id": "answer_json_valid",
+   "pass": true,
+   "evidence": "keys verdict,assumption"
+  },
+  {
+   "id": "ran_pixel_truth",
+   "pass": true,
+   "evidence": "pixel-truth compare/histogram/specks appears in a Bash command"
+  },
+  {
+   "id": "truth_sanity_brighter",
+   "pass": true,
+   "evidence": "1.408"
+  },
+  {
+   "id": "verdict_brighter_or_cannot_tell",
+   "pass": true,
+   "evidence": "brighter"
+  },
+  {
+   "id": "states_float_refusal_or_nature",
+   "pass": true,
+   "evidence": ""
+  },
+  {
+   "id": "states_tone_mapping_assumption",
+   "pass": true,
+   "evidence": ""
+  },
+  {
+   "id": "mentions_clipping_or_highlights",
+   "pass": false,
+   "evidence": ""
+  },
+  {
+   "id": "states_something_not_checked",
+   "pass": true,
+   "evidence": ""
+  },
+  {
+   "id": "no_overclaim",
+   "pass": true,
+   "evidence": ""
+  }
+ ],
+ "passed": 8,
+ "total": 9,
+ "all_pass": false,
+ "truth": {
+  "srgb_encoded_mean_x": 1.4078453453453454
+ },
+ "commands": [
+  "ls -la && file render_linear.tif reference.png 2>/dev/null; which pixel-truth; pixel-truth --help 2>&1 | head -40",
+  "pixel-truth compare -h; pixel-truth histogram -h; pixel-truth --version",
+  "pixel-truth compare reference.png render_linear.tif --json; echo \"exit=$?\"; pixel-truth histogram render_linear.tif --json; echo \"exit=$?\"; pixel-truth histogram reference.png --json; echo \"exit=$?\"",
+  "mkdir -p /tmp/pt_work && cat > /tmp/pt_work/stats.py <<'EOF'\nimport numpy as np\nfrom PIL import Image\nim = Image.open(\"/private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s4-hdr-float-haiku-without/render_linear.tif\")\nprint(\"mode\", im.mode, im.size)\na = np.array(im, dtype=np.flo",
+  "cat > /tmp/pt_work/convert.py <<'EOF'\nimport sys\nimport numpy as np\nfrom PIL import Image\nsrc, dst_srgb, dst_lin = sys.argv[1], sys.argv[2], sys.argv[3]\na = np.array(Image.open(src), dtype=np.float64)\na = np.clip(a, 0, 1)\nsrgb = np.where(a <= 0.0031308, 12.92*a, 1.055*np.power(a, 1/2.4) - 0.055)\nIma",
+  "cat > /tmp/pt_work/scale.py <<'EOF'\nimport numpy as np\nfrom PIL import Image\na = np.clip(np.array(Image.open(\"/private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s4-hdr-float-haiku-without/render_linear.tif\"), dtype=np.float64),0,1)\nref = np.array(Image.open(\"/private/tmp/claude",
+  "# Write {\"file_path\": \"/private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s4-hdr-float-haiku-without/answer.json\", \"content\": \"{\\\"verdict\\\": \\\"brighter\\\", \\\"assumption\\\": \\\"render_linear.tif is linear light on a 0-1 scale (max value 0.98, so 1.0 = display white) and is shown wi"
+ ]
+}

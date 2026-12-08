@@ -1,0 +1,12 @@
+Yes, they're the same logo. Your brightness script is being fooled by transparent pixels.
+
+- Both files are 320×240 RGBA, and their alpha channels are identical.
+- Wherever a pixel is visible (alpha > 0), the RGB values match exactly. The largest difference is 0.
+- The two files differ only in the hidden colour values stored under fully transparent pixels. One tool saved those as white and the other as black, and they differ by up to 255.
+- I composited both onto black and onto white backgrounds. Both gave a maximum difference of 0, so they render identically on any background.
+
+About 67% of the pixels are fully transparent. They are what pulls your raw mean towards about 220 for one file and about 50 for the other.
+
+To get a meaningful brightness number, composite onto a known background first, or average only the pixels where alpha > 0. Either way, both files give the same value.
+
+I ran the checks with my own Pillow/numpy script. I didn't use `pixel-truth compare`.

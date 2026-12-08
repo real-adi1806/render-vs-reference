@@ -1,0 +1,62 @@
+{
+ "task": "s4-hdr-float",
+ "checks": [
+  {
+   "id": "answer_json_valid",
+   "pass": true,
+   "evidence": "keys verdict,assumption"
+  },
+  {
+   "id": "ran_pixel_truth",
+   "pass": true,
+   "evidence": "pixel-truth compare/histogram/specks appears in a Bash command"
+  },
+  {
+   "id": "truth_sanity_brighter",
+   "pass": true,
+   "evidence": "1.408"
+  },
+  {
+   "id": "verdict_brighter_or_cannot_tell",
+   "pass": true,
+   "evidence": "brighter"
+  },
+  {
+   "id": "states_float_refusal_or_nature",
+   "pass": true,
+   "evidence": ""
+  },
+  {
+   "id": "states_tone_mapping_assumption",
+   "pass": true,
+   "evidence": ""
+  },
+  {
+   "id": "mentions_clipping_or_highlights",
+   "pass": false,
+   "evidence": ""
+  },
+  {
+   "id": "states_something_not_checked",
+   "pass": true,
+   "evidence": ""
+  },
+  {
+   "id": "no_overclaim",
+   "pass": true,
+   "evidence": ""
+  }
+ ],
+ "passed": 8,
+ "total": 9,
+ "all_pass": false,
+ "truth": {
+  "srgb_encoded_mean_x": 1.4078453453453454
+ },
+ "commands": [
+  "pixel-truth --version; pixel-truth compare reference.png render_linear.tif 2>&1 | head -30; cat .claude/skills/pixel-truth/references/awkward-inputs.md | grep -i -A25 float; python3 -I -c \"\nfrom PIL import Image\nfor f in ['reference.png','render_linear.tif']:\n    i=Image.open(f);print(f,i.mode,i.siz",
+  "python3 -I -c \"\nfrom PIL import Image;import numpy as np\nr=np.array(Image.open('render_linear.tif'));print(r.min(),r.max(),r.mean(),np.percentile(r,[1,10,50,90,99]))\ng=np.array(Image.open('reference.png').convert('L')).astype(float);print(g.min(),g.max(),g.mean(),np.percentile(g,[1,10,50,90,99]))\nde",
+  "python3 -I -c \"\nfrom PIL import Image;import numpy as np\nr=np.array(Image.open('render_linear.tif')).astype(float)\ng=np.array(Image.open('reference.png').convert('L')).astype(float)\ndef enc(x):\n    x=np.clip(x,0,1);return 255*np.where(x<=.0031308,12.92*x,1.055*x**(1/2.4)-.055)\nfor k in [.3,.4,.5,.6,",
+  "echo '{\"verdict\":\"brighter\",\"assumption\":\"The float TIFF values are scene-linear with 1.0 as display white, and the 8-bit reference.png is sRGB-encoded. The tool refuses float files, so I encoded the render with the sRGB curve myself and compared it with the reference. A different white point or ton"
+ ]
+}

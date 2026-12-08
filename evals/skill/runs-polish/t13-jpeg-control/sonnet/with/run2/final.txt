@@ -1,0 +1,23 @@
+No, nothing you'd notice, and nothing that matters for matching against a reference. The one thing the JPEG changed is fine texture, and that effect is small.
+
+**Looked at:** `compressed.jpg` at its native 480×360. It shows a lit, tan sphere on a dark background with no visible artifacts. I didn't open `original.png`, so the pixel-truth numbers below are the comparison.
+
+**Measured:** `pixel-truth compare original.png compressed.jpg`, once on the whole frame and once with `--isolate` on the sphere. `n` is identical on both sides (172,800 pixels for the frame, 12,544 for the sphere), and the sphere's measured box is the same in both images, (183,123)–(295,235).
+
+**Agrees**
+- **Brightness:** mean luma is 130.18 vs 130.14 on the sphere and 33.31 vs 33.41 on the whole frame. The sphere's p10, p50 and p90 are all within 0.2 levels.
+- **Colour:** the sphere's red, green and blue means differ by 0.1 or less.
+- **Shading:** `form` (the large-scale shading measure) is 39.94 vs 39.95.
+- **Position:** the largest gap between matching cells of the 4×4 grid is 0.48 levels, so nothing has moved.
+- **Tone:** the full-image histograms are within about 0.3 percentage points in every bin. The background bin (10–15) is 78.0% vs 77.5%.
+
+**Differs**
+- **Fine texture:** on the sphere, `grain` goes from 3.0 to 2.0 (0.67×), so the JPEG smoothed out some pixel-level noise. The `ratio` row (1.50×) moves only because `grain` is its denominator, so don't read it as a shading change. This is a one-or-two-level change, below what you'd see by eye.
+- **Background noise:** the background is faintly noisier in the JPEG. About 0.3% of pixels fall into the 4–10 bin, versus 0% in the original.
+- **Whole-frame saturation:** it reads 44.4 vs 35.3 (0.79×), but I don't count that as a real change. On a mostly dark frame, tiny colour shifts in the near-black background swing that median a lot. With `--isolate`, saturation on the sphere is 37.99 vs 38.07.
+
+**Warnings:** the tool noted that `grain` is 0 on both whole frames because the flat background dominates. I handled this by using `--isolate`, which gave valid `grain` values.
+
+**Not checked:** other regions or states, and sharp edges or text. This render is smooth, so JPEG ringing would show up around hard edges, and there are none here.
+
+**Verdict:** at quality 90, the only change found is a slight loss of fine grain and a trace of background noise. Tone, colour, shading and position are unchanged, so it's safe to compare to a reference. If you need texture or grain to match exactly, compare PNG to PNG. If you must compare a JPEG against a PNG reference, compare tone, colour and shading and don't draw conclusions from `grain` or `ratio`.

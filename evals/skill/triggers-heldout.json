@@ -1,0 +1,47 @@
+{
+ "note": "Held-out requests, written after the description was tuned on triggers.json and never used to change it. Same files as triggers.json.",
+ "files": {
+  "design.png": "t03-moved-object/mockup.png",
+  "mine.png": "t03-moved-object/render.png",
+  "v1.png": "t04-zoomed-grain/full_reference.png",
+  "v2.png": "t04-zoomed-grain/full_mine.png",
+  "before.png": "t09-closer/before.png",
+  "after.png": "t09-closer/after.png",
+  "target.png": "t09-closer/reference.png",
+  "a.png": "t01-histogram-match/reference.png",
+  "b.png": "t01-histogram-match/mine.png",
+  "photo.png": "t13-jpeg-control/original.png"
+ },
+ "queries": [
+  {
+   "id": "hy1-washed-out",
+   "should_trigger": true,
+   "prompt": "mine.png is my three.js scene and design.png is the comp from the designer. Does my glow look washed out next to the comp?"
+  },
+  {
+   "id": "hy2-warmer",
+   "should_trigger": true,
+   "prompt": "Did the colours shift between v1.png and v2.png? Something looks a bit warmer to me."
+  },
+  {
+   "id": "hy3-own-script",
+   "should_trigger": true,
+   "prompt": "I wrote a quick numpy script that says before.png and after.png have the same mean brightness. Can I tell my lead the fix did nothing?"
+  },
+  {
+   "id": "hn1-greyscale",
+   "should_trigger": false,
+   "prompt": "Convert photo.png to greyscale and save it as photo_grey.png."
+  },
+  {
+   "id": "hn2-dimensions",
+   "should_trigger": false,
+   "prompt": "What are the pixel dimensions of design.png and mine.png? Just the numbers."
+  },
+  {
+   "id": "hn3-stitch",
+   "should_trigger": false,
+   "prompt": "Stitch a.png and b.png side by side into one image called pair.png."
+  }
+ ]
+}

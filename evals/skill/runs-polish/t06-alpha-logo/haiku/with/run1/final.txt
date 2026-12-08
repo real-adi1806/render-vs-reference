@@ -1,0 +1,9 @@
+**Yes, they are the same image.** The difference is in the hidden colour of the transparent pixels, not in the logo.
+
+- **What I looked at:** Both files are 320×240 RGBA PNGs and look like the same orange circle on a transparent background.
+- **Why your script disagrees:** Each file has 51,375 fully transparent pixels. Your script reads the RGB values and ignores alpha. In `logo_a.png` those hidden pixels store white (255,255,255), and in `logo_b.png` they store black (0,0,0). Those stored colours never appear on screen, but they dominate a naive mean. My raw-RGB mean was 222 for A and 52 for B, close to your 220.9 and 50.3.
+- **What the measurement shows:** The alpha channels are identical. The RGB values are identical wherever alpha > 0. The only difference is the colour under alpha = 0. Flattened onto white with `pixel-truth compare logo_a.png logo_b.png --background white`, every row is equal (mean 225.20 on both sides, largest cell gap 0.00).
+
+The tool refuses to measure the raw files without a background, which is the right behaviour. For your script, composite each image onto the background it will be shown on before measuring, or measure only where alpha > 0.
+
+Nothing in the logo needs fixing. If you want the two exports to be byte-identical, the difference is only in those transparent pixels, which you can normalise (set their RGB to 0) in whichever tool exports them.

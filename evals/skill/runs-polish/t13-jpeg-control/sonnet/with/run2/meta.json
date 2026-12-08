@@ -1,0 +1,10 @@
+{
+ "task": "t13-jpeg-control",
+ "model": "sonnet",
+ "arm": "with",
+ "run": 2,
+ "seconds": 13.0,
+ "returncode": 0,
+ "cost_usd": 0.0716812,
+ "stderr_tail": ""
+}

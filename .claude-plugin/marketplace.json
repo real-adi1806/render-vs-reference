@@ -1,0 +1,19 @@
+{
+  "name": "render-vs-reference",
+  "description": "The pixel-truth skill: compare a render with a reference image by measurement, without fooling yourself.",
+  "owner": {
+    "name": "real-adi1806",
+    "url": "https://github.com/real-adi1806"
+  },
+  "plugins": [
+    {
+      "name": "pixel-truth",
+      "source": "./skills/pixel-truth",
+      "description": "A routine for comparing a rendered image with a reference using the pixel-truth command-line tool: same instrument on both sides, sample size printed, and no match claimed on numbers alone.",
+      "homepage": "https://github.com/real-adi1806/render-vs-reference",
+      "repository": "https://github.com/real-adi1806/render-vs-reference",
+      "license": "MIT",
+      "keywords": ["image-comparison", "visual-regression", "design-qa", "screenshots", "rendering"]
+    }
+  ]
+}

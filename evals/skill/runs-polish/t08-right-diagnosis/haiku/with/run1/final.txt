@@ -1,0 +1,15 @@
+The report is mostly right about the object, but wrong that the whole image is too dark. Don't apply the 1.6x fix yet; I'd test it first.
+
+**What holds up (measured with `pixel-truth` 0.3.0, `--isolate`, n = 12,544 pixels per side):**
+- The object is 0.60x as bright as the reference. Mean goes 130.2 → 78.1, p50 131.7 → 79.2, and p90 184.3 → 110.9. Each channel is also 0.60x, and saturation is unchanged (38.0 vs 38.0). That looks like a uniform darkening, not a colour shift.
+- Both object boxes are identical, (183, 123, 295, 235), so the object is in the same place and the same size.
+- A 1/0.60 ≈ 1.67x gain is the right order for the "about 1.6x" figure.
+
+**What doesn't hold up:**
+- **"Too dark overall" is false.** The background is the same in both images: p10 and p50 are 12.0 on each side, and the whole-frame gap is driven by the object alone. The whole-frame mean ratio of 0.71 is just the object's darkness diluted by the background. The fix should only change the object.
+- **"Same shape" is only partly checked.** The `form` value dropped to 0.60x and `ratio` fell from 13.3 to 8.0. The largest cell gap inside the object is 93 levels (red, top-left cell), so something is not in the same place. The dark share on the object also rose from 1.0% to 3.8%. The report never measured any of this.
+- **`grain` is unchanged** (3.00 vs 3.00). If the fix were purely more light, I would expect the noise to scale with it. So the cause may be the material or tone mapping rather than the light intensity alone. The report doesn't address this.
+
+**Suggested next step:** make one change (raise the key light, which the report suggests), render at the same size, and run `pixel-truth compare reference.png mine.png --isolate` again. Success looks like mean and p50 near 130 and p90 near 184, with `grain` still about 3 and the cell gap much smaller. If the cell gap stays large after the gain matches, the shading is wrong, not just the brightness.
+
+I ran the whole-frame compare too, which printed a warning that `grain` is 0 because the background is flat. I used `--isolate` for the object conclusions, so that warning doesn't affect them.

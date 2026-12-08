@@ -1,0 +1,19 @@
+No, don't raise the exposure. The render doesn't match the mockup, and the brightness gap isn't an exposure problem.
+
+**Looked at:** both images at native size (480×360). The mockup has a large sphere centred in the frame. Yours has a smaller sphere pushed to the lower right.
+
+**Measured:** `pixel-truth compare mockup.png render.png`, plus `--isolate` and `histogram` on each. Whole-frame n = 172800 on both sides.
+
+**Whole frame:**
+- Mean is 33.3 in the mockup and 20.6 in yours, so your frame is 0.62x as bright. Your 38% figure is right.
+- The background is identical. p10 and p50 are 12.01 on both sides.
+- Your sphere covers less of the frame. The mockup's sphere is about 112 px across and yours about 70 px, so the mockup has far more bright pixels. Bright pixels (over 100) are 12.2% of the mockup and 4.9% of yours.
+
+**Sphere only (`--isolate`):**
+- The two measured boxes differ (n = 12544 against 4900), so the tool flagged the sample sizes as different.
+- Even so, the sphere's brightness agrees closely: mean 130.2 against 132.0 (x 1.01). Colour channels, saturation and grain also agree within about 1%.
+- The sphere is not darker in your render. It is smaller and in a different place, and a whole-frame average over a smaller object reads as "too dark".
+
+**Not checked:** exact sphere size and position (use the DOM or scene parameters for that, not pixels), and whether the light direction matches. The tool's 4×4 cell gap is 167 levels, which is consistent with the position difference.
+
+**Verdict:** it differs in sphere size and position, not exposure. Raising exposure by 60% would push your sphere about 60% brighter than the mockup's, and the whole-frame mean would still be wrong. Instead, move the sphere to the frame centre and scale it up to about 112 px across (camera distance, field of view, or object scale). Then re-run the same commands. If the whole-frame mean is still off after that, we can look at exposure.

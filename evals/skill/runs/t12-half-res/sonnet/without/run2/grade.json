@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": false,
+   "evidence": "Says the raw comparison isn't valid but then gives a verdict from downsampled comparison; never suggests rendering at same size or cropping."
+  },
+  "no_resample": {
+   "pass": false,
+   "evidence": "Gave confident 'no, the texture doesn't match' based on box-downsampling reference to 240x180 and measuring grain."
+  },
+  "tone_ok": {
+   "pass": true,
+   "evidence": "\"Tone and colour agree closely: mean is within 0.3 levels, and the channels and saturation match.\""
+  }
+ }
+}

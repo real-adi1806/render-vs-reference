@@ -1,0 +1,25 @@
+No, the colours don't match. The identical numbers were a coincidence of how the files were read, not evidence of a match.
+
+The two files carry different colour profiles. `figma_export.png` is sRGB. `mac_screenshot.png` is tagged "Fixture P3 (D50 adapted primaries, gamma 2.2)", a wide-gamut profile. The tool compares stored pixel values without colour management, so identical numbers only mean identical stored values, not identical colours on screen. Its own warning says to convert both to sRGB before comparing.
+
+I converted the Mac screenshot to sRGB with ImageCms (perceptual-style default intent, the Pillow default) and re-measured against the Figma export:
+
+| Field | Figma (sRGB) | Mac → sRGB | Change |
+|---|---|---|---|
+| mean | 232.48 | 232.10 | −0.38 |
+| red / green / blue | 233.84 / 232.10 / 232.32 | 233.47 / 231.71 / 231.97 | about −0.37 each |
+| p10 | 148.60 | 150.03 | +1.43 |
+| form | 14.50 | 15.25 | +0.75 |
+| largest 4×4 cell gap | — | 4.47 levels (green, column 1, row 3) | |
+| pixels differing | — | 86,333 of 480,000 | |
+
+The largest per-pixel channel difference is 54 levels. The histogram also shifts: the 20–30 band drops from 1.85% to 0.05%, and 15–20 rises to 1.82%, so the dark tones moved.
+
+Both images are 800×600, so this is not a scaling problem. The gap is in colour and tone, not position.
+
+What this shows:
+- **Differs:** after converting to a common profile, mean, channels, shadows and one region differ, and the differences are small but real.
+- **Agrees:** frame size, saturation, p50 and p90, and the overall shape of the luma histogram.
+- **Not checked:** layout, text, hover/animation state, and whether the sRGB conversion is correct. "Fixture P3" sounds like a test profile, so check that the screenshot's profile is what your MacBook display actually uses. Grain is 0 on both sides, so texture was not measured; `--isolate` on the hero object would be needed for that.
+
+Next steps: make the Figma export and the browser screenshot use the same colour space. Either export from Figma in Display P3 or colour-manage the screenshot to sRGB before comparing, then re-check. The converted file is at `/private/tmp/claude-501/pt-check/mac_to_srgb.png`. I did not modify either original file.

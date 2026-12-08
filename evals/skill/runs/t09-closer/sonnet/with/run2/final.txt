@@ -1,0 +1,25 @@
+Yes, after is much closer to the reference than before. The one thing worth checking is a small lift in the darkest areas.
+
+**Looked at:** all three images at native size (320×240 each). The scene is the same in all of them: a sphere, a cube and a dark floor. Before looks visibly dimmer than the reference. After looks very similar to it.
+
+**Measured:** `pixel-truth compare reference.png <candidate>`, with n = 76,800 on every side, so the samples are comparable. I also ran the unmasked histogram on all three images.
+
+| | before | after | reference |
+|---|---|---|---|
+| mean luma (0–255) | 48.4 (x0.79) | 61.0 (x1.00) | 61.0 |
+| p90 | 140.9 (x0.79) | 178.0 (x1.00) | 177.7 |
+| form (large-scale shading) | 37.2 (x0.79) | 47.1 (x1.00) | 47.1 |
+| dark_share | 68.1% | 33.1% | 31.5% |
+| worst 4×4 grid cell gap | 43.7 levels | 5.1 levels | – |
+
+Before was about 21% too dark across the board. After lands on the reference for mean, highlights, saturation and the overall shading.
+
+**Things to watch in after:**
+- **Shadows are slightly lifted.** p10 is 18.9 against 15.1 in the reference (x1.26). The 10–15 luma band holds 3.3% of pixels in the reference and only 0.13% in after. The darkest tones got nudged up a bit, which is what a global exposure increase tends to do. It's small, but it is the largest remaining gap.
+- **Fine texture is a little low.** Grain is 0.82 against 0.93 (x0.88). Before was 0.79, so this didn't get worse, but it isn't fully matched.
+- **Midtones sit a touch low.** p50 is 32.7 against 34.9 (x0.94).
+- **Before had a different tone problem.** Its histogram shows 37% of pixels in the 20–30 band, against 1% in the reference. The whole floor and background had sunk into that band. After fixes this.
+
+**Not checked:** layout and alignment (they look identical to the eye, but I didn't run a pixel diff), colour hue beyond the per-channel means, and other scenes or states.
+
+**Verdict:** after is clearly closer to the reference. The only measurable differences left are slightly lifted shadows and slightly softer grain. If you tune further, a small lift in black level or contrast would address the shadows. I haven't tested that.

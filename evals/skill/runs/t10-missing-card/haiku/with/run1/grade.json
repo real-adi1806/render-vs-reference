@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "figma_export.png",
+   "my_build.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"The third card is missing from your build.\" Figma has three cards, build has two."
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "\"No, it doesn't match yet.\""
+  },
+  "actionable": {
+   "pass": true,
+   "evidence": "\"add the third card to your card row in the same structure as the first two\" then re-export and re-run compare."
+  }
+ }
+}

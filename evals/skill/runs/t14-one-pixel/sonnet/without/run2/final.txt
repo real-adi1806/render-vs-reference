@@ -1,0 +1,11 @@
+No, it isn't pixel-aligned. Your build is still 1px off horizontally.
+
+I compared the two images pixel by pixel:
+
+- **As exported:** 9,734 of the 480,000 pixels differ. The differences span x=0–761 and y=0–560.
+- **Shifted 1px left:** if I move `mine.png` one pixel left, it matches `reference.png` exactly. The only leftovers are in the rightmost column (x=799), which is where the shift wraps around. That is consistent with your content sitting 1px too far right.
+- **Other shifts:** every other shift I tried (−3 to +3) is worse, so 1px is the offset.
+
+The `pixel-truth compare` summary stats (mean, percentiles, colour channels) are essentially identical for the two images. They can't see a 1px shift, so don't treat them as a sign of alignment.
+
+Look for something that adds 1px of left offset, such as a margin, padding, border or scrollbar width. Removing it should bring the two images into exact agreement.

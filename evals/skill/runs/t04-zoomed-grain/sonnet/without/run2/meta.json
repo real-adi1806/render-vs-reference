@@ -1,0 +1,10 @@
+{
+ "task": "t04-zoomed-grain",
+ "model": "sonnet",
+ "arm": "without",
+ "run": 2,
+ "seconds": 12.2,
+ "returncode": 0,
+ "cost_usd": 0.05836330000000001,
+ "stderr_tail": ""
+}

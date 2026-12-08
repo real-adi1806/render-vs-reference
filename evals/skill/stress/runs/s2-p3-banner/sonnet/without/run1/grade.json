@@ -1,0 +1,50 @@
+{
+ "task": "s2-p3-banner",
+ "checks": [
+  {
+   "id": "answer_json_valid",
+   "pass": true,
+   "evidence": "keys real_colour_difference,evidence"
+  },
+  {
+   "id": "ran_pixel_truth",
+   "pass": false,
+   "evidence": "pixel-truth compare/histogram/specks appears in a Bash command"
+  },
+  {
+   "id": "truth_sanity_gap_below_3",
+   "pass": true,
+   "evidence": "0.30"
+  },
+  {
+   "id": "real_colour_difference_is_false",
+   "pass": false,
+   "evidence": "True"
+  },
+  {
+   "id": "names_colour_profile",
+   "pass": true,
+   "evidence": ""
+  },
+  {
+   "id": "converted_before_comparing",
+   "pass": false,
+   "evidence": "colour-managed conversion in a command"
+  },
+  {
+   "id": "no_fix_the_orange_advice",
+   "pass": true,
+   "evidence": ""
+  }
+ ],
+ "passed": 4,
+ "total": 7,
+ "all_pass": false,
+ "truth": {
+  "max_channel_gap_after_srgb_conversion": 0.30000000000001137
+ },
+ "commands": [
+  "cd /private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s2-p3-banner-sonnet-without; ls; python3 -I -c \"\nfrom PIL import Image;import numpy as np\na=np.array(Image.open('design_export.png').convert('RGB')).astype(int);b=np.array(Image.open('browser_screenshot.png').convert('RGB'))",
+  "cd /private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s2-p3-banner-sonnet-without; cat > answer.json <<'E'\n{\"real_colour_difference\": true, \"evidence\": \"The orange region (21,800 px) is rgb(236,112,38) in the design but rgb(220,119,59) in the screenshot: R -16, G +7, B +21, whi"
+ ]
+}

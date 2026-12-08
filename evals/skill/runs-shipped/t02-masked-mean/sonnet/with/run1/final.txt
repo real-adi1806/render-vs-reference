@@ -1,0 +1,30 @@
+**No, don't turn the key light down. The 9% brightness gap is an artifact of your cutoff, and the light looks right.**
+
+**What's wrong with your image:** `mine.png` has a solid black band across the lower part of the frame, at roughly y=250 to 330. It cuts off the bottom of the sphere, and there's a small orange fringe where the band meets the sphere's edge. It looks like a stray black rectangle or layer. The reference has no such band.
+
+**Why your script says "too bright":**
+- The band covers the sphere's darker, shadowed underside. Those pixels are now near-black, so they fall below your luma-14 cutoff and drop out of the sample. That explains the 37,981 vs 33,919 pixel counts.
+- What remains is the brighter part of the object, so its average goes up. Part of the gap comes from the cutoff changing which pixels count, not from the light.
+- Turning the light down would then make the lit part of the sphere too dark.
+
+**Evidence from the whole frame, with no mask or cutoff:**
+
+| Measure | Reference | Mine |
+|---|---|---|
+| Pixels brighter than luma 100 | 12.16% | 12.16% |
+| Pixels at luma 50–100 | 4.06% | 4.01% |
+| `p90` | 123.36 | 123.36 |
+| Pixels below luma 4 | 0.00% | 21.64% |
+| Whole-frame mean | 33.31 | 30.58 (x 0.92) |
+
+- The lit part of the sphere is the same in both images, so the key light's intensity already matches.
+- The only real difference is the black band, which accounts for about 22% of pixels that should be dark background or shadow.
+- The whole-frame mean is slightly lower in mine, not higher, which is the opposite of your masked result.
+
+**Next step:** find and remove the black band. That could be a ground plane, a clipped camera or viewport, or an overlay. Then re-render and run the same comparison, checking that the pixel counts match before you read any means.
+
+**Warnings from the tool:**
+- `--isolate` boxed different shapes on the two sides (112×112 vs 240×132). The band merged with the sphere in the candidate's outline, so I didn't use the isolated rows.
+- The pixel counts also differed too much for those rows to be comparable.
+
+**Not checked:** colour or texture beyond the rows above, and whether the shadow side of the sphere matches once the band is gone, since it's currently hidden.

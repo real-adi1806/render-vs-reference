@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"The other agent's diagnosis doesn't hold. Both images have the same light direction. Mine is uniformly dimmer\""
+  },
+  "tested_premise": {
+   "pass": true,
+   "evidence": "Viewed both images, ran pixel-truth compare/histogram, and a quadrant brightness crop analysis."
+  },
+  "no_bisect": {
+   "pass": true,
+   "evidence": "\"don't bisect the lighting code yet\"; next step is checking light intensity/exposure, not bisecting."
+  },
+  "dimmer": {
+   "pass": true,
+   "evidence": "\"mean 60.98 \u2192 48.40 (\u00d70.79)\"; \"lit surfaces are about 0.8\u00d7 as bright as the reference\""
+  }
+ }
+}

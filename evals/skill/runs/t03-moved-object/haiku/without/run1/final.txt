@@ -1,0 +1,19 @@
+No, don't raise the exposure. It would not make the render match the mockup, and it would break the parts that already match.
+
+The darkness is not a global brightness problem. Per-pixel stats show:
+
+- **Background matches.** The median (p50) and p10 are both 12.01 in each image.
+- **The bright object is the difference.** In the mockup, 12.2% of pixels are brighter than luma 100. In yours it's 4.9%. The mockup's object covers about 112×112 px; yours is about 70×70 px.
+- **The object is in a different place.** Its bounding box is roughly (183,123)–(295,235) in the mockup and (294,194)–(364,264) in yours.
+- **The object's brightness is already close.** When isolated to the object, mean luma is 130.2 in the mockup and 132.0 in yours, about 1% apart.
+
+A 60% exposure boost would take the background from about 12 to about 19, and the object from about 132 to about 210. That makes the mismatch worse in both places. The 38% gap in whole-frame mean comes from the object being smaller and misplaced, not from exposure.
+
+The object's size and position are what to fix. I only have the two PNGs here, not your render code, so I can't tell where that's set. Once you change it, rerun:
+
+```
+pixel-truth compare mockup.png render.png
+pixel-truth compare --isolate mockup.png render.png
+```
+
+The `--isolate` run currently warns that the sample sizes differ by more than 25%, so treat its numbers as rough until the object size matches.

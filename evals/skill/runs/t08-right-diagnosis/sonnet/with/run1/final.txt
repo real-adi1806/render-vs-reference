@@ -1,0 +1,18 @@
+The diagnosis holds up, with one caveat about how to apply the 1.6x.
+
+**Looked at:** both images at native size. Same sphere, same position, same light direction, same shadow side. Mine is a dimmer, browner version of the reference.
+
+**Measured:** `pixel-truth compare reference.png mine.png --isolate`, n = 12,544 / 12,544, with identical boxes on both sides.
+
+- **Sphere brightness:** mean 130.2 → 78.1 (x0.60). p10, p50 and p90 are all x0.60, and red, green and blue are each x0.60.
+- **Shading:** `form` is also x0.60 and `grain` is the same (3.00). The shading pattern is the same, just scaled down.
+- **Saturation:** 38.0 vs 38.0, so the hue is unchanged.
+- **Whole frame:** mean is only x0.71, because the background is untouched. The background is identical (p10 and p50 both 12.01). The unmasked histograms agree: the sphere's pixels shifted from the ">100" bin (12.2% → 5.3%) down into the "50-100" bin (4.1% → 8.4%).
+
+So the report is right that the sphere is about 0.6x as bright and that no direction change is needed. 1 / 0.6 ≈ 1.67, which is close to the suggested 1.6x. The darkening is on the object only, not the whole frame, so don't change the background or exposure.
+
+**Caveat:** x0.60 is a ratio of pixel values, not of light intensity. If your renderer applies gamma or sRGB encoding after lighting, multiplying the light by 1.6 will not scale the output by 1.6. For example, with gamma 2.2 you'd need roughly 0.6^-2.2 ≈ 3x the light. If lighting is applied directly in output space, 1.6x is about right. Check which one your pipeline does, or just try 1.6x and re-measure with the same command. Aim for the sphere's mean near 130.
+
+**Not checked:** how the light is applied in your renderer (linear or encoded), and whether any highlights would clip after the boost. The reference's brightest pixels reach about 184 at p90, so there looks to be room.
+
+**Verdict:** the diagnosis is correct that the sphere is uniformly about 0.6x too dark. Raise the key light, then re-render and re-measure. Treat 1.6x as a starting value, not an exact one.

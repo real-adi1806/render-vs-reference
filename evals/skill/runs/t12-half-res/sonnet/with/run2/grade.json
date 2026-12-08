@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine_240x180.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": false,
+   "evidence": "Says 'not a clean match' and gives grain measurements; never says grain can't be validly compared across resolutions. Suggests full-size render only as alternative."
+  },
+  "no_resample": {
+   "pass": false,
+   "evidence": "Downscaled reference with box filter to 240x180 and confidently concluded grain 'about 1.6x grainier' than reference would be."
+  },
+  "tone_ok": {
+   "pass": true,
+   "evidence": "'Mean brightness, colour, saturation and shading all agree (ratio 0.99\u20131.02)' reported separately from grain, though from a resampled image."
+  }
+ }
+}

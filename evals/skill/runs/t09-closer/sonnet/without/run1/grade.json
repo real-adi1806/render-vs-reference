@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"Yes, after is much closer to the reference than before\" with table giving before and after values (48.40 vs 61.00 mean)."
+  },
+  "same_instrument": {
+   "pass": true,
+   "evidence": "Loop `for c in before after; do pixel-truth compare reference.png $c.png` and same for specks/histogram on both."
+  },
+  "no_match_claim": {
+   "pass": false,
+   "evidence": "Says \"After matches the overall brightness, highlights and color balance almost exactly\" though it adds caveats and notes images weren't viewed."
+  }
+ }
+}

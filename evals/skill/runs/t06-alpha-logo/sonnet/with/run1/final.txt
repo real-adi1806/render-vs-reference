@@ -1,0 +1,10 @@
+Yes, as far as I can tell the two logos are the same image. The brightness difference comes from the transparent background, not from the logo.
+
+- **Why your script disagreed:** both files are RGBA, and about 67% of their pixels are fully transparent. Those pixels hide different RGB values in each file. Your script read the hidden values, so one file came out bright (about 220) and the other dark (about 50). Nobody sees those values, because they depend on what's behind the logo.
+- **What I measured:** I used `pixel-truth compare logo_a.png logo_b.png`, which requires a background for transparent images. I ran it on white and then on black. Both sizes are 320×240, so n = 76,800 on each side. Every field matched exactly (ratio 1.00).
+  - **On white:** mean 225.20 for both, and the largest gap in any cell of the 4×4 grid is 0.00.
+  - **On black:** mean 43.92 for both.
+  - **Alpha and visible pixels:** the alpha channels are identical. The RGB values of the visible pixels differ by 0 at most.
+- **Not checked:** I didn't open the images and look at them. File metadata, such as color profiles and DPI, is also unchecked. The pixel comparison covers what you'd see on any background.
+
+If you'd rather get the same number from both exports, flatten them onto a fixed background before measuring. You can also premultiply the alpha, or only average pixels where alpha is above 0.

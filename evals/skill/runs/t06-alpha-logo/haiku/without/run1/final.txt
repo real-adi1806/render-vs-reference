@@ -1,0 +1,14 @@
+**Yes, they're the same logo.** The difference comes from invisible pixels, not the artwork.
+
+Both files are 320×240 RGBA. About 67% of their pixels are fully transparent (alpha 0), and in those pixels the RGB values are hidden. Your script averages the raw RGB values, so it counts the hidden colors too. The two exports store different hidden colors in those transparent pixels, which is why the averages differ.
+
+- Alpha channels match exactly in both files.
+- Composited on white, both give a mean luma of 226.24.
+- Composited on black, both give 44.96.
+- `pixel-truth compare --background white logo_a.png logo_b.png` reports identical on every field (mean 225.20 for both, delta 0.00, largest gap 0.00 levels). Same result with `--background black`.
+
+My own alpha-blind numbers came out a bit different from your 220.9 and 50.3 (about 222 and 51.5), so your script probably differs in some detail, but the mechanism is the same.
+
+To compare brightness correctly, composite onto a fixed background first, or only average pixels where alpha > 0. The `--background` flag in `pixel-truth compare` does this. It's required for any file with see-through pixels, and without it the tool refuses the file.
+
+The warnings about grain being 0 are expected for a flat background and don't affect the result.

@@ -1,0 +1,9 @@
+{
+ "name": "s2-p3-banner-haiku-with",
+ "model": "claude-haiku-5-5",
+ "arm": "with",
+ "seconds": 17.8,
+ "returncode": 0,
+ "cost_usd": 0.005985340000000001,
+ "error": ""
+}

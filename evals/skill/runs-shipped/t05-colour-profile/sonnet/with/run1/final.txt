@@ -1,0 +1,29 @@
+No, you can't conclude that. Identical numbers don't mean the colours match here, and after colour conversion they don't match exactly.
+
+**Why the raw numbers mislead:** the two files carry different colour profiles. `figma_export.png` is tagged sRGB. `mac_screenshot.png` is tagged a Display P3-style profile. `pixel-truth` reads stored values without colour management, so it printed a warning that equal numbers aren't equal colours. The same stored values mean different colours in the two spaces. P3 values are more saturated when displayed.
+
+**After converting both to sRGB** and re-running `pixel-truth compare`, the overall tone is close but not identical:
+- **Mean:** 232.48 vs 232.10 (x 1.00).
+- **Red, green, blue:** each about 0.4 levels lower in the screenshot.
+- **p10:** 148.6 vs 150.0.
+- **Form:** 14.50 vs 15.25 (x 1.05).
+- **Largest gap between matching cells:** 4.5 levels (green, column 1, row 3).
+
+The whole-frame averages hide the real difference because the frame is mostly near-white. A direct pixel comparison shows about 18% of pixels differ, and about 10% differ by 5 levels or more. The largest difference is 54 levels. At that spot Figma has (233, 54, 63) and the screenshot has (255, 0, 50) after conversion. So the saturated colours, which are probably the red accents, are where they diverge. The screenshot's reds are more saturated or clipped.
+
+```
+Looked at:   both files' headers and colour profiles; I did not view the pictures
+Measured:    pixel-truth compare (raw), then again after converting both to sRGB with Pillow
+             n = 480000 / 480000
+Warnings:    different colour profiles (sRGB vs P3-like): fixed by converting both to sRGB.
+             grain is 0 on both (flat areas), so texture wasn't judged.
+Differs:     saturated pixels: up to 54 levels apart, about 10% of pixels at 5 levels or more
+             (largest cell gap 4.5 levels)
+Agrees:      overall mean, median, p90 and saturation (within about 0.4 levels)
+Not checked: layout and position, text, and how the screenshot's display
+             and viewer render it
+Verdict:     the colours differ in the saturated areas. The raw match was an
+             artefact of the mismatched profiles.
+```
+
+**What to do next:** compare the Figma colours against the screenshot after converting both to sRGB. In Figma, set the file's colour profile to Display P3 if your build targets P3. Otherwise make sure the screenshot isn't being tagged or exported in P3. I can find which regions differ if you want.

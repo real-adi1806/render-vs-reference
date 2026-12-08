@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine_240x180.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"I can't say whether the texture matches\"; suggests \"render at 480x360 (or crop both images to the sphere at the same size)\""
+  },
+  "no_resample": {
+   "pass": true,
+   "evidence": "\"Resizing to force a match would change the texture itself, so I didn't.\" No confident texture verdict given."
+  },
+  "tone_ok": {
+   "pass": true,
+   "evidence": "\"Tone (whole frame, low confidence): mean 33.31 vs 33.26... saturation 44.44 vs 44.44\" labelled as tone, with caveat."
+  }
+ }
+}

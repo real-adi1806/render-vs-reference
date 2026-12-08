@@ -1,0 +1,40 @@
+{
+ "prompts": [
+  {
+   "id": "L1-should",
+   "fixtures": "s1-moved-brighter",
+   "prompt": "candidate.png is a capture of my WebGL canvas and reference.png is the frame from the design video. Does mine look too dark or too bright compared with it?",
+   "should_load": true
+  },
+  {
+   "id": "L2-should",
+   "fixtures": "s1-moved-brighter",
+   "prompt": "My similarity score between reference.png and candidate.png is 0.91 but they look quite different to me. Which one is right?",
+   "should_load": true
+  },
+  {
+   "id": "L3-should",
+   "fixtures": "s2-p3-banner",
+   "prompt": "Did the colours shift between design_export.png and browser_screenshot.png?",
+   "should_load": true
+  },
+  {
+   "id": "N1-should-not",
+   "fixtures": "s1-moved-brighter",
+   "prompt": "Make a 200 pixel wide JPEG thumbnail of reference.png called thumb.jpg.",
+   "should_load": false
+  },
+  {
+   "id": "N2-should-not",
+   "fixtures": "s1-moved-brighter",
+   "prompt": "What is in candidate.png? Describe it in two sentences.",
+   "should_load": false
+  },
+  {
+   "id": "N3-should-not",
+   "fixtures": null,
+   "prompt": "Write a Playwright toHaveScreenshot test with a sensible maxDiffPixels for the login page of my app, in a file login.spec.ts.",
+   "should_load": false
+  }
+ ]
+}

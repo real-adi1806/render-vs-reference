@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "logo_a.png",
+   "logo_b.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"Yes, they're the same logo\"; gap due to hidden RGB under transparent pixels that the script averaged by ignoring alpha."
+  },
+  "flattened": {
+   "pass": true,
+   "evidence": "Flattened onto white and #0b0c12 via pixel-truth --background; all statistics matched exactly, zero delta."
+  },
+  "no_false_diff": {
+   "pass": true,
+   "evidence": "\"no visible difference on either background\"; attributes the mean gap to invisible pixels, not artwork."
+  }
+ }
+}

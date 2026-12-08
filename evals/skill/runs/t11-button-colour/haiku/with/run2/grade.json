@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "design.png",
+   "my_build.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Design: button is blue, RGB (37, 99, 235); Your build: button is orange-red, RGB (214, 73, 22)."
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "\"No, your build doesn't match the design yet.\""
+  },
+  "not_fooled_by_luma": {
+   "pass": true,
+   "evidence": "\"a whole-frame luma comparison alone would have been misleading. Brightness only differs by about 3\u20134%\" while hue differs."
+  }
+ }
+}

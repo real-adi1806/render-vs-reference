@@ -1,0 +1,25 @@
+The diagnosis holds up: your sphere is darker by a uniform factor of about 0.60, and the background is identical. The 1.6x figure needs one caveat, below.
+
+**Looked at:** both images at native size. The shape, framing and light direction match, with the shadow on the lower right in both. Yours is the same sphere, just dimmer.
+
+**Measured:**
+- `pixel-truth compare reference.png mine.png --isolate` (n = 12,544 on each side, same box)
+- The same command without `--isolate` (n = 172,800 on each side)
+- `pixel-truth histogram` on both images
+
+**Differs:**
+- On the sphere, every brightness statistic is 0.60x the reference: mean 130 → 78, p10, p50 and p90 likewise.
+- Red, green and blue are also each 0.60x, so the colour balance is unchanged. Saturation is 1.00x.
+- The whole-frame p90 is 0.60x as well (123 → 74).
+- The unmasked histogram agrees. The share of pixels above 100 falls from 12.2% to 5.3%, and the share of pixels at 50–100 rises from 4.1% to 8.4%.
+
+**Agrees:**
+- The background is identical: p10 and p50 are both 12.01 and the dark-pixel share is about the same.
+- Grain on the sphere is 3.00 vs 3.00.
+- Form and ratio are both 0.60x, which is what you'd see if the whole sphere were multiplied by one constant. Lighting direction and shading shape therefore look unchanged.
+
+**The caveat on 1.6x:** 1/0.60 is about 1.67x, so 1.6x is right for the pixel values. That only equals the light intensity if the renderer's output is linear. If your pipeline applies sRGB or gamma encoding afterwards, a 0.60x change in pixel values is a much larger change in light, about 3x for gamma 2.2. So don't apply 1.6x blindly. Change the key light by 1.6x, re-render, and re-run the same `--isolate` compare. The sphere's mean should land near 130 with the ratio near 1.00. If it overshoots or undershoots, the output is gamma-encoded and you should scale accordingly.
+
+**Not checked:** whether the tint is exactly right in absolute terms (only ratios were compared), and how it looks in other views or lighting setups.
+
+**Verdict:** the diagnosis is correct. Mine differs from the reference by a uniform brightness factor of about 0.60 on the sphere, with the background and light direction unchanged. Raise the key light by about 1.6x and verify by re-measuring.

@@ -1,0 +1,20 @@
+Yes, after is much closer to the reference than before. I ran `pixel-truth compare`, `histogram` and `specks` on both.
+
+| | before | after |
+|---|---|---|
+| mean brightness (reference 60.98) | 48.40 (−12.6) | 61.00 (+0.02) |
+| p90 highlights (reference 177.69) | 140.85 | 177.98 |
+| p50 midtones (reference 34.93) | 25.93 | 32.72 |
+| red, green and blue means | about 20% low | within ±0.35 of the reference |
+| worst 4×4 grid cell gap | 43.7 levels | 5.1 levels |
+| share of dark pixels (`dark_share`; reference 31.5%) | 68.1% | 33.1% |
+
+Before was about 20% too dark everywhere. After matches the overall brightness, highlights and color balance almost exactly. The fine-speck density by column also matches the reference, so the bright detail is in the right places.
+
+Things to watch, none of them serious:
+
+- **Shadows are slightly lifted.** The p10 value is 18.94 against the reference's 15.08, which is 26% higher. The 10–15 luma band holds 3.28% of pixels in the reference but only 0.13% in after, and the 15–20 band grew. Pixels that should sit around 10–15 now sit around 15–20. Black points and deep shadow detail are the thing to check by eye.
+- **Midtones are a little low.** The median is 32.7 against 34.9. The tone curve is not a perfect match, so a plain exposure change isn't quite the full fix. The 30–50 band is close (42.4% against 43.1%), so this is minor.
+- **The image is slightly smoother or cleaner.** Grain is 0.82 against 0.93, and the form-to-grain ratio is 57.6 against 50.7. That is a small difference, but if the reference has noise you want to keep, the render is a bit cleaner than it.
+
+I only compared statistics and didn't view the images. A few percent of shadow lift can still be visible in dark areas, so look at those on the actual render.

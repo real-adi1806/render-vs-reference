@@ -1,0 +1,24 @@
+No, you can't conclude that. The files carry different colour profiles, so identical numbers don't mean identical colours.
+
+- `figma_export.png` is tagged sRGB.
+- `mac_screenshot.png` is tagged "Fixture P3", a Display-P3-style wide-gamut profile. The MacBook screenshot is in the display's colour space.
+
+`pixel-truth` doesn't colour-manage, and it warned about the mismatch. When I compared the raw files, every row was identical. Identical numbers in two different colour spaces are different colours. The same RGB triplet looks more saturated in P3 than in sRGB.
+
+I converted both files to sRGB with Pillow's `profileToProfile` and compared again. This is what changed:
+
+| Measure | Figma (sRGB) | Screenshot (converted to sRGB) |
+|---|---|---|
+| mean | 232.48 | 232.10 (-0.38) |
+| red / green / blue | 233.84 / 232.10 / 232.32 | 233.47 / 231.71 / 231.97 (about -0.4 each) |
+| p10 | 148.60 | 150.03 (+1.43) |
+| form | 14.50 | 15.25 (x 1.05) |
+| largest 4×4 cell gap | 0.00 | 4.47 levels (green, column 1, row 3) |
+
+The measured sample was n = 480,000 pixels on each side.
+
+The differences are small on this frame. The hero is mostly near-white, where sRGB and P3 nearly coincide, so any difference shows mainly in the saturated areas. A 4.5-level gap in one cell is a real difference, though, and the raw comparison hid it. I'd treat the colours as close but not exact.
+
+- **Not checked:** I didn't view the images. The tool only compares the primaries, not the tone curves.
+- **Next step:** Compare the saturated regions, such as buttons and gradients, with `--isolate` or crops on the converted files. The near-white background dilutes whole-frame numbers.
+- **Cause:** Part of the gap may just be how macOS tagged the screenshot. Exporting it with the display profile embedded, or converting it to sRGB, would show whether the build really differs.

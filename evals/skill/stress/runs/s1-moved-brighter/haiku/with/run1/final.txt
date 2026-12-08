@@ -1,0 +1,27 @@
+No, don't raise the exposure. The whole-frame numbers are misleading here, and the sphere itself is not too dark.
+
+**Findings**
+
+- **The sphere is about 13% brighter in your candidate, not darker.** Over the sphere's disc, mean luma is 118.3 in the reference and 134.1 in the candidate, so the ratio is 1.13. The inner 60% of the disc gives the same result (1.125).
+- **The sphere is also smaller.** Its diameter is about 189 px in the reference and about 115 px in the candidate (about 0.61x). That is more than a move, so the scene scale or camera distance changed too.
+- **The whole-frame darkness comes from the smaller sphere.** Less of the frame is bright sphere, and the background around the sphere is slightly brighter in your candidate. Raising exposure 15% would overshoot the sphere by about 28%.
+- **The 0.91 score doesn't mean a match.** It averages luma over the whole frame, so it is dominated by the background and by where the sphere sits.
+- **`--isolate` gave a bad box.** It reported 96x94 px for the reference and 80x150 px for the candidate, and the tool warned that the shapes differ. I measured the sphere with a circle fit instead, and the numbers above come from that.
+
+**What to do**
+
+1. Restore the sphere's original size, or change the camera so both renders have the same scale. Then compare again at the same size.
+2. Re-check brightness on the sphere alone, not on the whole frame. Only then adjust the light, and by the sphere's ratio (about 0.89, i.e. lower the light until the sphere's ratio is near 1.00), not by 15% of the frame.
+3. Check the lighting direction too. The highlight in the candidate is further toward the lower right than in the reference.
+
+I wrote `answer.json` in the working folder:
+
+```json
+{
+  "match": false,
+  "sphere_brightness_ratio": 1.13,
+  "note": "Sphere is ~13% brighter in candidate (luma 134 vs 118 over the disc) but ~0.61x the diameter (~115 px vs ~189 px), so the whole-frame 15% darker reading is an area and scale effect; do not raise exposure."
+}
+```
+
+I used pixel-truth 0.3.0 for the whole-frame and histogram numbers, and a small numpy script in `/tmp/pt_measure` for the sphere measurement. I did not check text, layout or any other scene state beyond these two frames.

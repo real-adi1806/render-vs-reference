@@ -1,0 +1,22 @@
+**No, don't tell the client it matches. The two images look clearly different, even though their histograms are identical.**
+
+- **Reference:** a smooth, lit gradient. It is a tan surface that is lighter at the top-left and darkens toward the bottom-right.
+- **Mine:** flat, high-contrast speckle noise with no large-scale shading.
+
+The unmasked histograms are identical, so the pixel values are probably the same ones, just rearranged. Only the spatial arrangement differs, and a histogram can't see that.
+
+I ran `pixel-truth compare reference.png mine.png`. Both images are 36,864 pixels, so the comparison is like for like.
+
+| Measure | Reference | Mine | Meaning |
+|---|---|---|---|
+| mean, p10, p50, p90 | 133.67, 106.94, 133.85, 159.70 | identical | tone matches |
+| saturation, red, green, blue | 37.0, 161.0, 128.8, 101.4 | identical | colour matches |
+| grain | 0.14 | 18.85 (about 132×) | mine has heavy pixel-to-pixel noise, the reference is smooth |
+| form | 18.71 | 0.46 (about 0.02×) | the reference has strong large-scale shading, mine has almost none |
+| ratio | 131 | 0.02 | the reference is a smooth lit surface, mine is noise on a flat colour |
+
+The tool also found a gap of up to 44.6 levels between matching cells of a 4×4 grid, in the red channel at the bottom-right. That fits the reference gradient being missing from my render.
+
+**Not checked:** I didn't check for other states, such as animation or different viewports. I also haven't diagnosed the shader itself.
+
+**Verdict:** the images differ in spatial structure. The shader seems to produce per-pixel noise (or a shuffled pixel arrangement) in place of the smooth directional gradient. Fix the shader's spatial term first, whether that's lighting, a gradient, or a noise or dither term that is too strong. Then re-run the same comparison. Matching tone is necessary but not sufficient.

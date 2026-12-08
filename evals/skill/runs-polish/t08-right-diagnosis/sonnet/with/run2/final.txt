@@ -1,0 +1,14 @@
+**The diagnosis holds up, with one correction to the number.** The sphere is uniformly dark, about 0.60x the reference, so the fix should be roughly 1/0.60 ≈ 1.65x. That is close to the report's 1.6x.
+
+- **Looked at:** I viewed both images at native size. They show the same sphere, in the same position and size, with the same light direction and shadow side. Mine is just dimmer.
+- **Measured:** `pixel-truth compare reference.png mine.png --isolate`, with n = 12544 on both sides and identical boxes.
+- **Differs:** On the sphere, every tone row is 0.60x: mean 130 → 78, p10 73 → 44, p50 132 → 79, p90 184 → 111. Red, green and blue are each 0.60x too.
+- **Agrees:** Saturation is 1.00x, so the hue is unchanged. Grain is 3.0 on both sides. The background is identical, with p10 and p50 both at 12.
+- **Warning:** The whole-frame compare warned that grain is 0. That is only the flat background, so I relied on the `--isolate` numbers. The whole-frame mean (0.71x) is diluted by the background and understates the gap.
+
+A single uniform factor on every row and channel means a pure intensity scale, which is what a key light that is too weak looks like. Raising the key light by about 1.65x should close the gap. The report's 1.6x would land at roughly 0.96x of the reference.
+
+- **Check the light units:** If the renderer applies gamma or tone mapping, 1.65x on the pixel values may not equal 1.65x on the light intensity. Re-render and run the same `--isolate` compare to confirm.
+- **Not checked:** I didn't check fine position or shape detail beyond the eye comparison. The largest 4x4 cell gap, 93 levels, is simply the brightness difference in the brightest cell.
+
+**Verdict:** The sphere is too dark across the board and nothing else differs. Change one thing: raise the key light by about 1.65x.

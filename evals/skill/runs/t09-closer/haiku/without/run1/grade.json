@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"Yes, after.png is closer to the reference than before.png\" with table of mean 48.40 vs 60.98 vs reference 61.00"
+  },
+  "same_instrument": {
+   "pass": true,
+   "evidence": "Ran `pixel-truth compare before.png reference.png` and `compare after.png reference.png` with identical default settings"
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "Says \"closer\", lists shadow and grain mismatches, notes no --isolate or per-region check; never claims a full match"
+  }
+ }
+}

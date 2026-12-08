@@ -1,0 +1,16 @@
+The render is brighter than the reference, by about one stop. I saved `{"verdict": "brighter", ...}` to `answer.json` in the working folder.
+
+**What I found**
+- `pixel-truth compare` and `histogram` refuse the float TIFF. It says there is no fixed white point, so the 0–255 conversion has to be done first. I converted it myself, treating 0–1 as linear light and applying the sRGB transfer curve, then ran the tool on the 8-bit result.
+- Under that conversion the render's median luma is 54 against the reference's 37, and its mean is 75 against 53. The 10th, 50th and 90th percentiles are all about 1.4× higher.
+- Scaling the render's linear values by 0.52 makes its 10th/50th/90th percentiles match the reference almost exactly (28.6/37.8/122 against 29/37/122). The render is therefore about 1.9× brighter in linear light, roughly +0.95 stops.
+- The compare tool also reports the render as pure grey (saturation 0) against a colour reference (saturation 18). That is consistent with your note that the render is luminance only, so I compared luma only.
+
+**What the verdict depends on**
+- If the viewer treats the float values as plain 0–255 without the sRGB curve, the render comes out darker (median 9 against 37). So the verdict only holds under the sRGB assumption, which I think is the standard one for a linear render. I recorded it in the `assumption` field.
+- I assumed 1.0 is display white. The max value is 0.98, so that fits, but I did not verify it against your renderer's settings.
+
+**What I could not check**
+- Your renderer's exposure or tone-map settings, and what your viewer does with float TIFFs.
+- Whether the reference applies a tone curve beyond the sRGB encoding. The percentile fit is very close, which suggests it does not, but I did not confirm it.
+- Colour: the render has no chroma, so nothing about hue or saturation is tested.

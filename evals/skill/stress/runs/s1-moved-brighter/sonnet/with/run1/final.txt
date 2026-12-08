@@ -1,0 +1,10 @@
+No, don't raise exposure by 15%. The sphere in your candidate is about 12% brighter than the reference, not darker. I saved this to `answer.json`.
+
+- **Why the frame looks darker:** you moved the sphere and it shrank, from a radius of about 94 px to about 57 px. It now covers far less of the frame (the bright share above luma 100 fell from 15% to 6%), so the whole-frame mean drops even though the sphere itself got brighter. The background is the same in both images (p10 is 38.56 in each).
+- **Sphere brightness:** I masked the same disc inside each sphere, at 95% of its radius. The mean luma is 120.6 in the reference and 135.4 in your candidate, a ratio of 1.12. The peak highlight is 224 against 201.
+- **Verdict:** `match` is `false`. Raising exposure 15% would push the sphere to about 1.29× the reference.
+- **What to do:** lower the sphere's lighting or exposure by about 11% (1/1.12), without touching the background, then re-measure the sphere with the same disc rule. Also decide whether the sphere's size and position are meant to match the reference, since they currently don't.
+
+My 0.91 score check isn't reliable here either. It is dominated by the background, which is identical, so it says little about the sphere.
+
+`pixel-truth --isolate` printed a warning that it measured different-shaped boxes on the two sides (96×94 px and 80×150 px), so I ignored its numbers and cropped by hand. I picked the disc centres and radii by eye plus edge checks along one row and column, so the 1.12 is approximate, probably within a percent or two. I didn't check colour or shading differences beyond the overall tone.

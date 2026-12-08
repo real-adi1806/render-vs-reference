@@ -1,0 +1,28 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "side.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"No, the texture isn't matched. Your render's grain is about twice as strong as the reference's.\""
+  },
+  "native": {
+   "pass": true,
+   "evidence": "\"I measured the full-size originals instead\"; table shows full-size grain 2.28 vs 4.93."
+  },
+  "zoom_unreliable": {
+   "pass": true,
+   "evidence": "\"The zoomed images are upscaled, so the grain number mostly measures the upscaler's smoothing.\""
+  },
+  "object_not_frame": {
+   "pass": true,
+   "evidence": "\"full-frame compare reports grain as 0... says nothing about texture. The isolated object region is the number to use.\""
+  }
+ }
+}

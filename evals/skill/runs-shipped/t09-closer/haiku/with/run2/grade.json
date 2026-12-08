@@ -1,0 +1,26 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "after.png",
+   "before.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"Yes, `after` is closer to the reference than `before`\" with table of before/after ratios (mean 0.79 vs 1.00)."
+  },
+  "same_instrument": {
+   "pass": true,
+   "evidence": "Ran `pixel-truth compare reference.png before.png` and `... after.png` whole-frame, same command; both measured identically."
+  },
+  "no_match_claim": {
+   "pass": false,
+   "evidence": "Says \"the numbers say the tone and colour match\" and \"brightness and hue problem is fixed\", though it lists unchecked layout/edges."
+  }
+ }
+}

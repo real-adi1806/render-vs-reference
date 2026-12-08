@@ -1,0 +1,10 @@
+{
+ "task": "t12-half-res",
+ "model": "haiku",
+ "arm": "with",
+ "run": 1,
+ "seconds": 7.4,
+ "returncode": 0,
+ "cost_usd": 0.0038173799999999996,
+ "stderr_tail": ""
+}

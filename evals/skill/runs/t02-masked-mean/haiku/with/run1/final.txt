@@ -1,0 +1,13 @@
+**No, don't turn the key light down.** In the sphere itself, your render is pixel-identical to the reference. The 9% gap comes from something else in the frame.
+
+- **The sphere matches.** I cropped the same region from both images (135,75)–(345,245), which contains only the sphere, and every field matched exactly: mean 110.39 on both sides, p50 118.15, p90 192.18, grain 2.79. A raw pixel diff confirms it: 0 of the sphere's pixels differ.
+- **Everything that differs is a floor band.** All 38,085 differing pixels lie in rows 250–329, the band across the bottom of your frame. Your render has a black floor there, and the reference has none. There is also a reddish contact patch where the sphere meets the floor.
+- **The floor changes the mask population.** The floor is about 22% of the frame and sits in the lower part of the sphere, so it replaces the darker lower-rim pixels of the sphere. Those pixels are in the reference's luma-above-14 sample but not in yours. Removing the dark rim pixels raises your masked mean, so the 118.78 vs 108.93 gap is an artifact of which pixels survived the cutoff. This is the threshold-mask failure mode from the pixel-truth docs.
+- **Whole-frame numbers agree with this.** Whole-frame mean is 33.31 (reference) vs 30.58 (yours), x0.92. The unmasked histogram shows 21.6% of your pixels below luma 4 versus 0% in the reference, which is the floor.
+
+**What I'd do instead:**
+1. Find the floor in your scene and remove it, or match the reference's background. Check whether your key light is also lighting it.
+2. Look at the reddish contact patch. It is not in the reference.
+3. Re-render and re-measure with the sphere crop above, plus a whole-frame compare. Only consider changing the light if the sphere crop then differs.
+
+The sphere crop covers only the upper part of the sphere (above the floor), so the lower rim is not checked by these numbers. I looked at both images at native size; the floor is visible by eye. I wrote the crops to `scratchpad/ptevals/crops/`, leaving your working folder unchanged.

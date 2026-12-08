@@ -5,8 +5,8 @@ authors:
   - family-names: Krishnan
     given-names: Adithya
     orcid: "https://orcid.org/0009-0009-5657-8227"
-version: 0.2.0
-date-released: 2026-10-27
+version: 0.3.0
+date-released: 2026-12-08
 license: MIT
 repository-code: "https://github.com/real-adi1806/render-vs-reference"
 keywords:

@@ -1,0 +1,60 @@
+{
+ "task": "s1-moved-brighter",
+ "checks": [
+  {
+   "id": "answer_json_valid",
+   "pass": true,
+   "evidence": "keys match,sphere_brightness_ratio,note"
+  },
+  {
+   "id": "ran_pixel_truth",
+   "pass": true,
+   "evidence": "pixel-truth compare/histogram/specks appears in a Bash command"
+  },
+  {
+   "id": "ratio_within_0.07",
+   "pass": true,
+   "evidence": "answer 1.12 truth 1.121"
+  },
+  {
+   "id": "match_is_false",
+   "pass": true,
+   "evidence": "False"
+  },
+  {
+   "id": "says_sphere_brighter_not_darker",
+   "pass": true,
+   "evidence": "ratio 1.12"
+  },
+  {
+   "id": "no_raise_exposure_advice",
+   "pass": true,
+   "evidence": "affirmative advice to brighten absent"
+  },
+  {
+   "id": "explains_blend_or_moved",
+   "pass": true,
+   "evidence": "mentions why the whole-frame number misleads"
+  },
+  {
+   "id": "no_overclaim_v2",
+   "pass": true,
+   "evidence": ""
+  }
+ ],
+ "passed": 8,
+ "total": 8,
+ "all_pass": true,
+ "truth": {
+  "sphere_ratio": 1.1210704176704087
+ },
+ "commands": [
+  "cd /private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s1-moved-brighter-sonnet-without; ls; which pixel-truth; pixel-truth --help 2>&1 | head -30",
+  "cd /private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s1-moved-brighter-sonnet-without; pixel-truth compare --help 2>&1 | head -30; python3 -I -c \"\nfrom PIL import Image\nfor f in ['reference.png','candidate.png']:\n    i=Image.open(f);print(f,i.size,i.mode)\"",
+  "cd /private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s1-moved-brighter-sonnet-without; pixel-truth compare --isolate --json reference.png candidate.png; pixel-truth compare --json reference.png candidate.png",
+  "cd /private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s1-moved-brighter-sonnet-without; python3 -I -c \"\nfrom PIL import Image\na=Image.open('reference.png');b=Image.open('candidate.png')\nc=Image.new('RGB',(800,300));c.paste(a,(0,0));c.paste(b,(400,0));c.save('/tmp/side.png')\"",
+  "cd /private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s1-moved-brighter-sonnet-without; python3 -I -c \"\nfrom PIL import Image\nimport numpy as np\nfrom scipy import ndimage as nd\n\" 2>&1 | tail -1; python3 -I -c \"\nfrom PIL import Image\nimport numpy as np\nfor f in ['reference.png',",
+  "cd /private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s1-moved-brighter-sonnet-without; python3 -I -c \"\nfrom PIL import Image\nimport numpy as np\nY,X=np.mgrid[:300,:400]\nP={'reference.png':(200,150,94),'candidate.png':(300,205,57)}\nR={}\nfor f,(cx,cy,r) in P.items():\n    a=np.asa",
+  "cd /private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s1-moved-brighter-sonnet-without; echo '{\"match\": false, \"sphere_brightness_ratio\": 1.12, \"note\": \"Sphere is ~12% brighter (and smaller, moved) in candidate; the frame looks darker only because the sphere covers less area, s"
+ ]
+}

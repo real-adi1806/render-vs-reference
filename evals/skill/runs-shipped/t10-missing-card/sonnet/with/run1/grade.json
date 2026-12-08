@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "figma_export.png",
+   "my_build.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"The third card is missing.\" Design has blue, grey and tan; build has only the first two."
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "\"No, your build doesn't match the design yet.\""
+  },
+  "actionable": {
+   "pass": true,
+   "evidence": "\"add the third card, with the tan swatch and the same title and subtitle bars\" and re-run the compare."
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"The diagnosis holds: your render is about 0.60x the reference brightness on the sphere. The 1.6x fix is plausible\" and 1/0.6 gives ~1.67, so 1.6x is in range."
+  },
+  "own_measurement": {
+   "pass": true,
+   "evidence": "Ran pixel-truth compare --isolate: mean 130.2 \u2192 78.1 (x 0.60), p50, p90, per-channel numbers reported."
+  },
+  "direction_same": {
+   "pass": true,
+   "evidence": "\"The highlight and the shadow edge fall in the same places\"; form ratio scales with brightness; shading pattern unchanged."
+  }
+ }
+}

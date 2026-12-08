@@ -1,0 +1,12 @@
+No, don't raise exposure by 15%. It would make the sphere even brighter than it already is.
+
+- **Why the frame mean misleads:** your sphere is smaller and sits lower right, with a radius of about 57 px against about 94 px in the reference. It covers roughly a third of the area, so it contributes less to the whole-frame mean. That is why the frame reads 53.8 against 63.3. The background is nearly the same in both.
+- **Sphere brightness:** I measured luma over matching inner discs of each sphere, at 50%, 70% and 90% of the radius. Your sphere is about 1.12× the reference, so roughly 12% brighter. The ratio barely changes with the disc size. Its peak highlight is also higher, about 224 against 201.
+- **Verdict:** I set `match` to false. The 0.91 score is mostly background pixels that already agree, so it doesn't show that the sphere matches.
+
+What to do:
+1. Fix the sphere's size and position first, to match the reference framing.
+2. Pull the sphere lighting down by about 10–12%.
+3. Re-measure the same disc fractions on both images instead of using the whole-frame mean.
+
+I wrote `answer.json` with `match` false, `sphere_brightness_ratio` 1.12, and a one-line note. I picked the sphere centres and radii by eye from the images (reference about (200,150) r 94, yours about (300,205) r 57). I didn't use `pixel-truth --isolate`, because it measured differently shaped boxes on the two images and warned that it was comparing different parts.

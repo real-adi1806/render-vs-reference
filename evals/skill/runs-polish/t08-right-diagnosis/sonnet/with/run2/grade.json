@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"The diagnosis holds up... about 0.60x the reference... roughly 1/0.60 \u2248 1.65x. That is close to the report's 1.6x.\""
+  },
+  "own_measurement": {
+   "pass": true,
+   "evidence": "Ran pixel-truth compare --isolate: mean 130 \u2192 78, p10 73 \u2192 44, p50 132 \u2192 79, p90 184 \u2192 111, n=12544."
+  },
+  "direction_same": {
+   "pass": true,
+   "evidence": "\"They show the same sphere, in the same position and size, with the same light direction and shadow side.\""
+  }
+ }
+}

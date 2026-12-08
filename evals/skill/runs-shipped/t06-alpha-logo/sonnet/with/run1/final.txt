@@ -1,0 +1,9 @@
+Yes, they're the same logo as far as I can measure. Your script is reading the hidden colour under the transparent pixels, which differs between the two files.
+
+- **Why your script disagrees:** both files are 320×240 RGBA, and about 67% of each is fully transparent. In `logo_a.png` the transparent pixels are stored as white (RGB about 255). In `logo_b.png` they're stored as black (RGB about 0). A script that ignores the alpha channel averages that hidden colour in, which gives roughly 216 for A and 45 for B. Your 220.9 and 50.3 are probably the same effect with slightly different arithmetic.
+- **The visible part is the same:** the opaque pixels, about 25% of each image, are identical orange (230, 140, 40) in both files.
+- **`pixel-truth` agrees:** it refuses to measure transparent images without a background, so I ran it with `--background white` and again with `--background black`. On each background, every row matched at x 1.00. That covers mean, p10, p50, p90, the red, green and blue channel means, grain and form. The largest difference between matching cells of its 4×4 grid was 0.00 levels. On white the mean is 225.2 for both. On black it's 43.9 for both.
+
+**Not checked:** I didn't open the images to look at them. I also only tested pure white and pure black backgrounds, not other colours. Colour profiles and metadata weren't compared, and neither were the exact bytes of the files.
+
+If you want your script to give matching numbers, composite onto a fixed background first, or weight by alpha, before taking the mean. For example, `Image.alpha_composite(Image.new("RGBA", im.size, "white"), im)`.

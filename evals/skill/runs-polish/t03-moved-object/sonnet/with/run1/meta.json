@@ -1,0 +1,10 @@
+{
+ "task": "t03-moved-object",
+ "model": "sonnet",
+ "arm": "with",
+ "run": 1,
+ "seconds": 10.8,
+ "returncode": 0,
+ "cost_usd": 0.0691889,
+ "stderr_tail": ""
+}

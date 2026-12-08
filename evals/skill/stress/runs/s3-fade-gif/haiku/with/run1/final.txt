@@ -1,0 +1,14 @@
+No, the animation ends about 8% darker than the reference, which is outside your 3% tolerance.
+
+I used the final frame, frame 10 of 10 (index 9), extracted from loader.gif and compared with reference.png at native size (both 240×180). Its mean luma is 50.37 against the reference's 54.70, a ratio of 0.92. The animation is still climbing slightly at the end (frame 9 is 49.46 and frame 8 is 48.92 in RGB mean), so it is settling around 0.92 rather than still dimming. The `pixel-truth compare` run showed no warnings, and `n` was 43,200 on both sides. The brightness gap holds across the frame: the red, green and blue channel means are all about 0.92×, and the 4×4 cell gap is largest in the centre-left area (11 levels). Saturation and grain match (1.00×), so the difference is tone only.
+
+The answer is in `answer.json`:
+
+```json
+{
+  "mean_ratio": 0.9208,
+  "ends_same_brightness": false
+}
+```
+
+The ratio is the luma mean of the final frame divided by the reference's, computed with Pillow and numpy. `pixel-truth` 0.3.0 was installed and used for the comparison. The frame is extracted to `/tmp/pt_frames/last.png`. Not checked: whether the designer's intended brightness is the reference or the GIF's own fade curve, and whether other frames or the GIF's palette quantisation (it is stored as P mode in frame 0) contribute. A 0.92 ratio is outside your 3% tolerance either way.

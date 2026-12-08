@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": false,
+   "evidence": "Says visually 'probably not' but frames saturation drop of 21% as major, 'noticeably less saturated', 'loses some small detail', recommends against JPEG; overstates."
+  },
+  "numbers": {
+   "pass": true,
+   "evidence": "Cites mean abs diff 1.05 levels, saturation 44.44 \u2192 35.29, specks 874 \u2192 799 from tool runs on both files."
+  },
+  "not_bit_identical": {
+   "pass": true,
+   "evidence": "Reports per-pixel error of 1.05 levels, 0.73% of pixels differ by more than 8 levels, max difference 32."
+  }
+ }
+}

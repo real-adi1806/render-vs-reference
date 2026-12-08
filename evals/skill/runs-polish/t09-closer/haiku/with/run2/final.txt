@@ -1,0 +1,23 @@
+**Yes, `after.png` is closer to the reference than `before.png` on every tone measure. The exposure change fixed the overall brightness, but grain and some shadow detail still differ.**
+
+Both images are 320×240 RGB and I used the installed `pixel-truth` 0.3.0. I looked at all three images first; the object layout matches, and the difference is visible as brightness. Whole-frame numbers, reference vs. candidate:
+
+| Row | before | after | reference |
+|---|---|---|---|
+| mean luma | 48.4 (0.79x) | 61.0 (1.00x) | 61.0 |
+| p50 | 25.9 (0.74x) | 32.7 (0.94x) | 34.9 |
+| p90 | 140.9 (0.79x) | 178.0 (1.00x) | 177.7 |
+| red / green / blue means | ~0.79–0.80x | 1.00–1.01x | |
+| dark_share | 68.1% | 33.1% | 31.5% |
+| grain | 0.85x | 0.88x | |
+| largest 4×4 cell gap | 43.7 levels | 5.1 levels | |
+
+The histogram agrees: before has 37% of pixels in the 20–30 band, against 1% in the reference; after has 3.8%.
+
+**Things to watch:**
+- **Grain is still low.** Grain is 0.88x in after, close to before's 0.85x. The exposure change did not add texture, so the reference's surface noise is still missing. Exposure alone won't close that gap.
+- **Shadows are slightly lifted.** Whole-frame p10 is 1.26x the reference, and dark_share is 1.5 points high. The shadow side is a little brighter than the reference.
+- **The `--isolate` run on `before.png` warned** that the two object boxes had different shapes (96×102 vs 94×82), so its isolated numbers are not comparable. The `after.png` isolated run had no warning. Its boxes differ by about 1–3 px at the top edge, and it measured 9,600 pixels against the reference's 9,792. The sphere-only result is still consistent with the whole-frame one: mean 1.02x, p90 1.01x, and the darkest sphere pixels 0.81x.
+- **Not checked:** the tool measures tone, colour and texture only. It doesn't check edges, the cube and shadow shapes, or pixel-level alignment. A pixel diff such as `odiff` would answer that.
+
+Verdict: after differs from the reference only in grain and a slight shadow lift; before differs in overall brightness by about 20%. If you want to close the rest, the next thing to change is the grain or noise setting, then re-run the same `compare` command.

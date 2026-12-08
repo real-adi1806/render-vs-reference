@@ -1,0 +1,10 @@
+{
+ "task": "t02-masked-mean",
+ "model": "haiku",
+ "arm": "with",
+ "run": 2,
+ "seconds": 20.7,
+ "returncode": 0,
+ "cost_usd": 0.00498589,
+ "stderr_tail": ""
+}

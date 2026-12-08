@@ -1,0 +1,5 @@
+{
+  "match": false,
+  "sphere_brightness_ratio": 1.13,
+  "note": "Sphere is ~13% brighter in candidate (luma 134 vs 118 over the disc) but ~0.61x the diameter (~115 px vs ~189 px), so the whole-frame 15% darker reading is an area and scale effect; do not raise exposure."
+}

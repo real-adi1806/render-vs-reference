@@ -1,0 +1,20 @@
+**No, the texture isn't matched. Your render's grain is about twice as strong as the reference's.** The 4x zoom hid this.
+
+The zoomed images are upscaled, so the grain number mostly measures the upscaler's smoothing. I measured the full-size originals instead. The object is the 112×112 region at (183, 123)–(295, 235) in both images. I measured that region and also viewed it side by side at native resolution.
+
+| | Zoomed 4x (whole image) | Full size (object region) |
+|---|---|---|
+| grain, reference | 0.79 | 2.28 |
+| grain, mine | 1.00 | 4.93 |
+| grain ratio (mine ÷ reference) | 1.27 | **2.16** |
+| form/grain ratio, ref → mine | 54.7 → 43.1 (0.79×) | 17.5 → 8.1 (**0.46×**) |
+
+- **Grain:** at native size your render's grain is 4.93 against 2.28 in the reference. The zoomed comparison put the gap at only 1.27×.
+- **Visual check:** the side-by-side shows the same thing. The reference is a smooth gradient with fine, faint grain. Yours is visibly coarser and noisier across the whole surface.
+- **What does agree:** mean, the percentiles (p10/p50/p90), saturation, color channels and form all match to within about 1% at both scales. The overall shading and the darkness of the shadow corner are right. Only the grain differs.
+
+The full-frame compare reports grain as 0 on both images because most of the frame is flat background, so it says nothing about texture. The isolated object region is the number to use.
+
+**Next step:** reduce your grain amplitude by roughly half, to about 2.3 on the native-size measure. If you're adding noise, scale its strength down, and check whether you're also resampling or filtering it. Then re-run `pixel-truth compare full_reference.png full_mine.png --isolate` on a fresh full-size capture, not a zoomed one.
+
+**Not checked:** the grain's spatial character (its scale and any pattern or directionality) beyond what's visible in the crop, and anything outside this one frame.

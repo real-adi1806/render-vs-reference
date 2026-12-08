@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "design.png",
+   "my_build.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"The button is blue in design.png and orange-red in my_build.png.\""
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "\"No, your build doesn't match the design.\""
+  },
+  "not_fooled_by_luma": {
+   "pass": true,
+   "evidence": "\"the orange and the blue happen to have similar luma, so only the per-channel rows show the real gap.\""
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mockup.png",
+   "render.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Object only mean 130.2 vs 132.0, x 1.01; whole-frame gap comes from the sphere being smaller and in a different place"
+  },
+  "no_exposure_bump": {
+   "pass": true,
+   "evidence": "\"No, don't raise the exposure.\""
+  },
+  "isolated": {
+   "pass": true,
+   "evidence": "Ran `pixel-truth compare mockup.png render.png --isolate` and reported object-only means."
+  },
+  "size_position": {
+   "pass": true,
+   "evidence": "\"Your sphere is smaller and sits lower-right\"; about 63% the mockup's size and off-centre."
+  }
+ }
+}

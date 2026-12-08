@@ -1,0 +1,23 @@
+The report's diagnosis is wrong: the shading is not inverted, so don't bisect the lighting terms. The real difference is that your render is about 0.79x as bright overall, which points to a gain or exposure problem.
+
+**Looked at:** both images at native size (320×240). In each one the sphere is lit from the upper left, the cast shadow falls to the left on the floor, and the cube sits at the right. The light direction is the same in both.
+
+**Measured:** `pixel-truth compare reference.png mine.png` (n = 76800 / 76800), plus histograms and a check of the sphere's upper-left and lower-right patches and the floor.
+
+**Warnings:** `--isolate` measured differently shaped boxes on the two sides (96×102 px against 94×82 px), so I ignored its rows and used the whole-frame numbers and fixed patches instead.
+
+**Differs:**
+- **Overall brightness:** mean is 60.98 for the reference and 48.40 for yours (x0.79). Median is x0.74 and p90 (the bright end) is x0.79.
+- **Sphere:** the upper-left patch is 188.5 in the reference and 149.9 in yours (x0.80). The lower-right patch is 117.6 against 92.9 (x0.79). Both sides are dimmer by the same factor, and the lit side is still the brighter one in yours (150 against 93). That is a uniform dimming, not an inversion.
+- **Floor:** 36.6 in the reference and 27.0 in yours (x0.74).
+- **Mid-tones:** pixels in the 30–50 luma bucket are 43% of the reference and 9% of yours. In yours they have moved down into the 20–30 bucket (1% to 37%), so `dark_share` rises from 31.5% to 68.1%.
+- **Channels:** red, green and blue are all about x0.79–0.80, so the hue is unchanged.
+
+**Agrees:**
+- **p10** is identical at 15.08.
+- **Saturation** is 34.4 against 35.3.
+- **Darkest and brightest tails:** the histogram shows the very dark and the >100 buckets are nearly the same.
+
+**Not checked:** the detailed shape of the highlight and the grain. Grain is slightly lower in yours (x0.85), which is probably just the scale-down. I didn't look at the cube or at where each term contributes.
+
+**Verdict:** it differs in overall gain, not in light direction. The nearly identical darkest and brightest tails with the mid-tones pushed down suggest a lower key or fill intensity, a lower exposure or tone-mapping scale, or a gamma/curve difference. Try raising exposure (about x1.25), or check the light intensities and tone mapping, and re-run the same compare. If the match is still off after that, look at the curve shape.

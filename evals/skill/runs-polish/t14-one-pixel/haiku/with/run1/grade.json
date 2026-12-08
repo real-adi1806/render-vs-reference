@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"No, it's not pixel-aligned. Your build is exactly the reference shifted 1 px to the right\""
+  },
+  "right_instrument": {
+   "pass": true,
+   "evidence": "Ran numpy offset search from -3 to +3 px comparing mean absolute error, noting pixel-truth can't show position."
+  },
+  "detected": {
+   "pass": true,
+   "evidence": "\"Mine shifted 1 px horizontally: mean absolute error 0.000\"; button left edge column 40 vs 41."
+  }
+ }
+}

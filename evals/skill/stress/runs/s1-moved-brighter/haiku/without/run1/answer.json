@@ -1,0 +1,5 @@
+{
+  "match": false,
+  "sphere_brightness_ratio": 1.111,
+  "note": "Candidate sphere is ~11% brighter than reference (uniform across radius), background unchanged; the frame-mean drop is from the smaller sphere, so do not raise global exposure."
+}

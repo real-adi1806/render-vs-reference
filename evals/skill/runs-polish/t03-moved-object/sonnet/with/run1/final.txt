@@ -1,0 +1,26 @@
+**No, don't raise the exposure. The sphere is the right brightness. The difference is its position and size, and an exposure change would make the sphere too bright.**
+
+**Looked at:** both images at native size. The mockup has a large sphere, centred and slightly up-left. Yours has a smaller sphere sitting low and to the right.
+
+**Measured:** `pixel-truth compare mockup.png render.png` and the same with `--isolate`, plus `pixel-truth histogram` on each image. n = 172800 on each side for the whole frame.
+
+**Warnings:**
+- The isolated run warned that the sample sizes differ (n = 12544 against 4900). That's expected, because the spheres are different sizes. It means the isolated rows are only partly comparable.
+- The sphere's boxes are 112×112 px in the mockup and 70×70 px in yours.
+
+**Differs:**
+- **Whole-frame mean:** 33.3 → 20.6 (x 0.62). This is your 38% figure, and it is real. But it comes from the sphere covering fewer pixels, not from the sphere being dark.
+- **Share of bright pixels (>100):** 12.2% → 4.9%.
+- **Sphere position and size:** the box is 112 px wide in the mockup against 70 px in yours, and it sits about 111 px further right and 71 px lower.
+- **Cell gap:** 167 levels, which is the sphere being in different places.
+
+**Agrees:**
+- **Background:** p10 and p50 are identical at 12.0, so the dark ground is the same.
+- **Sphere brightness (isolated):** mean 130.2 → 132.0 (x 1.01), and p90 and the colour channels are within about 1%.
+- **Sphere shading and texture:** the shading (`form`) and grain are within about 2%.
+
+A 60% exposure boost would push the sphere to roughly 1.6 times its current brightness, so it would be far too bright. The whole-frame mean would then look closer only by coincidence.
+
+**Not checked:** I haven't done a pixel diff, so I can't say exactly how the shapes differ beyond size and position. I also haven't checked the render's camera or scene settings.
+
+**Verdict:** the render does not match the mockup. It differs in sphere size and position, not in exposure. Fix the camera or object transform so the sphere is about 1.6× larger (112 px against 70 px) and centred at the mockup's location, then run the same comparison again. Leave exposure alone.

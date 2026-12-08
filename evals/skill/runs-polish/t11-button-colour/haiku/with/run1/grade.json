@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "design.png",
+   "my_build.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Design: blue, about RGB (50, 108, 236); Your build: orange-red, about RGB (216, 84, 36)"
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "\"No, the build does not match the design.\""
+  },
+  "not_fooled_by_luma": {
+   "pass": true,
+   "evidence": "Notes compare numbers show ~1.00 but \"doesn't mean the images match\"; measured button colour directly."
+  }
+ }
+}

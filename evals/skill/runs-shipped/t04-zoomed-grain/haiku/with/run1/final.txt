@@ -1,0 +1,24 @@
+**No, the texture is not matched.** Your mean and form agree, but the grain doesn't, and the zoomed comparison hid that.
+
+**Why the zoomed pair can't be used:** the zoomed files are 480×480, upscaled from the 480×360 originals. Upscaling smooths out neighbouring-pixel differences, so `grain` and `ratio` on those files describe the resampling. Measuring the originals at native size is the fix.
+
+**Whole frame at native size:** `grain` is 0.00 on both images. The background is flat, so the whole-frame grain number says nothing about the object. The tool flags this.
+
+**Object only, native size (`--isolate`):** both measured boxes are identical, (183, 123, 295, 235), with n = 12544 per side.
+
+| Row | Reference | Mine | x |
+|---|---|---|---|
+| mean | 130.13 | 130.16 | 1.00 |
+| p50 | 131.71 | 131.85 | 1.00 |
+| p90 | 184.26 | 185.11 | 1.00 |
+| saturation | 38.00 | 37.97 | 1.00 |
+| red / green / blue | 154.21 / 126.45 / 95.61 | 154.24 / 126.48 / 95.64 | 1.00 |
+| form | 39.94 | 39.93 | 1.00 |
+| **grain** | **2.28** | **4.93** | **2.16** |
+| **ratio** | **17.48** | **8.10** | **0.46** |
+
+Tone, colour and large-scale shading agree. Grain differs: yours has about 2.2× the neighbour-to-neighbour luma step, a gap of about 2.6 levels. The ratio halves because the form is the same but the grain is higher. Your render looks like it has more fine noise than the reference, which is the opposite of what you'd expect if you'd been adding grain to match.
+
+**What to do next:** reduce the high-frequency noise on the object, or check whether your texture is added per pixel at a finer scale than the reference's. Change one thing, re-render, and rerun `pixel-truth compare full_reference.png full_mine.png --isolate` with the same arguments.
+
+**Not checked:** the other states of the object, layout or edges, and any visual inspection of the grain pattern itself. Those numbers say the grain's strength differs; they don't say whether the pattern looks alike. The 2.16× figure is a single 112×112 patch, so it's worth confirming on a second object or frame before you tune against it.

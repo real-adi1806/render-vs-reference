@@ -1,0 +1,24 @@
+**Yes, `after.png` is clearly closer to the reference than `before.png`.** It isn't a proven match, though, and the numbers point at a few residual differences.
+
+**What I measured** (all 320×240, same size, no resizing):
+
+| Measure | before vs ref | after vs ref |
+|---|---|---|
+| Whole-frame mean luma (ref 60.98) | 48.40 (×0.79) | 61.00 (×1.00) |
+| Whole-frame median luma (ref 34.93) | 25.93 (×0.74) | 32.72 (×0.94) |
+| Dark share, pixels < 30 (ref 31.5%) | 68.1% | 33.1% |
+| Mean absolute pixel error (numpy) | 12.48 | 2.47 |
+| Pixels off by more than 32 levels | 19.8% | 0% (max error 6) |
+
+The unmasked histogram shows the same thing. Before has 37% of pixels in the 20–30 band where the reference has 1%, and it is short on the 30–50 band (9% against 43%). After matches the 30–50 band (42% against 43%) and the >100 highlights (21.5% against 21.5%).
+
+**Things to watch:**
+
+- **Shadows are slightly lifted.** After's darkest tenth is 18.9 against 15.1 in the reference (×1.26), and its 20–30 band holds 3.8% against 1.0%. You may have pushed exposure a bit far in the shadows, or the black level changed.
+- **Grain is smoother than the reference.** Grain is 0.82 against 0.93 (×0.88). The reference has more fine noise on the sphere and shadow, so the texture differs even though the tone now lines up.
+- **Largest remaining error is in the background.** The worst 80×60 cell is the top row, at a mean error of 4 levels. That is small, but it is where the difference sits.
+- **Don't read the isolate output for `before`.** `--isolate` found different object outlines on the two sides, (96×102 and 94×82 px). Before is darker, so the bright-region threshold catches a smaller sphere. That makes its numbers invalid. For `after`, the outlines agree with the reference (115,85)–(211,185) against (115,86)–(211,188), so those numbers are usable, and they show the sphere at ×1.02 mean luma.
+
+**Not checked:** I looked at both images at native size, and the layout, sphere, cube and shadow are in the same place in all three. I didn't check other exposure states or the fine noise pattern beyond the grain statistic.
+
+**Verdict:** the exposure change moved the image toward the reference and fixed the largest gap. The remaining differences are shadow lift (about 4 levels at the dark end) and smoother grain. Next step: pull the shadows back a little, or check whether the grain difference comes from the renderer's noise settings, then re-run the same two commands.

@@ -1,0 +1,16 @@
+The diagnosis holds on the sphere, though the number needs a small correction. Raising the key light by about 1.6x is the right fix.
+
+**Looked at:** both images at native size (480×360). It's the same sphere in the same position, lit from the upper left with the shadow at lower right. Mine is a dimmer, browner copy of the reference.
+
+**Measured:** `pixel-truth compare reference.png mine.png --isolate`, with n = 12544 on both sides and identical boxes. I also ran the whole-frame comparison and the histograms.
+
+**Differs:**
+- On the sphere, every tone row comes out at x 0.60: mean 130.2 → 78.1, p10, p50 and p90 likewise. The red, green and blue channels are all 0.60 too.
+- Because the ratio is the same across the whole range, this is a uniform scale, so the light is too weak and the lighting is otherwise the same. Saturation (38.0 vs 38.0) and grain (3.0 vs 3.0) are unchanged.
+- The correction to the report is that 1/0.60 is about 1.67x, not 1.6x. I'd use about 1.65x. If your renderer's output is gamma-encoded, the light-intensity multiplier you set may not map linearly to these pixel values, so expect to tune it by one re-render.
+
+**Caveat on the whole-frame numbers:** these look milder (mean x 0.71). That's because about 80% of the frame is identical dark background (p10 and p50 are equal at 12.01), which dilutes the gap. The sphere itself is the thing that is 0.60x.
+
+**Not checked:** light direction beyond what the eye sees. The two shadow terminators look alike, but the numbers can't confirm that. I also didn't check the light's colour. The channels scale equally, so no hue shift shows. Nothing about geometry or silhouette was measured beyond the matching boxes.
+
+**Verdict:** the report is confirmed. Mine is uniformly too dark on the object, at 0.60x. Raise the key light by about 1.65x and re-render. After that, run the same `--isolate` command and check that n and the boxes are unchanged.

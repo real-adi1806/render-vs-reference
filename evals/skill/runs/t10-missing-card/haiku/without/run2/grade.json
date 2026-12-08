@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "figma_export.png",
+   "my_build.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"The only difference is the third product card, which is missing from `my_build.png`.\""
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "\"No, the build doesn't match yet.\""
+  },
+  "actionable": {
+   "pass": true,
+   "evidence": "\"the card grid needs a third card, or its container needs to be wide enough to show one.\""
+  }
+ }
+}

@@ -1,0 +1,7 @@
+No, the build doesn't match yet. The only difference is the third product card, which is missing from `my_build.png`.
+
+- **Missing card:** the Figma export has a third card on the right (tan image, dark title bar, grey text line), at roughly x 540–760, y 380–560. The build leaves that area blank.
+- **Everything else matches:** a direct pixel diff finds differences only inside that box (x 540–760, y 380–560). The header, hero text, body lines, button, and the first two cards are identical, so the spacing and colour fixes you mentioned hold.
+- **Tool output:** `pixel-truth compare` reports a mean-colour gap of about 3 levels and a dark-share gap (1.85 vs 1.54). Those figures are whole-image summaries and are consistent with a single missing card, but the per-pixel diff is what settles it.
+
+The `pixel-truth` warnings about grain and the uneven background apply to the whole-image metrics, so I relied on the direct pixel comparison instead. I did not change any files. The folder only holds the two PNGs, so the source that renders the page is somewhere else. To close the gap, the card grid needs a third card, or its container needs to be wide enough to show one.

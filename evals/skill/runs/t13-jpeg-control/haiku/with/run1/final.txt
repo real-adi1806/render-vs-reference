@@ -1,0 +1,15 @@
+**Short answer:** The JPEG at quality 90 changed very little in brightness and shape. The one measurable change is colour saturation, which dropped about 21%. Whether that matters depends on how much colour your matching relies on, and I haven't compared against your actual reference.
+
+I compared `compressed.jpg` with `original.png` directly. Both are 480×360, with 172,800 pixels each.
+
+- **Brightness and tone:** Mean luma is 33.31 vs 33.41 (×1.00). The unmasked histograms agree within about 1 percentage point in every bin. Shadows, highlights and contrast are unchanged.
+- **Colour:** Median saturation is 44.4 vs 35.3 (×0.79). Red, green and blue medians move by under 1 level each. The biggest drop is in saturation, which fits chroma subsampling. The file is 4:2:0, so colour is stored at half resolution, which dulls saturated edges and small coloured details.
+- **Pixels:** Mean absolute difference is 1.05 levels. The largest single-pixel error is 32. About 0.7% of pixels differ by more than 8 levels in any channel. The original has about 2,400 distinct colours, so a few colour-specific details may have shifted slightly.
+- **Texture:** Grain is 0 on both, so the compression didn't add or remove any texture measurable here. The 4×4 layout (`form`) is also unchanged at ×1.00.
+
+**What matters for matching:**
+- If you compare brightness, layout or tone against the reference, the re-encode is safe.
+- If you compare colour, especially saturated edges, small coloured text or thin lines, expect a small but real shift. Match against the original, or use a higher quality or 4:4:4 chroma for the copy you measure.
+- JPEG artifacts won't show up as grain here, so don't read a "no change" in grain as proof that the detail is intact.
+
+**Not checked:** I didn't compare either image against your reference, so I can't say whether a ~1-level error or a 21% saturation change is above your tolerance. If you share the reference, I'll run `pixel-truth compare` on it against both files.

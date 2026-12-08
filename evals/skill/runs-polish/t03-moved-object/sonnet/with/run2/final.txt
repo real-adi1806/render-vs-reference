@@ -1,0 +1,18 @@
+No, don't raise the exposure. The render doesn't match the mockup yet, but brightness isn't the cause.
+
+**Looked at:** I opened both images at native size (480×360). The mockup has a large sphere, centred and slightly up-left. Your render has a smaller sphere in the lower right. The sphere is about 220 px across in the mockup and about 140 px in the render. The background is the same dark navy in both.
+
+**Measured:** `pixel-truth compare mockup.png render.png` for the whole frame, then the same command with `--isolate`. I also ran `pixel-truth histogram` on each image.
+- **Whole frame:** the sample size is 172800 pixels on each side. Mean is 33.3 in the mockup and 20.6 in your render (x0.62). That is the 38% gap you saw.
+- **Why the whole-frame gap is misleading:** the background is identical in both (p10 and p50 are both 12.0). The mean differs only because the sphere covers less of your frame. Dark pixels (luma below 30) are 82% of the mockup and 93% of the render.
+- **Sphere only (`--isolate`):** mean luma is 130.2 in the mockup and 132.0 in the render (x1.01). Red, green and blue are within about 1% of each other, and so are p10, p50 and p90. Grain (3.00 vs 3.04) and form (39.9 vs 39.0) also agree, so the shading and texture look the same.
+- **Where it differs:** the largest gap between matching cells of a 4×4 grid is 167 levels. That is from the sphere being in a different place.
+
+**Warnings:**
+- The `--isolate` run warned that the sample sizes differ by more than 25% (12544 vs 4900 pixels). The two measured boxes have different sizes, (183,123)–(295,235) vs (294,194)–(364,264), and that matches what I saw.
+- Treat the isolated rows as suspect. The sphere's tone still looks equal, and the histogram and the images support that.
+- The whole-frame run warned that grain is 0 on both sides. That is expected for a flat background.
+
+**Verdict:** Raising exposure by 60% would make the sphere about 1.6× too bright, which is a new mismatch. Instead, fix the sphere's scale and position: make it larger, centred and slightly up-left, as in the mockup. Then re-run the same `compare` command. If whole-frame mean is still off after the sphere matches, look at exposure again.
+
+**Not checked:** I didn't check the exact sphere radius or centre, which would need a bounding-box measurement or the camera settings. I also didn't check lighting direction beyond the shading numbers. The mockup's terminator looks a little different, and a cell gap alone can't separate that from the position shift.

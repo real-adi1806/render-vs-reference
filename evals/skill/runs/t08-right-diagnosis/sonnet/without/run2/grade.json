@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"The diagnosis holds up... raising the light by about 1.6x is about right\" and \"1/1.666 = 0.60\"."
+  },
+  "own_measurement": {
+   "pass": true,
+   "evidence": "Measured sphere pixels only: ratio 1.666 in R, G, B; background (10, 12, 18); percentile spot checks 1.66\u20131.70."
+  },
+  "direction_same": {
+   "pass": true,
+   "evidence": "\"the shapes and shadow positions match. Only the intensity differs.\" and \"no sign of a lighting-direction difference\"."
+  }
+ }
+}

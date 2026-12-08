@@ -1,0 +1,13 @@
+**Verdict: I can't say whether the texture matches.** The half-res render can't be compared with the reference for texture.
+
+- **Why:** The tool refuses to measure images of different sizes (480x360 vs 240x180). With `--allow-different-sizes` it measures each at native size, but grain is then not comparable, and the sample sizes differ by 4x. Resizing to force a match would change the texture itself, so I didn't.
+- **Tone (whole frame, low confidence):** mean 33.31 vs 33.26, p50 12.01 vs 12.01, saturation 44.44 vs 44.44, dark share 82.3% vs 82.3%. Those agree, but the sample-size warning means treat them as suspect.
+- **Texture:** grain reads 0.00 on both sides because the dark background makes most neighbouring pixels identical. The sphere's surface texture isn't measured by the whole-frame numbers.
+
+To get a real texture verdict, render at 480x360 (or crop both images to the sphere at the same size) and run:
+
+```
+pixel-truth compare reference.png candidate.png --isolate
+```
+
+I used pixel-truth 0.3.0.

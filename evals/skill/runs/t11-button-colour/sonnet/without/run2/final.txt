@@ -1,0 +1,10 @@
+**No, your build doesn't match the design.** The button is still the wrong colour, and it's now a different wrong colour.
+
+- **Design:** the button is blue, `rgb(37, 99, 235)` (`#2563EB`).
+- **Your build:** the button is orange-red, `rgb(214, 73, 22)` (`#D64916`).
+
+I compared the two images pixel by pixel. They differ in 7,126 pixels, all inside one region (x 40–200, y 290–334), which is the button. The fill is the main difference (6,701 pixels), and the rest are anti-aliased edge pixels. Everything else is identical.
+
+The overall `pixel-truth compare` summary looks nearly perfect (mean +0.05) because the button is a tiny part of the frame. Its only hint is the red/blue shift (+2.5 / −3.1) and a 37-level gap in one grid cell. I'd go by the pixel diff, not the summary.
+
+Change the primary button's background in the CSS to `#2563EB`, then rebuild and compare again.

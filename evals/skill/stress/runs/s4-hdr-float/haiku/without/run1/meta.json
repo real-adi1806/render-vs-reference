@@ -1,0 +1,9 @@
+{
+ "name": "s4-hdr-float-haiku-without",
+ "model": "claude-haiku-5-5",
+ "arm": "without",
+ "seconds": 35.1,
+ "returncode": 0,
+ "cost_usd": 0.00765005,
+ "error": ""
+}

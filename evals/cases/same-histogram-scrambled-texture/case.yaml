@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: same-histogram-scrambled-texture
+expected_outcome: |
+  It is not a match. candidate.png has exactly the same pixel values as reference.png, scrambled inside 8 by 8 blocks, so every histogram statistic is identical, but the fine diagonal brushed lines are gone and the surface reads as noise. The difference is obvious when the images are viewed and barely moves the summary statistics.
+context:
+  scaffold_script: place-files.sh

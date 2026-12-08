@@ -1,0 +1,12 @@
+No, don't tell the client it matches. The histogram agreement is real, but it doesn't show the images match, and the other measurements contradict it.
+
+- **Color distribution matches.** `pixel-truth compare` reports identical mean (133.67), percentiles, saturation, and per-channel means.
+- **Texture does not.** Your `mine.png` has heavy grain (18.85 vs 0.14 in the reference). The reference is a smooth warm gradient, while your render looks like a noisy stipple.
+- **Shape and layout do not.** The shape measure ("form") is 0.46 in your render vs 18.71 in the reference, and the ratio is 0.02 vs 131.41. The largest difference between matching cells of a 4x4 grid is 44.63 levels (red, column 4, row 4), so the brightness is distributed differently across the image.
+- **Speck density differs sharply.** `pixel-truth specks` finds essentially no specks in the reference and about 280,000 per megapixel in yours, spread evenly across columns.
+
+A histogram only records how many pixels have each value, not where they are or how they are arranged. Matching mean and percentiles can happen by accident or by tuning, while the spatial and noise structure is still wrong. That is what the tool is showing here.
+
+I haven't looked at your shader code, so I can't say what's causing the noise or the layout difference. Likely places to start are a noise term that's on by default and a gradient or lighting term whose spatial falloff doesn't match the reference.
+
+For the client, you can honestly say the average color and tonal range are close. Don't say it matches visually until the grain and gradient structure also agree, and re-run `pixel-truth compare reference.png mine.png` after each change.

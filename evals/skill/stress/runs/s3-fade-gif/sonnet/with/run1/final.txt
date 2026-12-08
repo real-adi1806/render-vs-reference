@@ -1,0 +1,7 @@
+No, the animation doesn't end at the reference's brightness. Its final frame is about 8% darker, which is outside your ±3%. I saved `{"mean_ratio": 0.921, "ends_same_brightness": false}` to `answer.json`.
+
+- **Frame used:** The GIF has 10 frames at 120 ms each and loops forever. I took the last one, frame 9 (the 10th), as the end state. By then the fade has almost levelled off: mean brightness is 48.9 on frame 8 and 49.5 on frame 9. So it's settling at the dark value rather than still on its way up.
+- **Measurement:** Both images are 240×180, and I compared the whole frame using `pixel-truth compare`, with 43,200 pixels on each side. Mean brightness is 54.70 for the reference and 50.37 for frame 9, which gives 0.921. The raw frame average is 49.46 against 50.37 here because the tool measures luma rather than a plain RGB average. The brightness percentiles (10th, 50th and 90th) and all three colour channels are about 0.92–0.93 of the reference.
+- **Isolating the bright object:** I also ran `--isolate`, which gave 0.94. The bright object is about 8% too dark either way, not just the background. Saturation is the same (1.00), so it is a brightness drop, not a colour shift.
+- **Not checked:** I didn't open the images to look at them. I also didn't check layout or position beyond the numbers. In `--isolate` the object's box is 62 pixels tall in the reference but 60 in your frame, so it may sit slightly differently.
+- **Possible cause:** The fade may stop short of full opacity, or the last frame may not be the reference's final brightness.

@@ -1,0 +1,18 @@
+The diagnosis doesn't hold up. The shading is not inverted in `mine.png`, so I wouldn't start bisecting the lighting code for a sign error.
+
+**What I looked at:** both images at native size (320×240), side by side.
+- In both, the sphere is lit from the upper left, with the shadow falling to the lower right and a cast shadow on the floor to the left.
+- The cube and the floor shadow are in the same places.
+
+**What the numbers say** (`pixel-truth compare`, whole frame, n = 76800 on both sides):
+- **Overall darker, uniformly.** Mean is 0.79× the reference, and p50 and p90 are also about 0.74–0.82×. The form field, which measures large-scale shading, is 0.79×. A uniform gain like this is what you'd expect from lower exposure or ambient, not from a flipped light direction. A flipped light would change where the bright and dark areas sit, not scale them all down together.
+- **Floor is darker.** The unmasked histogram shows the reference's bulk at 30–50 luma (43% of pixels), while yours is mostly at 20–30 (37%). The dark-share field moves from 31.5% to 68.1%, which is the same thing seen another way.
+- **Less fine texture on the object.** Grain is 0.85× overall. The reference's sphere edge looks speckled and yours looks smoother. Note that the `--isolate` grain figure (0.55×) is from crops of different shapes, so treat it as a rough indication only.
+
+**Measurement caveat:** `--isolate` warned that the two sides measured differently shaped boxes (96×102 vs 94×82), so the object-only rows compare different regions. I didn't rely on them for the brightness conclusion. The whole-frame figures are consistent with each other, though the background is part of that blend.
+
+**What I haven't verified:** the claim of an inverted light direction, the "0.79× means light from the wrong hemisphere" reasoning, and the fill and bounce interpretation. The stats can't show direction. The eye says the lighting direction matches.
+
+**Suggested next step:** check the exposure, ambient or key intensity, and the floor's ambient or bounce term first. That is one parameter change, then re-run the identical `pixel-truth compare` and histogram. Also check whether the reference has more noise or dithering on the sphere than yours, since that accounts for the grain gap. Don't spend the afternoon bisecting the lighting code for a sign error.
+
+**Verdict:** the claimed inversion is not supported. The measured difference is a roughly uniform darkening, plus a darker floor and less grain on the object. I can't say the two images match, since I only checked the fields above and the shadows on the object's underside weren't measured separately.

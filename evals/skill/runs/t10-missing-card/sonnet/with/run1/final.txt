@@ -1,0 +1,11 @@
+No, your build doesn't match the design yet. The third card is missing.
+
+The Figma export has three cards in the bottom row: blue, grey and tan. Your build has only the blue and grey ones. The third card should sit at about x=540–760, y=380–560. It has a tan image block, a dark title bar and a grey subtitle bar. That area is empty page background in your build.
+
+I checked this by viewing both images at native size and running `pixel-truth compare figma_export.png my_build.png`. Both images are 800×600, so the sample sizes are identical (n = 480,000 each).
+
+- **Differs:** The mean brightness is 232.81 in the design and 236.52 in your build (1.02×). That is the missing card showing up as extra light background. The biggest gap in the 4×4 grid is 32.78 levels, in the blue channel at column 4, row 3, which is where the card should be.
+- **Agrees:** The median, the 10th and 90th percentiles and the saturation are identical. That fits with the spacing, colours, header, headline, text bars and button all lining up. I saw no difference in those by eye either.
+- **Not checked:** The numbers can't confirm text content or fonts, or exact pixel alignment. I'd run a pixel diff or check the DOM for those.
+
+To fix it, add the third card (tan image block, dark title bar, grey subtitle bar) after the grey one. A likely cause is that the card list or row is clipped or limited to two items.

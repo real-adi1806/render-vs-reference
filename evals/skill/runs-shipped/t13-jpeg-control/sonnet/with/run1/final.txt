@@ -1,0 +1,33 @@
+**Short answer:** nothing you'd notice, and nothing that matters for tone or colour matching. JPEG did remove a little of the fine grain texture, and it shifted the background's saturation reading, so that part matters if you compare against a reference.
+
+**Looked at:** both images at native size (480×360, a lit tan sphere on a near-black background). I can't tell them apart by eye.
+
+**Measured:**
+- `pixel-truth compare original.png compressed.jpg` gave n = 172800 on both sides.
+- I repeated it with `--isolate` on the sphere. The measured boxes were identical, (183,123,295,235), with n = 12544 on both sides.
+- I also ran `histogram` on each file.
+
+**Warning:** on the whole frame, grain is 0 on both sides, so `ratio` is undefined there. That is the flat background hiding the texture. I used `--isolate` to get the texture rows for the sphere.
+
+**Agrees (sphere only):**
+- mean 130.18 → 130.14
+- p10, p50 and p90 within 0.2 levels
+- red, green and blue within 0.1 levels
+- saturation 37.99 → 38.07
+- `form` 39.94 → 39.95
+- the largest cell gap is 0.48 levels, so nothing moved
+
+The whole-frame tone rows agree too: mean 33.31 → 33.41 and p90 123.4 → 122.7.
+
+**Differs:**
+- **Sphere grain:** 3.00 → 2.00 (x 0.67, one level). JPEG smoothed the fine per-pixel noise slightly. `ratio` rose from 13.3 to 20.0 only because grain, its denominator, fell. This is the one real effect on the object, and it is subtle.
+- **Whole-frame saturation:** 44.4 → 35.3 (x 0.79). I wouldn't call this a real colour change. The frame is about 82% near-black background, where saturation is unstable. Chroma subsampling and quantisation nudge those pixels' colour, and the red channel mean rose 0.75 while blue fell 0.78. The sphere's own saturation is unchanged (38.0 → 38.1), and the eye can't see the difference.
+- **Dark end:** the histogram shows about 0.35% of pixels in the darkest bins (<10) in the JPEG, against 0.00% in the PNG. These are likely ringing or edge noise around the sphere, too sparse to see. The 10–15 background bin went from 78.0% to 77.5%.
+
+**Not checked:**
+- Fine edge artefacts, such as ringing at the sphere's silhouette, beyond the histogram evidence.
+- Gradient banding.
+- Any other image or quality setting.
+- A pixel-level diff.
+
+**Verdict:** at quality 90, tone, colour and layout are preserved to within about 1 level. The one measurable loss is slightly lower fine grain on the sphere. If you compare against a reference render using `grain` or `ratio` (texture or noise matching), measure the PNG, because the JPEG will read as slightly smoother. Treat whole-frame saturation on this dark scene with caution regardless of format. For brightness, colour and shading comparisons, the JPEG is fine.

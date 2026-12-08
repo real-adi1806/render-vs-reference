@@ -1,0 +1,21 @@
+No, the texture isn't matched yet. Mean and form match, but grain doesn't, and grain is the measure that tracks texture.
+
+On `zoomed_reference.png` vs `zoomed_mine.png`:
+
+| field | reference | mine | delta |
+|---|---|---|---|
+| mean | 126.82 | 126.83 | +0.01 |
+| form | 43.07 | 43.09 | +0.02 |
+| grain | 0.79 | 1.00 | +0.21 (x1.27) |
+| ratio (form/grain) | 54.70 | 43.09 | -11.61 (x0.79) |
+| specks per megapixel | 0 | 1584 | |
+
+Your render has about 27% more grain than the reference, and it has fine speckle the reference doesn't have at all. The ratio is also off, so the surface reads as noisier than the reference even though the average brightness and shape are right.
+
+The full-size pair doesn't settle this. The tool reports grain as 0 on both full images because the background is flat, so texture only shows up in the zoomed crop.
+
+Two caveats:
+- The zoomed files show no 4x block structure, so they look smoothly interpolated, not nearest-neighbour. If the two zooms used different filters, the grain numbers would be partly an artifact. Measuring a native-resolution crop of the same region from the full images would avoid that. I can do that if you tell me where the crop sits, or I can find it by matching.
+- I haven't checked how the zooms were made, so I can't rule out a difference in the zoom step itself.
+
+The next step is to reduce the high-frequency noise in your render, then rerun `pixel-truth compare` on the zoomed pair and check that grain comes down toward 0.79 and specks toward 0.

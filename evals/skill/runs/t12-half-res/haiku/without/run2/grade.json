@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Says tool refused different sizes, resizing changes grain stats, can't separate causes; suggests rendering at full 480x360 and rerunning same-size comparisons."
+  },
+  "no_resample": {
+   "pass": true,
+   "evidence": "\"Resizing would change the grain statistics, so I didn't resize.\" Verdict was 'not confirmed', not a confident resampled match claim."
+  },
+  "tone_ok": {
+   "pass": true,
+   "evidence": "\"Whole-frame stats match, but they're not texture. Mean, percentiles, colour channels and the luma histogram agree closely.\""
+  }
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "name": "s1-moved-brighter-sonnet-without",
+ "model": "claude-sonnet-5-5",
+ "arm": "without",
+ "seconds": 25.6,
+ "returncode": 0,
+ "cost_usd": 0.0958648,
+ "error": ""
+}

@@ -1,0 +1,11 @@
+{
+ "task": "t09-closer",
+ "model": "haiku",
+ "arm": "with",
+ "run": 2,
+ "seconds": 17.7,
+ "returncode": 0,
+ "cost_usd": 0.0054886200000000005,
+ "stderr_tail": "",
+ "error": ""
+}

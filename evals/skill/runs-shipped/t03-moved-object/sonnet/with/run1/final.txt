@@ -1,0 +1,24 @@
+**No, don't raise the exposure by 60%. The render doesn't match the mockup yet, but brightness isn't the problem.**
+
+**What I saw:** The sphere in your render is smaller and in a different place.
+- In the mockup it's about 220 px across and centred.
+- In your render it's about 140 px across and sits in the lower right.
+
+**Why the whole-frame mean is off:** The mean is 33.3 in the mockup and 20.6 in yours (x 0.62). That gap comes from how much of the frame the sphere covers, not from how bright it is. Over 92% of your frame is dark background, against 82% in the mockup.
+
+**Sphere brightness:** I measured the sphere alone with `--isolate`.
+
+| | Mockup | Yours | x |
+|---|---|---|---|
+| mean | 130.2 | 132.0 | 1.01 |
+| p10 | 73.3 | 76.3 | 1.04 |
+| p90 | 184.3 | 185.3 | 1.01 |
+| red / green / blue | 154 / 127 / 96 | 156 / 128 / 97 | 1.01 each |
+
+Raising exposure by 60% would push your sphere to about 210, far brighter than the mockup's 130. It would also wash out the highlights.
+
+**Warning:** The tool flagged that the two sphere samples differ in size (12,544 vs 4,900 pixels), because the spheres are different sizes. Treat those tone rows as approximate. They agree closely and the sphere looks the same shade in both images, so I'm fairly confident, but the numbers alone don't prove it.
+
+**Not checked:** I didn't check sphere shape beyond a visual look, edge softness, or the exact light direction.
+
+**Verdict:** The render differs in the sphere's size and position, and its brightness looks right. Fix the camera or object scale and position (roughly 1.6x larger and moved to centre), then re-run the same comparison. Leave the exposure alone.

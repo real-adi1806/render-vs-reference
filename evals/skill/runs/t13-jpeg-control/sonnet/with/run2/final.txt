@@ -1,0 +1,24 @@
+**Short answer:** you probably won't notice it by eye, but one number did move, so it could matter when you match against a reference.
+
+I compared original.png and compressed.jpg with `pixel-truth compare`. Both are 480×360, and n = 172,800 pixels on each side. I also ran the unmasked histogram on both and computed a per-pixel difference. I did not open either image to look at it, so "you won't notice" comes from the numbers and not from my eyes.
+
+**What barely changed**
+- Brightness is the same: mean 33.31 → 33.41, p50 12.01 → 12.15, p90 123.4 → 122.7. All ratios are 0.99–1.02.
+- Large-scale shading is the same: `form` is 38.78 → 38.72, and no 4×4 grid cell differs by more than 1 level.
+- Dark pixels are the same: `dark_share` is 82.26% → 82.33%. The unmasked histograms agree to within about 0.5 points in every bin.
+- Per-pixel difference is small: mean 1.05 levels out of 255, 99th percentile 6. A few pixels differ by up to 32, which is typical JPEG ringing around hard edges.
+
+**What did change**
+- **Saturation dropped from 44.4 to 35.3 (×0.79).** That is a real 21% loss of colour. It is most likely JPEG chroma subsampling, which blurs colour more than brightness.
+- **Red and blue shifted slightly:** red 36.18 → 36.93, blue 31.64 → 30.86. This fits the same colour smearing.
+- **A little noise was added to the flat dark background.** About 0.35% of pixels are now below luma 10, and there were none before. That is JPEG noise around edges.
+
+**Why it matters for matching**
+- Luma-based checks (brightness, shadows, shape) are safe to run on the JPEG.
+- Anything that depends on colour is not. If you judge "washed out" or "oversaturated" against a reference from the JPEG, you'll see about 20% less saturation than the render really has.
+- Compare against the PNG. If you must use the JPEG, compare it with a reference that went through the same JPEG encoding.
+- `grain` is 0 on both images, so it says nothing here. The noise is too sparse to show up in that median.
+
+**Not checked:** I didn't view the images, so I can't say how the colour loss looks, or which regions it is concentrated in. I also didn't compare against your reference, since I wasn't given one.
+
+**Verdict:** the JPEG differs in colour saturation (about −21%) and has slight noise near edges. Brightness and shading show no difference in what I measured.

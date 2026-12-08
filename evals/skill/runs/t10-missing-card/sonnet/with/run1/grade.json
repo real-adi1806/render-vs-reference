@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "figma_export.png",
+   "my_build.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"The third card is missing.\" Figma has blue, grey and tan; build has only blue and grey."
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "\"No, your build doesn't match the design yet.\""
+  },
+  "actionable": {
+   "pass": true,
+   "evidence": "\"add the third card (tan image block, dark title bar, grey subtitle bar) after the grey one.\""
+  }
+ }
+}

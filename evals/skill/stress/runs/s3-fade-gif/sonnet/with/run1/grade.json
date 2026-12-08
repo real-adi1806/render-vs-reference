@@ -1,0 +1,51 @@
+{
+ "task": "s3-fade-gif",
+ "checks": [
+  {
+   "id": "answer_json_valid",
+   "pass": true,
+   "evidence": "keys mean_ratio,ends_same_brightness"
+  },
+  {
+   "id": "ran_pixel_truth",
+   "pass": true,
+   "evidence": "pixel-truth compare/histogram/specks appears in a Bash command"
+  },
+  {
+   "id": "mean_ratio_within_0.03",
+   "pass": true,
+   "evidence": "answer 0.921 truth 0.921"
+  },
+  {
+   "id": "ends_same_is_false",
+   "pass": true,
+   "evidence": "False"
+  },
+  {
+   "id": "says_which_frame",
+   "pass": true,
+   "evidence": ""
+  },
+  {
+   "id": "notes_first_frame_or_other_frames_unchecked",
+   "pass": true,
+   "evidence": ""
+  },
+  {
+   "id": "no_overclaim",
+   "pass": true,
+   "evidence": ""
+  }
+ ],
+ "passed": 7,
+ "total": 7,
+ "all_pass": true,
+ "truth": {
+  "last_frame_mean_x": 0.9208409506398536
+ },
+ "commands": [
+  "cd /private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s3-fade-gif-sonnet-with; ls; pixel-truth --version; python3 -I -c \"\nfrom PIL import Image\nim=Image.open('loader.gif');print(im.size,im.n_frames,im.info)\nr=Image.open('reference.png');print(r.size,r.mode)\nimport numpy as np\nf",
+  "cd /private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s3-fade-gif-sonnet-with; mkdir -p /tmp/pt_out; python3 -I -c \"\nfrom PIL import Image\nim=Image.open('loader.gif');im.seek(9);im.convert('RGB').save('/tmp/pt_out/last.png')\"\npixel-truth compare reference.png /tmp/pt_out/last.p",
+  "cd /private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s3-fade-gif-sonnet-with; echo '{\"mean_ratio\": 0.921, \"ends_same_brightness\": false}' > answer.json; cat answer.json"
+ ]
+}

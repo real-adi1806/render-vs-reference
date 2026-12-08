@@ -1,0 +1,1 @@
+{"verdict": "brighter", "assumption": "reference.png (8-bit, no gamma/ICC tag) is sRGB-encoded and the TIFF is true scene-linear with the same luma weights (Rec.709); after sRGB-encoding the render, structure matches (corr 0.99999) but linear values are a constant ~1.95x (about +0.96 stop) higher. If the reference were actually linear-encoded, the conclusion would differ."}

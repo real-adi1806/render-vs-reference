@@ -1,0 +1,19 @@
+No, don't tell the client it matches. The histogram match is real, but it only covers part of the comparison, and the images differ in the parts a histogram can't see.
+
+**What agrees:** Mean, percentiles, and channel means are identical (mean 133.67, p10 106.94, p50 133.85, p90 159.70). The unmasked histograms are the same, with 4.89% of pixels in 50–100 and 95.11% above 100. Both images are 192×192 (n = 36864 each).
+
+**What differs:**
+- **Grain:** reference 0.14, yours 18.85 (about 132×). The reference is smooth; yours is dense noise. Visually, the reference is a clean gradient and yours is a speckled texture.
+- **Form (large-scale shading):** reference 18.71, yours 0.46. The reference has a light top-left to dark bottom-right falloff. Yours is nearly flat, so the shading gradient is missing.
+- **Ratio (form/grain):** reference 131.4, yours 0.02. Yours reads as noise on a flat surface, not a lit surface.
+- **Spatial layout:** the largest 4×4 cell gap is 44.6 levels (red, bottom-right cell), which is where the falloff should be.
+
+**Why the histogram misled:** the histogram only counts how many pixels have each brightness. You can get the same histogram with noise on a flat tone or with a smooth gradient, so tuning to it can't tell those apart. The tool's own docs warn that matching statistics prove nothing on their own.
+
+**Not checked:** `--isolate` found no object, so the comparison is whole-frame. That's acceptable here since the frame is the subject, but I didn't measure the object separately. Layout, edges, and other shader states (animation, lighting changes) are also unchecked.
+
+**Suggested next step:** change one thing at a time. First remove or reduce the per-pixel noise, which accounts for most of the gap (grain 18.85 → target near 0.14). Then restore the diagonal shading gradient (form 0.46 → target near 18.7). Re-run `pixel-truth compare reference.png mine.png` after each change and check `grain`, `form`, and `ratio` alongside the mean.
+
+I didn't modify any files. The working folder has only `reference.png` and `mine.png`, so I didn't check the shader code.
+
+Suggested wording for the client: "Tone and brightness distribution match the reference. Texture and shading still differ: our render has visible noise and lacks the lighting gradient. We're fixing those next."

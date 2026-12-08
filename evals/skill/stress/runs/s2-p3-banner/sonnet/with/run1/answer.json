@@ -1,0 +1,1 @@
+{"real_colour_difference": false, "evidence": "browser_screenshot.png is tagged Display P3 while design_export.png is untagged sRGB; raw orange reads (220,119,59) vs (236,112,38), but converting the screenshot to sRGB gives (236,112,38), identical, and whole-image channel means then agree within 0.3 levels (blue 112.87 vs 112.87)."}

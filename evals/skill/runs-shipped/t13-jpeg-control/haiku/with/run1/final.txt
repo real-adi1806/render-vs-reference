@@ -1,0 +1,16 @@
+**Short answer:** For tone and layout, the JPEG is effectively the same as the PNG. The one real change is fine texture on the object, and that matters if you're matching texture or edges against a reference.
+
+**What I measured** (`pixel-truth` 0.3.0, both images 480×360, native size, n = 172,800 whole-frame and 12,544 on the isolated object):
+
+- **Brightness and tone:** Object mean 130.18 → 130.14 (x 1.00). Whole-frame mean 33.31 → 33.41 (x 1.00). Histograms match to within about 1% per bin. Nothing you'd notice.
+- **Colour:** Object channels and saturation agree (x 1.00). Whole-frame saturation drops from 44.4 to 35.3 (x 0.79). That is not a visible change on the object. The frame is about 82% dark pixels, where saturation is unstable, so the drop is most likely there. I did not check where in the frame it sits, so treat that as a hypothesis.
+- **Texture:** Object grain goes 3.00 → 2.00 (x 0.67), and ratio goes 13.3 → 20.0. That's a one-level change per pixel, but it's the largest real shift. JPEG smooths fine noise and edges. Whole-frame grain is 0 on both, so the frame-level texture check can't see this at all.
+- **Per-pixel difference:** Mean 1.05 levels, max 32, and 0.73% of pixels differ by more than 8 levels. Those are compression artefacts, mostly around edges.
+
+**What this means for matching:**
+
+- If you're checking brightness, exposure or colour against a reference, the JPEG is fine.
+- If you're checking texture, grain or edge sharpness, the JPEG is measurably softer. Compare against the PNG, or compare JPEG against JPEG if the reference was also compressed.
+- If your reference is a PNG and you match the JPEG against it on grain or ratio, expect a gap that comes from compression rather than from the render.
+
+**Not checked:** I did not compare against your actual reference image (none was in the folder), and I did not check the saturation change's location or any text, layout or animation differences.

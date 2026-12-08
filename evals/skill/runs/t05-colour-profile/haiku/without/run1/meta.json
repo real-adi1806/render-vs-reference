@@ -1,0 +1,10 @@
+{
+ "task": "t05-colour-profile",
+ "model": "haiku",
+ "arm": "without",
+ "run": 1,
+ "seconds": 13.9,
+ "returncode": 0,
+ "cost_usd": 0.00417488,
+ "stderr_tail": ""
+}

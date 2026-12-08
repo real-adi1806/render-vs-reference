@@ -1,0 +1,20 @@
+No, the colours don't match exactly, and the identical numbers were misleading.
+
+The two files carry different colour profiles. `figma_export.png` is sRGB, and `mac_screenshot.png` is tagged "Fixture P3 (D50 adapted primaries, gamma 2.2)", which is a wide-gamut profile. Pixel-truth reads the stored values without colour management, so equal numbers across different profiles don't mean equal colours on screen. Your Mac screenshot was most likely captured in Display P3.
+
+I converted the screenshot to sRGB with Pillow's ImageCms, saved it to `/tmp/pt-convert/mac_screenshot_srgb.png` (your original is untouched), and measured again:
+
+| Row (whole frame) | Figma (sRGB) | Mac, converted to sRGB | Ratio |
+|---|---|---|---|
+| mean luma | 232.48 | 232.10 | 1.00 |
+| red / green / blue | 233.84 / 232.10 / 232.32 | 233.47 / 231.71 / 231.97 | 1.00 each |
+| p10 | 148.60 | 150.03 | 1.01 |
+| form | 14.50 | 15.25 | 1.05 |
+
+- The differences are small: the mean moved by about 0.4 levels, and the mid-tones by under 0.5 levels per channel.
+- The largest difference between matching cells of the 4×4 grid is 4.47 levels (green, column 1, row 3) on the whole frame. In the `--isolate` crop it is 11.04 levels (red, column 1, row 4). Spatially the difference is not uniform, so something is in a different place or is an edge effect. I haven't looked at the pictures to see what it is.
+- The `--isolate` crop warned that the background was too uneven to outline the object, so it used a brightness cutoff. Treat that crop's numbers as less reliable.
+
+So the tonal match is close, but not exact, and I wouldn't call it a match. Two caveats apply to the sRGB conversion itself. It is a colorimetric conversion, so some out-of-gamut P3 colours get clipped. And I didn't check whether the Mac screenshot was captured with a Display P3 profile on purpose, or whether the Figma export is actually sRGB as you stated. If your Mac is set to a P3 display, that is a real rendering difference you may need to address in the build, for example by keeping colour values in sRGB or using a colour-managed export. The numbers can't tell you which.
+
+Not checked: I didn't view the two images side by side, so I haven't confirmed what the 11-level cell gap corresponds to on screen. Layout, text and other states were also outside this comparison.

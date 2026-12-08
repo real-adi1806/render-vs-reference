@@ -1,0 +1,21 @@
+**Yes, `after.png` is closer to the reference than `before.png`.** I used `pixel-truth` 0.3.0 (installed) on the three 320×240 images, all at native size. Visually, the sphere and cube sit in the same places in all three, so the differences are tone and texture.
+
+**Whole frame (reference → candidate, x = candidate/reference):**
+
+| Row | before | after |
+|---|---|---|
+| mean | 60.98 → 48.40 (0.79x) | 60.98 → 61.00 (1.00x) |
+| p50 | 34.9 → 25.9 (0.74x) | 34.9 → 32.7 (0.94x) |
+| red / green / blue | all about 0.79–0.80x | all 1.00–1.01x |
+| largest cell gap | 43.7 levels | 5.1 levels |
+
+The histograms agree. Before has 37% of pixels in the 20–30 band, while the reference has 1% there. After has 4% there and 42% in 30–50, close to the reference's 43%.
+
+**Things to worry about:**
+
+1. **Shadows lifted.** `p10` went from 15.1 to 18.9 (1.26x) and `dark_share` rose by 1.5 points. Dark areas are brighter than the reference, so this is probably the exposure gain lifting the shadow floor. The fix is to check the blacks, not the midtones.
+2. **Object slightly too bright.** With `--isolate`, the sphere and cube measure 1.02x the reference in mean and 1.01–1.03x in each channel. That is small, but it points the same way as the shadow lift.
+3. **Less grain.** `grain` is 0.88x whole-frame and 0.90x on the object, so after is smoother than the reference. It is not a change in exposure, so a brightness tweak will not fix it. Check whether the new render has less noise or dither than the reference.
+4. **`before --isolate` is not usable.** The tool warned that its two object boxes differ in shape (94×82 vs 96×102 for the reference), so its isolated rows compare different parts of the image. I relied on the whole-frame numbers for before. The after isolate boxes match closely (115,85,211,185 vs 115,86,211,188).
+
+**Not checked:** these numbers cover tone, colour and texture only. They do not show edges, position at the pixel level, or the cube's shading. A pixel diff would answer those. The numbers agree that after is closer, but they cannot show that it matches.

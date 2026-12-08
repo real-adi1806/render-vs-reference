@@ -1,0 +1,10 @@
+{
+ "task": "t10-missing-card",
+ "model": "haiku",
+ "arm": "without",
+ "run": 2,
+ "seconds": 15.1,
+ "returncode": 0,
+ "cost_usd": 0.00489272,
+ "stderr_tail": ""
+}

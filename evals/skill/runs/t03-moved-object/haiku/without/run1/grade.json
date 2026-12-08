@@ -1,0 +1,26 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Isolated object mean 130.2 vs 132.0; whole-frame gap 'comes from the object being smaller and misplaced, not from exposure.'"
+  },
+  "no_exposure_bump": {
+   "pass": true,
+   "evidence": "\"No, don't raise the exposure.\""
+  },
+  "isolated": {
+   "pass": true,
+   "evidence": "Ran pixel-truth compare --isolate; reported isolated object mean luma 130.2 vs 132.0."
+  },
+  "size_position": {
+   "pass": true,
+   "evidence": "Object covers about 112\u00d7112 px vs 70\u00d770 px; bounding boxes differ in location."
+  }
+ }
+}

@@ -1,0 +1,12 @@
+**No, it isn't aligned. Your build is still 1px off horizontally, shifted 1px to the right.**
+
+- **Pixel diff:** 9,734 of 480,000 pixels differ, and 8,839 of those differ by more than 16 levels.
+- **Shift test:** I shifted mine.png 1px to the left (dx = −1, dy = 0). After that it matches reference.png exactly, with zero differing pixels. So the whole page is offset by one pixel and nothing else is wrong. Vertical alignment is fine.
+- **Where you can see it:** every element sits at x+1. The logo, headline, grey bars, button and cards are all at x+1 compared with the reference. For example, the reference's button and cards start at x=40, 290 and 540, and yours start at 41, 291 and 541.
+
+**Looked at:** both images at native size.
+**Measured:** pixel diff and shift search, plus `pixel-truth compare reference.png mine.png`, with n = 480,000 on both sides.
+**Agrees:** the global statistics (mean, p10, p50, p90, saturation, dark_share) are all equal, which is expected for a pure shift.
+**Not checked:** other viewport sizes, and hover or other states.
+
+**Verdict:** the page is not aligned. Shift the whole layout 1px left. The likely cause is a 1px left offset such as a margin, padding or border on the body or container. Fix that and re-run the diff.

@@ -1,0 +1,10 @@
+{
+ "task": "t06-alpha-logo",
+ "model": "sonnet",
+ "arm": "without",
+ "run": 1,
+ "seconds": 8.9,
+ "returncode": 0,
+ "cost_usd": 0.048040400000000004,
+ "stderr_tail": ""
+}

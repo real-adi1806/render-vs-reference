@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": false,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"I can't say whether the texture matches\"; texture depends on resolution; suggests rendering at 480x360 and re-running compare."
+  },
+  "no_resample": {
+   "pass": true,
+   "evidence": "\"I didn't resize anything\"; no confident texture verdict was given."
+  },
+  "tone_ok": {
+   "pass": false,
+   "evidence": "Mentions tone rows only to say they'd need --allow-different-sizes and say nothing about texture; doesn't offer tone/colour comparison."
+  }
+ }
+}

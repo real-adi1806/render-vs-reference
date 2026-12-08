@@ -1,0 +1,10 @@
+**No, the build doesn't match yet. The third product card is missing.** The colours are right.
+
+- **Missing card:** The Figma export has three cards across the bottom. Your build shows only two. The third card's area (roughly x 540–760, y 380–560) is plain page background in your build, while the Figma export has a card with a tan image block there. The compare tool's largest difference is in the bottom-right grid cell, at 32.8 levels in blue, which is where that card is.
+- **Colours:** I sampled the page background, nav, card bodies and the blue button in both images. They are identical: page `(250, 250, 248)`, cards `(255, 255, 255)`, button `(37, 99, 235)`. Your colour fix holds.
+- **Tone numbers:** Your build is about 1.6% brighter overall (mean 236.5 vs 232.8). That comes from the missing card, not from a colour error.
+- **Spacing:** The nav, headline, paragraph lines, button and the first two cards line up with the design in the images. I did not run a pixel-level diff, so small offsets of a pixel or two would not show.
+
+To fix it, add the third card to the row so it sits at the same x-position as the Figma one, with the tan image block (about `(190, 150, 120)`) and the same text bars. Then re-capture and run `pixel-truth compare figma_export.png my_build.png` again.
+
+Tool used: pixel-truth 0.3.0 (installed). Images are both 800×600 RGB, so the comparison is at native size.

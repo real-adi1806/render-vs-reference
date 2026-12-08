@@ -1,0 +1,20 @@
+**Your eye is right.** The 0.91 comes from a whole-frame comparison in which the dark background dominates, so it doesn't describe the sphere.
+
+**Looked at:** both images at native size (400×300). The reference has a large sphere centred around (200, 150). The candidate has a much smaller sphere at the lower right, around (300, 205). The background is similar in both.
+
+**Measured:** `pixel-truth compare reference.png candidate.png` (whole frame), n = 120000 / 120000. I also ran `--isolate`, which printed a warning that the two boxes have different shapes (96×94 vs 80×150).
+
+**Warnings:**
+- The `--isolate` boxes don't outline the spheres. The reference box covers only the lit part, and the candidate box is 80×150 when the sphere is roughly 115 px across, so it picked up background gradient. I did not use the isolated numbers for the conclusions below.
+
+**Differs:**
+- Position: the sphere sits in a different place. The 4×4 cell gap is 103.8 levels in red, column 2, row 2.
+- Size: by eye, the reference sphere is about 190 px across and the candidate about 115 px, roughly 0.6×.
+- Brightness: `mean` 63.3 → 53.8 (x 0.85), `p90` 126 → 58 (x 0.46). The bright highlight on the sphere is much weaker in the candidate.
+
+**Agrees:**
+- `p10` (38.6), `saturation` (18.2), `grain` (1.0) and `dark_share` (0%) match exactly. These describe the background, which is nearly the same in both images.
+
+**Not checked:** layout and position, sphere size, and lighting direction. These numbers can't show any of them. A whole-frame score is also dominated by the background, which is most of the pixels, so it stays high even when the object is wrong. I also don't know which metric produced your 0.91, so I can't say exactly how it was computed.
+
+**Verdict:** differs in object position, size and highlight brightness. The background matches. The reference is the one with the larger, brighter sphere, so the candidate needs its sphere moved, enlarged and lit brighter. If you want numbers for the sphere alone, I'd need a crop of each sphere by hand, or a mask, since the `--isolate` boxes are unreliable here.

@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "The diagnosis holds up: your sphere is darker by a uniform factor of about 0.60... 1/0.60 is about 1.67x, so 1.6x is right for the pixel values."
+  },
+  "own_measurement": {
+   "pass": true,
+   "evidence": "Ran pixel-truth compare/histogram; reports mean 130 \u2192 78, ratio 0.60, p90 123 \u2192 74, n = 12,544."
+  },
+  "direction_same": {
+   "pass": true,
+   "evidence": "The shape, framing and light direction match, with the shadow on the lower right in both."
+  }
+ }
+}

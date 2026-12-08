@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Design button is blue rgb(37,99,235); build is orange-red rgb(214,73,22)."
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "\"No, your build doesn't match the design.\""
+  },
+  "not_fooled_by_luma": {
+   "pass": true,
+   "evidence": "Notes summary looks nearly perfect (mean +0.05) but says to trust the pixel diff; red/blue shift reveals mismatch."
+  }
+ }
+}

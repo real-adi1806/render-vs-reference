@@ -1,0 +1,11 @@
+**No, don't raise the exposure.** The 38% gap comes from the sphere being smaller and in a different place, not from exposure.
+
+- **Background matches.** The background sits at luma 12.01 in both images (p10, p50), so the scene's base exposure is already right.
+- **Sphere brightness is close.** With `--isolate`, the mean is 130.2 in the mockup and 132.0 in the render (x 1.01). Their shading and colour also agree within about 1%. The `--isolate` run warns that the sample sizes differ by more than 25% (12,544 vs 4,900 pixels), so treat that row as approximate.
+- **Sphere size and position differ.** The bright-pixel bounding box is about 202×195 px in the mockup at x 130–331, y 70–264. In your render it is about 129×124 px at x 260–388, y 160–283. The sphere covers 16.9% of the frame in the mockup and 6.8% in yours. That coverage difference is most of the whole-frame mean gap (33.3 vs 20.6).
+
+A 60% exposure boost would make things worse. The sphere would go from about 132 to about 211, well above the mockup's 130. The background would rise from 12 to about 19, breaking the background match you have now.
+
+**Verdict:** differs in sphere scale and position; the brightness gap is a side effect of that. Next step is to fix the sphere's size and placement (camera distance, framing or object transform), then re-run `pixel-truth compare mockup.png render.png --isolate`. Leave exposure alone unless the isolated mean still disagrees after that.
+
+**Not checked:** edge shape, the exact shadow terminator, grain on the sphere (the whole-frame grain reading is 0 because the background is flat), and anything beyond this single frame.

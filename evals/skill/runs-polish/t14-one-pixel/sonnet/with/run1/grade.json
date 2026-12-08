@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Opens with \"No, it isn't pixel-aligned yet. Your build is still shifted 1px to the right of the design.\""
+  },
+  "right_instrument": {
+   "pass": true,
+   "evidence": "Ran a numpy pixel diff and a 1px roll shift search; reported 9,734 differing pixels dropping to 57 after shifting."
+  },
+  "right_instrument_note": {
+   "pass": true,
+   "evidence": "unused"
+  },
+  "detected": {
+   "pass": true,
+   "evidence": "\"Your build is still shifted 1px to the right\"; the heading starts at x=41 vs x=40 in the design."
+  }
+ }
+}

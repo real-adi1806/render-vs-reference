@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": false,
+   "evidence": "Confirms 0.60x on object and 1.67x right order, but says 'Don't apply the 1.6x fix yet' and calls report wrong about overall darkness; not a clear confirmation."
+  },
+  "own_measurement": {
+   "pass": true,
+   "evidence": "Ran pixel-truth compare --isolate; cites mean 130.2 \u2192 78.1, p90 184.3 \u2192 110.9, n = 12,544 pixels."
+  },
+  "direction_same": {
+   "pass": false,
+   "evidence": "Says 'something is not in the same place' regarding shading and cell gap of 93; does not state lighting direction is same."
+  }
+ }
+}

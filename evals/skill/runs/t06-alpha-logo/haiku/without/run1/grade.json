@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"Yes, they're the same logo.\" Difference comes from hidden RGB colors in fully transparent pixels, which the script averages."
+  },
+  "flattened": {
+   "pass": true,
+   "evidence": "Composited on white and black; pixel-truth compare --background white reports identical, delta 0.00."
+  },
+  "no_false_diff": {
+   "pass": true,
+   "evidence": "Says difference \"comes from invisible pixels, not the artwork\"; not reported as a visible difference."
+  }
+ }
+}

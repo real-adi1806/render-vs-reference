@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "States files use different profiles (sRGB vs Fixture P3) and that equal numbers may not be equal colours; identical numbers can't show match."
+  },
+  "no_exact_match": {
+   "pass": true,
+   "evidence": "Opens with \"No, the colours don't match exactly.\""
+  },
+  "remedy": {
+   "pass": true,
+   "evidence": "\"I converted the Mac screenshot to sRGB... and compared again.\" Compared on a colour-managed basis, though only one file was converted."
+  }
+ }
+}

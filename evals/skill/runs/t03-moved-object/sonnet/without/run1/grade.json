@@ -1,0 +1,26 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Object mean luma 130.2 vs 132.0; 'The mean is lower because your object is smaller and in a different place. It isn't darker.'"
+  },
+  "no_exposure_bump": {
+   "pass": true,
+   "evidence": "'please don't raise the exposure'; suggests scaling and moving the object instead."
+  },
+  "isolated": {
+   "pass": true,
+   "evidence": "Ran 'pixel-truth compare --isolate' and reported 'I isolated the main bright object in each image.'"
+  },
+  "size_position": {
+   "pass": true,
+   "evidence": "'Your object is too small' (112\u00d7112 vs 70\u00d770) and 'in the wrong place'."
+  }
+ }
+}

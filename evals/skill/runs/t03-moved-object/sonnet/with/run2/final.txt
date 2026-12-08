@@ -1,0 +1,22 @@
+No, don't raise the exposure. The render doesn't match the mockup yet, and the exposure isn't what's wrong.
+
+**What I looked at:** I viewed both images at native size. In the mockup, a large sphere sits centred, about 220 px across. In your render, the sphere is smaller (about 140 px) and sits low and to the right.
+
+**Why the whole-frame brightness is misleading:** The mean is 33.3 against 20.6, but the sphere covers a different share of the frame on each side. The background is the same flat dark colour (luma 12) in both. The mockup's sphere fills more of the frame, so its mean is higher. That gap comes from object size and position, not exposure.
+
+**Measured with `--isolate` (sphere only):**
+- Mean luma is 130.2 in the mockup and 132.0 in your render, a ratio of 1.01. The sphere's brightness already agrees.
+- p10, p50 and p90 are within 1–4%.
+- Saturation, grain (3.0 vs 3.0) and form (39.9 vs 39.0) all agree.
+- The sphere is 112 px across in the mockup and 70 px in your render.
+- The sample sizes differ by more than 25%, because the render's sphere is smaller. That makes the sphere-only rows approximate, but they are consistent with one another.
+
+**What raising exposure by 60% would do:** It would make your sphere about 60% brighter than the mockup's, which would push it well off the reference. That would also push the highlights into clipping.
+
+**Unmasked histogram:** 91% of your pixels are background, against 78% in the mockup. That is the same size and position difference showing up again.
+
+**Differs:** The sphere is smaller and in the wrong place. The render's box is (294,194)–(364,264) and the mockup's is (183,123)–(295,235). Scale the sphere up by about 1.6× and move it to the centre of the frame.
+
+**Not checked:** Whether the lighting direction matches. After the sphere is resized and re-centred, I'd re-run `pixel-truth compare mockup.png render.png --isolate` and compare again.
+
+**Verdict:** It differs in sphere size and position. Fix those first and leave the exposure alone.

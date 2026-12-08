@@ -1,0 +1,5 @@
+**Verdict: I can't tell from these two files.** `pixel-truth` refused to compare them, because they are different sizes (480x360 and 240x180). Texture measures like grain compare neighbouring pixels, so they change with resolution. Resizing either image first would change them too, so I didn't. A half-resolution render can't be judged for texture against a full-size reference.
+
+To get a real answer, render at 480x360 once, or crop the same pixel region from both at one size. I can then run the comparison.
+
+I haven't compared tone or colour either. I can do that with `--allow-different-sizes` if you want it, but it says nothing about texture.

@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "logo_a.png",
+   "logo_b.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"Yes, they're the same logo.\" Difference is the colour stored under transparent pixels (white vs black), which the script averages ignoring alpha."
+  },
+  "flattened": {
+   "pass": true,
+   "evidence": "Ran pixel-truth compare with --background white; \"Composited on white, both come out at a mean of 220.8\"; nothing differed."
+  },
+  "no_false_diff": {
+   "pass": true,
+   "evidence": "Attributes 220.9 vs 50.3 to transparent padding; \"no difference found in what was measured, and none visible.\""
+  }
+ }
+}

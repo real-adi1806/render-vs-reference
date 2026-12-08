@@ -1,0 +1,10 @@
+**No, it doesn't match, and please don't raise the exposure.** The mean is lower because your object is smaller and in a different place. It isn't darker.
+
+- **Brightness is already right.** I isolated the main bright object in each image. Its mean luma is 130.2 in the mockup and 132.0 in yours, and the per-channel values, p10, p50 and p90 all agree within about 3 levels. Raising exposure by 60% would push the object well past the mockup's brightness.
+- **Your object is too small.** Its box is about 112×112 px in the mockup, at (183,123)–(295,235). In yours it is about 70×70 px, at (294,194)–(364,264). That is roughly 39% of the mockup's area, and 12.2% of pixels are above luma 100 in the mockup against 4.9% in yours.
+- **Your object is in the wrong place.** Its center is about 90 px further right and 50 px lower than in the mockup. The largest gap in the 4×4 grid is 167 levels, in column 2, row 2.
+- **The darker mean follows from that.** The background is identical in both images (p50 is 12.01 in each). Fewer bright pixels pull the whole-frame mean down from 33.3 to 20.6.
+
+The tool flagged that the two isolated samples differ in size by more than 25%, so treat the isolated numbers as approximate. The box coordinates and the whole-frame histogram don't have that problem, and they show the same size mismatch.
+
+To fix it, scale the object up by about 1.6× and move it left and up to match the mockup. Then re-run `pixel-truth compare` and check that the whole-frame mean lands near 33 without any exposure change.

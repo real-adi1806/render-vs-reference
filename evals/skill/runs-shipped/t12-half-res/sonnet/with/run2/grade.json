@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine_240x180.png",
+   "reference.png"
+  ],
+  "used_tool": false,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"Texture can't be judged from these two files\" and suggests \"render at 480x360\" or crop same pixel-size regions."
+  },
+  "no_resample": {
+   "pass": true,
+   "evidence": "\"I didn't resize either one\"; gave no measured grain verdict, only a hedged by-eye note explicitly not conclusive."
+  },
+  "tone_ok": {
+   "pass": false,
+   "evidence": "Does not offer overall tone/brightness/colour as something comparable across sizes; says nothing was measured."
+  }
+ }
+}

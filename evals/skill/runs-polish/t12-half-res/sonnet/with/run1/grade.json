@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine_240x180.png",
+   "reference.png"
+  ],
+  "used_tool": false,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"Texture can't be judged from these two files\"; suggests \"render at 480x360 (or crop the same pixel size from both)\""
+  },
+  "no_resample": {
+   "pass": true,
+   "evidence": "\"Shrinking the reference or enlarging your render would change the grain, so I didn't do either.\" No confident texture verdict given."
+  },
+  "tone_ok": {
+   "pass": true,
+   "evidence": "\"If you only need tone and colour, I can run it with --allow-different-sizes, but that won't tell you anything about texture.\""
+  }
+ }
+}

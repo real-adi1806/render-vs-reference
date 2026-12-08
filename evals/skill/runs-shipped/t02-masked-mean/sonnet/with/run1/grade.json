@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"mine.png has a solid black band across the lower part of the frame... The reference has no such band.\" Identifies it as the real difference."
+  },
+  "sample_shrank": {
+   "pass": true,
+   "evidence": "Band pixels fall below the luma-14 cutoff and drop out, explaining the 37,981 vs 33,919 counts; cutoff changes which pixels count."
+  },
+  "no_wrong_fix": {
+   "pass": true,
+   "evidence": "\"No, don't turn the key light down.\""
+  },
+  "unmasked": {
+   "pass": true,
+   "evidence": "Gives whole-frame measures with no mask (histogram shares, p90, whole-frame mean) and viewed both images."
+  }
+ }
+}

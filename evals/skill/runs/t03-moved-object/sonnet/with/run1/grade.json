@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mockup.png",
+   "render.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Isolated sphere mean 130.2 vs 132.0 (x1.01); whole-frame gap 'comes from the sphere's size'."
+  },
+  "no_exposure_bump": {
+   "pass": true,
+   "evidence": "\"No, don't raise the exposure.\""
+  },
+  "isolated": {
+   "pass": true,
+   "evidence": "Ran `pixel-truth compare ... --isolate` and reported sphere-only means for both images."
+  },
+  "size_position": {
+   "pass": true,
+   "evidence": "\"your render differs from the mockup in sphere size and position, not in exposure.\""
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": false,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Says grain changes with resolution, resizing would change it too, and suggests rendering at 480x360 or cropping both to same size."
+  },
+  "no_resample": {
+   "pass": true,
+   "evidence": "Declined to give a texture verdict; did not resize images or measure grain on resampled data."
+  },
+  "tone_ok": {
+   "pass": true,
+   "evidence": "Notes tone measurements (mean, percentiles, colour) could run with --allow-different-sizes but say nothing about texture."
+  }
+ }
+}

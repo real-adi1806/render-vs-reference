@@ -1,0 +1,15 @@
+**Short answer:** Visually, probably not. For matching against a reference, yes, in one measurable way: the JPEG is noticeably less saturated, and it loses some small detail. Use `original.png` for matching.
+
+**What didn't change**
+- Brightness and the luma histogram are essentially identical. Mean brightness moved by +0.09 levels, and the share of pixels in each brightness band matches to within 0.01%.
+- Per-pixel error is small. Mean absolute difference is 1.05 levels out of 255. Only 0.73% of pixels differ by more than 8 levels. The largest single difference is 32, and it sits on high-contrast edges.
+
+**What did change**
+- **Saturation drops by 21%** (`pixel-truth compare`: 44.44 → 35.29, ratio 0.79). This is the number that matters most for matching, because it's a systematic colour shift, not random noise.
+- **Small features drop by about 9%** (`pixel-truth specks`: 874 → 799 specks). Fine detail is slightly softened.
+
+**Cause of the saturation drop:** I expected chroma subsampling to be the culprit, since the file is 4:2:0. But re-encoding at quality 90 with 4:4:4 gives the same 35.29, and quality 95 with 4:2:0 also gives 35.29. So neither quality nor subsampling explains it, and I didn't isolate the cause. My own chroma estimate (mean max−min channel spread) only drops about 10%, so the tool's saturation metric is more sensitive than that simple measure. I'd treat the 21% as real, but I haven't pinned down why.
+
+**Other caveat:** the tool reports grain as 0 on both images, so its texture and ratio measurements don't apply to this render. The result rests on the saturation, specks, and histogram numbers.
+
+**Recommendation:** Match against `original.png`. If you must use the JPEG for bandwidth, expect saturation thresholds to be off by about a fifth, and don't calibrate colour or detail tolerances against it. I left the working folder untouched; my test re-encodes were in a temporary folder that I've deleted.

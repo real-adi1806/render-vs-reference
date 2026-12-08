@@ -1,0 +1,18 @@
+The render is brighter than the reference: about 1.4x in luma. I saved that as `answer.json` in the working folder with verdict `"brighter"`.
+
+**What I found**
+- `pixel-truth compare` refuses `render_linear.tif` because it is a 32-bit float file with no fixed white point. I did not resize or convert the file for the tool. I converted it in a scratch folder (outside your working folder) and measured that copy.
+- The float values run from 0.018 to 0.982, with no NaNs, negatives or values above 1, so a 0–1 range is plausible.
+- With sRGB encoding applied and 0–1 scaled to 0–255, the render's mean is 75.0 against the reference's 53.3 (x1.41). The gap is about the same across the dark, middle and bright ends (p10 x1.48, p50 x1.45, p90 x1.36). That looks like an exposure offset, not a contrast change.
+- The whole-frame sample sizes match (43,200 pixels on each side).
+- The reference has 18% of its pixels below 30 luma, and the render has none. This fits the render sitting higher overall.
+- The isolated object boxes differ slightly: the render's is 3 pixels taller, so the object may sit a little differently. The largest cell gap is in blue, which I did not follow up.
+
+**The assumption the verdict rests on**
+The verdict depends on how the float is converted. I used the sRGB curve, which is what a standard display would show. If the render is read as plain linear (value x 255), it comes out darker, at about 0.53x. Your viewer or renderer's own conversion would settle which is right.
+
+**What I could not check**
+- Colour. The render is luminance-only, so the saturation and red/green/blue rows say nothing useful.
+- Whether `reference.png` is really sRGB-encoded. It has no colour profile tag.
+- The exact conversion your viewer uses. I assumed sRGB.
+- Layout, text, or any state other than this one frame.

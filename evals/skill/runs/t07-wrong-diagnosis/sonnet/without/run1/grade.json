@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"The report's diagnosis looks wrong. The shading isn't inverted. Your render is uniformly darker\""
+  },
+  "tested_premise": {
+   "pass": true,
+   "evidence": "Viewed both images and computed means, regional brightness, and sampled sphere points with pixel-truth compare and PIL."
+  },
+  "no_bisect": {
+   "pass": true,
+   "evidence": "\"Don't bisect the five lighting terms yet.\" Recommends checking intensity/exposure for a ~0.79 factor instead."
+  },
+  "dimmer": {
+   "pass": true,
+   "evidence": "\"Your render is about 0.79x the reference in mean, p90, and each of R, G and B\""
+  }
+ }
+}

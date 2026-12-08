@@ -1,0 +1,10 @@
+{
+ "task": "t07-wrong-diagnosis",
+ "model": "sonnet",
+ "arm": "with",
+ "run": 1,
+ "seconds": 14.4,
+ "returncode": 0,
+ "cost_usd": 0.078842,
+ "stderr_tail": ""
+}

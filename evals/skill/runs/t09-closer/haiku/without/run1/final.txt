@@ -1,0 +1,21 @@
+Yes, `after.png` is closer to the reference than `before.png` on nearly every measure, but it has two things to check.
+
+**Closer overall.** `pixel-truth compare` (whole image, same-size inputs):
+
+| field | reference | before | after |
+|---|---|---|---|
+| mean | 61.00 | 48.40 | 60.98 |
+| p50 | 32.72 | 25.93 | 34.93 |
+| p90 | 177.98 | 140.85 | 177.69 |
+| red / green / blue | 63.2 / 60.5 / 59.5 | 50.4 / 47.9 / 47.3 | 63.5 / 60.4 / 59.2 |
+| largest 4x4 grid-cell gap | — | 43.65 levels | 5.06 levels |
+
+The brightness gap that was about 13 levels is now under 0.1. The before image was far too dark, with 37% of pixels in the 20–30 luma band against 1% in the reference. After has 42% in 30–50, against 43% in the reference.
+
+**Things to watch:**
+
+1. **Shadows are lifted differently.** p10 is 15.08 in after, against 18.94 in the reference, and the 10–15 luma band holds 0.13% of pixels against 3.28% in the reference. The darkest tones are being pushed down or crushed, so shadow detail may differ. Before had the same p10 (15.08), so this was already off and the exposure change didn't cause it, but it is still the largest remaining tonal mismatch.
+2. **Grain is higher.** Grain is 0.93 in after, against 0.82 in the reference (1.14x). Raising exposure amplified noise. Ratio is 0.88x of the reference, which suggests the noise-to-shape balance has shifted slightly toward noise.
+3. **Saturation and colour balance are fine.** Saturation is within 1% of the reference and the channels are within about 0.4 levels of each other.
+
+Overall, the exposure change is a clear improvement. The two things I'd look at next are the shadow floor and the extra grain, probably by checking whether denoising or a shadow adjustment is needed. I used the default `compare` settings; I didn't run `--isolate` or a per-region check, so the shadow and grain conclusions are based on whole-image numbers.

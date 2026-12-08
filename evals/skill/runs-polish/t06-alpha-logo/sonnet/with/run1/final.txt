@@ -1,0 +1,9 @@
+Yes, they're the same logo. The brightness gap comes from the transparent background, not from the logo itself.
+
+- **Same logo:** both files are 320×240 RGBA. The alpha channel is identical in both, and every visible pixel has identical RGB values. The two images also look the same to the eye: an orange disc with a soft edge.
+- **Different hidden colour:** about 67% of each image is fully transparent. The colour stored under those transparent pixels is white in `logo_a.png` and black in `logo_b.png`. A script that averages the raw RGB values reads that hidden colour. That is where your 220.9 and 50.3 come from. Your numbers were also on a luma scale, so they differ slightly from the raw channel means I computed.
+- **Identical once flattened:** `pixel-truth` refused to measure the files as they were, because of the transparent pixels. I flattened both onto the same background and compared them. On white, both have mean 225.20 and every row matches. On black, both have mean 43.92 and every row matches. The largest difference between matching cells of a 4×4 grid is 0.00 in both cases.
+
+Not checked: how the logo looks on a background other than white or black. Because the visible pixels and alpha are identical, it will render the same on any background. The only difference between the files is the hidden colour under the transparent area, which you can't see.
+
+Verdict: no difference in the logo as it appears. To get consistent numbers from your script, composite onto a fixed background first, or measure only the pixels where alpha is above 0.

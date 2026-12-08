@@ -1,0 +1,11 @@
+**No, it's still off by one pixel horizontally.** Your build is shifted 1px to the right of the reference.
+
+- Shifting `mine.png` 1px left makes it match `reference.png` exactly: zero differing pixels across the 800x600 frame. At zero offset, 2.03% of pixels differ.
+- The sample row confirms it: `mine[x] = reference[x-1]` for every column. Each feature in your build sits one column right of the design.
+- Both images are fully opaque, so transparency isn't a factor.
+
+The `pixel-truth compare` output looked clean (means, percentiles, and channels all within 0.01), but those are whole-image statistics that don't change when content moves. They can't detect a shift, so they don't answer the alignment question.
+
+The fix is to move your content 1px left, for example by changing a horizontal offset, margin, or x-coordinate by -1. I don't have your build source, so I haven't changed anything. If you send the layout code, I can point to the exact line.
+
+The comparison script is in `/private/tmp/claude-501/align-check/shift.py`. Run it again after your change: `python3 -I shift.py reference.png mine.png` should report zero differing pixels at dx=0.

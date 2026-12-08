@@ -1,0 +1,92 @@
+[
+ {
+  "id": "y1-shadows",
+  "model": "sonnet",
+  "run": 1,
+  "should_trigger": true,
+  "triggered": true,
+  "correct": true,
+  "cost_usd": 0.0774003
+ },
+ {
+  "id": "y2-grain",
+  "model": "sonnet",
+  "run": 1,
+  "should_trigger": true,
+  "triggered": true,
+  "correct": true,
+  "cost_usd": 0.070355
+ },
+ {
+  "id": "y3-closer",
+  "model": "sonnet",
+  "run": 1,
+  "should_trigger": true,
+  "triggered": true,
+  "correct": true,
+  "cost_usd": 0.0770896
+ },
+ {
+  "id": "y4-metric-disagrees",
+  "model": "sonnet",
+  "run": 1,
+  "should_trigger": true,
+  "triggered": true,
+  "correct": true,
+  "cost_usd": 0.0697169
+ },
+ {
+  "id": "y5-exposure",
+  "model": "sonnet",
+  "run": 1,
+  "should_trigger": true,
+  "triggered": true,
+  "correct": true,
+  "cost_usd": 0.0794797
+ },
+ {
+  "id": "n1-generate",
+  "model": "sonnet",
+  "run": 1,
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.036911
+ },
+ {
+  "id": "n2-resize",
+  "model": "sonnet",
+  "run": 1,
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.0364872
+ },
+ {
+  "id": "n3-describe",
+  "model": "sonnet",
+  "run": 1,
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.0354965
+ },
+ {
+  "id": "n4-snapshot-setup",
+  "model": "sonnet",
+  "run": 1,
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.0426884
+ },
+ {
+  "id": "n5-css",
+  "model": "sonnet",
+  "run": 1,
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.0311015
+ }
+]

@@ -1,0 +1,22 @@
+**Short answer:** For tone and colour matching, the q90 JPEG is effectively the same as the PNG. For fine texture, a small change is measurable, and it's worth knowing about if your reference is compared at grain level.
+
+I ran `pixel-truth` 0.3.0 on both files at native size (both 172,800 pixels, so the samples match). I did not open the images to inspect them by eye.
+
+**Whole frame:**
+- Brightness (`mean`, `p10`, `p50`, `p90`), the red, green and blue channel means, and the 4×4 layout all agree within 1%. The largest single-cell gap is 1 level.
+- Whole-frame saturation dropped from 44.4 to 35.3 (x 0.79). Most of this frame is dark background, so I don't think it means the object lost colour. The `--isolate` run below shows the object's saturation unchanged, so I'd treat this as a background effect until you confirm it by eye.
+- Near-black pixels changed slightly. The share below level 4 went from 0.00% to 0.02%, and the 4–10 band went from 0% to 0.33%. This is typical JPEG noise in dark areas.
+
+**Isolated object (`--isolate`, box 183,123 → 295,235):**
+- Mean, percentiles, saturation, channel means and form all agree to within 0.2%.
+- Grain (median step between neighbouring pixels) dropped from 3.00 to 2.00. That is one level, but it is a 33% change in the texture figure, so it's the one real difference here. JPEG smooths fine texture.
+- Because grain fell, `ratio` rose from 13.3 to 20.0. That's a side effect of the same smoothing, not a separate change.
+
+**Does it matter for matching against a reference?**
+- For brightness, hue, contrast or colour matching: no. Differences are under 1%.
+- For texture or grain matching: yes, slightly. If your reference is a PNG and you're matching surface noise or grain, the JPEG reads smoother by about one level. Keep the PNG for that comparison.
+- If you measure whole-frame saturation, don't read a 21% drop as a colour change without checking the object.
+
+**Verdict:** Differs only in fine texture on the object (grain down one level, smoother) and in whole-frame saturation, which I think comes from the dark background. Brightness, hue and layout agree within 1%.
+
+**Not checked:** a visual inspection of the images, JPEG artifacts around sharp edges (the tool doesn't isolate edges), and any other render state.

@@ -1,0 +1,12 @@
+The report's diagnosis looks wrong. The shading isn't inverted. Your render is uniformly darker, which points to an exposure or intensity scale problem rather than a sign error in the lighting code.
+
+- **Light direction matches.** In both images the sphere is lit from the upper left, and the cast shadow falls to the lower left in both. I sampled three points on the sphere, upper-left, centre and lower-right. In both renders they run bright to dim in that order, so the gradient points the same way. In `mine.png` the lower-right side is not the lit one.
+- **The brightness is a near-constant scale factor.** Your render is about 0.79x the reference in mean, p90, and each of R, G and B (0.79, 0.79, 0.80). The three sphere sample points are each about 0.78–0.80x the reference. That is a uniform gain, which is what a lower light intensity or exposure would produce. A flipped light would change the gradient, not scale everything evenly.
+- **The report's own evidence doesn't support its conclusion.** A 0.79x uniform darkening with a weaker highlight is consistent with a gain issue. The "wrong hemisphere" explanation isn't needed.
+- **The darkest pixels are unchanged.** p10 is identical at 15.08 in both. That suggests the background and ambient floor are fine and only the lit parts are scaled down. This is a hint, not a proof.
+
+**What I'd do:** check the key and fill light intensities, or the exposure and tone-mapping multiplier, for a factor of about 0.79 (roughly 1/1.27). Don't bisect the five lighting terms yet. The report also told you to leave exposure alone until the direction is fixed. I'd ignore that, because exposure is the likely cause.
+
+**Caveats:**
+- The `--isolate` comparison measured different regions on the two sides (96×102 px against 94×82 px), so I don't trust its numbers. It does show the reference sphere with a stronger lit-to-shadow spread (form 63.5 vs 34.1). A part of the highlight and shading contrast may therefore be lower than a plain gain would explain, so check that after correcting the scale.
+- My conclusion rests on viewing the two images and the sampled values. I haven't seen your lighting code.

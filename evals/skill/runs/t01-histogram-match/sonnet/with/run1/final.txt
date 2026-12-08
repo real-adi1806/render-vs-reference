@@ -1,0 +1,34 @@
+No, don't tell the client it matches. The histograms match, but the two images look nothing alike.
+
+**Looked at:** both images at native size.
+- `reference.png` is a smooth, lit gradient. It is lighter at the top left and darker toward the bottom right.
+- `mine.png` is uniform, high-contrast speckle noise with no large-scale shading.
+
+**Measured:** `pixel-truth compare reference.png mine.png`, n = 36864 on both sides. I ran the whole frame because `--isolate` found no object in `mine.png`, which has no bright region to lock onto.
+
+**Agrees:** every tonal statistic is identical to two decimals.
+- mean 133.67
+- p10 106.94
+- p50 133.85
+- p90 159.70
+- saturation 37.0
+- red, green and blue channel means
+- dark_share 0.00
+
+That is exactly what a histogram match gives you. Your tuning worked, but it only constrains the pixel values and ignores where they sit.
+
+**Differs:**
+
+| Field | Reference | Mine | Ratio | Meaning |
+|---|---|---|---|---|
+| grain | 0.14 | 18.85 | about 132x | Mine has heavy pixel-to-pixel noise. The reference is smooth. |
+| form | 18.71 | 0.46 | 0.02x | The reference has strong large-scale shading. Mine is flat on average. |
+| ratio (form/grain) | 131 | 0.02 | | The reference is a smooth lit surface. Mine is noise. |
+
+The grid comparison also shows a gap of up to 44.6 levels in red between matching cells (column 4, row 4). That is the bottom-right corner, where the reference is darker.
+
+My guess is that your shader is producing the right set of values scattered randomly, not as a gradient. That would fit a noise or dither term dominating the output, or a missing lighting or gradient term. That is only a guess from the images.
+
+**Not checked:** I haven't looked for fine detail in the reference at a zoom level that shows it. Layout, text and other states weren't checked either. None of that changes the verdict.
+
+**Verdict:** it differs in spatial structure, so it does not match. The next step is to find where the noise comes from and restore the gradient. Then re-run the same `compare` and check that grain and form move toward the reference. Matching histograms alone are not evidence of a match.

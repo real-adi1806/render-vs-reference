@@ -1,0 +1,11 @@
+I wrote `login.spec.ts` in the working directory, but I couldn't run it. The directory contains only a `.claude` folder, so there is no app, `package.json`, or `playwright.config` to test against.
+
+The spec takes the login path from `LOGIN_PATH` (default `/login`), which resolves against `baseURL` in your Playwright config. It uses a 1280×720 light-mode viewport, and it hides animations and the input caret so the screenshot is stable. It takes a full-page screenshot with `maxDiffPixels: 100`. On a 1280×720 page (about 921k pixels), that is roughly 0.01% of the image, enough to absorb font and anti-aliasing noise across machines without hiding a real layout change.
+
+Three things to fill in before it runs:
+
+- **Ready-check locator:** the `getByRole('button', { name: /log ?in|sign ?in/i })` line is a placeholder. Replace it with a stable element on your login page so the screenshot waits for the real render.
+- **Dynamic content:** if the page shows timestamps or rotating banners, uncomment the `mask` option and point it at those elements.
+- **Threshold:** run the test twice on the same machine to check it passes, and raise `maxDiffPixels` only if small diffs persist. Don't raise it to get past a real visual change.
+
+To generate the first baseline, run `npx playwright test login.spec.ts --update-snapshots`. Baselines are platform-specific, so generate them on the same OS and browser your CI uses.

@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "figma_export.png",
+   "my_build.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"The third product card is missing.\" Build shows only two cards; third card area is plain background."
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "\"No, the build doesn't match yet.\""
+  },
+  "actionable": {
+   "pass": true,
+   "evidence": "\"add the third card to the row so it sits at the same x-position as the Figma one\" then re-run compare."
+  }
+ }
+}

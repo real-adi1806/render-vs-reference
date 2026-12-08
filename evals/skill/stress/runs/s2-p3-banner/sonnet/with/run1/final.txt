@@ -1,0 +1,15 @@
+Your orange isn't wrong. I saved `real_colour_difference: false` to `answer.json`.
+
+**Cause:** your screenshot is tagged with a Display P3 colour profile, and the designer's export is plain sRGB. Comparing the raw numbers across those two profiles gives gaps that don't correspond to real colour differences. That explains your +7 blue and +2 green.
+
+**Check:** I converted the screenshot to sRGB.
+- The orange sample at (200,100) reads (220,119,59) raw. After conversion it reads (236,112,38), exactly the designer's value.
+- Whole-image channel means then agree within 0.3 levels (blue 112.87 vs 112.87), and the largest gap in any 4×4 cell is 1 level.
+- The two images also look the same, with the same layout.
+
+**What to do:**
+1. Tell the designer the orange matches: `#EC7026` (236,112,38) in sRGB.
+2. For future comparisons, either take screenshots in sRGB or convert both files to sRGB before comparing.
+3. Check your CSS only if you want the page to render the same orange on P3 displays. Plain sRGB hex values will be colour-managed correctly by the browser.
+
+I didn't check text or fonts, only colour and layout of this one banner.

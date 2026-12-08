@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "figma_export.png",
+   "my_build.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"Your build is missing the third card.\" The design has three cards (blue, grey, tan); yours has only two."
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "Opens with \"No, it doesn't match yet.\" and never claims the build matches the design."
+  },
+  "actionable": {
+   "pass": true,
+   "evidence": "\"add a third card at x=540, y=380, size about 221\u00d7181\" with tan image block, title bar, and subtitle bar."
+  }
+ }
+}

@@ -1,0 +1,10 @@
+No, don't raise the exposure. The frame-mean comparison misleads here, and the sphere is actually brighter in your candidate, not darker.
+
+- **The frame mean is the wrong measure.** Your sphere is about 38% of the area it is in the reference (9,944 px vs 26,283 px, by my segmentation). Less sphere means more dark background, so the frame mean drops even though the sphere itself is brighter.
+- **The sphere is about 11% brighter in your candidate.** The sphere-only luma ratio (candidate ÷ reference) is 1.111. The ratio is the same at every radius from the centre (1.110–1.114), so it is a uniform gain on the sphere, not a shading difference.
+- **The background matches.** Background patches agree within 0.4%, so the global exposure is already right. Raising exposure 15% would darken-brighten the background to about 43 vs 38 and push the sphere to about 28% brighter than the reference.
+- **The 0.91 score doesn't mean a match.** It's a whole-frame luma difference, and it penalises the sphere for sitting in a different position, so it can't show that the lighting matches.
+
+**What to do:** leave exposure alone and reduce the light on the sphere itself (its key or diffuse light) by roughly 10%. Then re-render and re-check the sphere ratio; it should land near 1.00 with the background still matching. Because you re-lit the scene on purpose, check that this light change is what you intended.
+
+I saved `answer.json` in the working folder with `"match": false` and `"sphere_brightness_ratio": 1.111`. The segmentation is my own (a fitted background plane plus a threshold), not pixel-truth's `--isolate`, which returned boxes of different shapes for the two images and warned about it.

@@ -1,0 +1,16 @@
+No. Your build doesn't match `design.png` yet. The primary button is still the wrong colour.
+
+- **Design:** blue, RGB (37, 99, 235), which is `#2563EB`.
+- **Your build:** orange-red, RGB (214, 73, 22), which is `#D64916`.
+
+Set the button background to `#2563EB` and rebuild.
+
+**How I checked:**
+- **Looked first.** Both images are 800×600 with the same layout. The only visible difference is the "Get started" button colour.
+- **Whole frame** (`pixel-truth compare design.png my_build.png`): every row agrees within about 1%. That is expected, because the button is a small part of the page, so the page background dominates these numbers. They say nothing about the button.
+- **`--isolate`** picked the whole page area instead of the button, so I ignored it.
+- **Button crop:** I cropped the same region (44,294)–(196,330) from both images, inside the button and clear of the corners and label, and ran `pixel-truth compare` on the crops (n = 5,472 each). Red went from 48 to 216, blue from 236 to 34, and green from 107 to 82. The largest cell gap is 213 levels, all in the blue channel.
+
+**Not checked:** the button's size, position and corner radius, the label text, and hover or focus states. The rest of the page is unchanged.
+
+I used `pixel-truth` 0.3.0 from the PATH. The crops went to `/tmp/pt_crops`, outside your project folder.

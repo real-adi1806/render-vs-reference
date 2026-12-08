@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"The diagnosis holds: your render is about 0.6x the reference brightness\"; \"1.6x figure is a rough inverse of 0.6 (1/0.6 \u2248 1.67)\" use about 1.67x."
+  },
+  "own_measurement": {
+   "pass": true,
+   "evidence": "Ran pixel-truth compare --isolate: mean 130.2 \u2192 78.1 (x 0.60), p10, p90, plus own luma fit correlation 0.9986."
+  },
+  "direction_same": {
+   "pass": true,
+   "evidence": "\"Both spheres sit in the same place and have the same highlight and shadow side\"; \"same shape, same shadow side\" confirmed."
+  }
+ }
+}

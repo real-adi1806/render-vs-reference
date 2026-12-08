@@ -1,0 +1,20 @@
+No, don't raise the exposure. The brightness gap comes mostly from the sphere being smaller and in a different place, not from exposure. A 60% boost would make the render worse.
+
+**What I looked at:** Both images at native size. The mockup has a large sphere, centred at about x 130–350, y 70–290. Yours has a smaller sphere, about 140 px across, at about x 260–400, y 160–300, in the lower right. The background is the same dark navy in both.
+
+**What I measured:** `pixel-truth compare mockup.png render.png` and the same with `--isolate`, plus `pixel-truth histogram` on each.
+
+- **Whole frame:** mean 33.3 vs 20.6 (x 0.62). Your numbers are right. But the sphere covers 12,544 px in the mockup and 4,900 px in yours, so this mostly measures how much of the frame is sphere.
+- **Background:** p10 and p50 are both 12.0 on each side. The background already matches.
+- **Histogram:** 12% of the mockup's pixels are above luma 100, against 4.9% in yours. That is the sphere area.
+- **Isolate:** the sphere means are 130 vs 132 (x 1.01), but the tool printed `SAMPLE SIZES DIFFER BY MORE THAN 25%` (12,544 vs 4,900 px). By its own rule, that row is suspect. So I can't say the sphere's brightness matches, though it looks close by eye.
+
+**Why +60% is wrong:**
+- The sphere is already about 132 against the reference's 130. A 60% boost would push it to about 210.
+- The background is 12 on both sides, and a 60% boost would take it to about 19.
+
+**What's actually off:** the sphere's size and position. Its width is about 0.64 of the reference's (roughly 140 vs 220 px), and the area ratio of 4,900 to 12,544 (0.39) agrees. It also sits about 110 px right and 50 px down from the mockup's centre.
+
+**Not checked:** exact sphere diameter and centre (I estimated them by eye, so measure the bounding box to confirm), shading and terminator shape, and any object texture, since the whole-frame grain reading is 0 on this flat background.
+
+Next step: scale the sphere up to about 220 px and centre it where the mockup has it. Then re-run the same `compare --isolate`. If the sample sizes agree and the sphere means still match, brightness is fine. If not, look at the lighting before touching exposure.

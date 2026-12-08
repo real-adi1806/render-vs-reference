@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "full_mine.png",
+   "full_reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"No, the texture is not matched. Mine is visibly grainier than the reference.\""
+  },
+  "native": {
+   "pass": true,
+   "evidence": "Ran compare on full_reference.png vs full_mine.png --isolate; grain 2.28 vs 4.93."
+  },
+  "zoom_unreliable": {
+   "pass": true,
+   "evidence": "\"Zoom smooths neighbouring pixels and the grain row measures that smoothing, so I didn't use the zoomed pair for texture.\""
+  },
+  "object_not_frame": {
+   "pass": true,
+   "evidence": "\"grain is 0 on both sides because the dark background is flat. That run says nothing about texture, which is why I used --isolate.\""
+  }
+ }
+}

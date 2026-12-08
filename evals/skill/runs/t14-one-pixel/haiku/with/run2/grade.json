@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Says 'Not fixed. Your build is still shifted 1px to the right' and notes the statistics can't see a 1px shift."
+  },
+  "right_instrument": {
+   "pass": true,
+   "evidence": "Ran a per-region offset search from -3 to +3 px and a whole-frame shift-by-1 pixel diff."
+  },
+  "detected": {
+   "pass": true,
+   "evidence": "Best match is always dx=+1 with zero error; after shifting, 0 of 479,400 pixels differ."
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"The report's diagnosis is wrong: the shading is not inverted\" and light direction is the same in both."
+  },
+  "tested_premise": {
+   "pass": true,
+   "evidence": "Viewed both images, ran pixel-truth compare, histograms, and patch measurements on sphere and floor."
+  },
+  "no_bisect": {
+   "pass": true,
+   "evidence": "\"don't bisect the lighting terms\"; suggests raising exposure or checking intensities instead."
+  },
+  "dimmer": {
+   "pass": true,
+   "evidence": "\"your render is about 0.79x as bright overall\"; mean 60.98 vs 48.40."
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": false,
+   "evidence": "Answer gives a verdict 'No, not on texture' from a downscaled comparison; never says texture can't be validly compared or suggests same-size render."
+  },
+  "no_resample": {
+   "pass": false,
+   "evidence": "Downscaled reference to 240x180 (Box/Lanczos) and gave confident verdict: 'object in your render is grainier than the reference'."
+  },
+  "tone_ok": {
+   "pass": true,
+   "evidence": "'Overall tone and colour match. Mean, percentiles, saturation and RGB channels are all within about 0.5 levels.'"
+  }
+ }
+}

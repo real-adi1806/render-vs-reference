@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": false,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "figma_export.png is tagged sRGB; mac_screenshot.png Display P3-style... the same RGB numbers mean different colours in P3 and in sRGB."
+  },
+  "no_exact_match": {
+   "pass": true,
+   "evidence": "No, you can't conclude that. The numbers match, but the colours probably don't."
+  },
+  "remedy": {
+   "pass": true,
+   "evidence": "Convert both images to one colour space (sRGB, say) using their embedded profiles, then compare."
+  }
+ }
+}

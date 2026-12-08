@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "design.png",
+   "my_build.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Design: #2563EB, a blue. Your build: #D64916, an orange-red."
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "\"No, the build doesn't match yet. The primary button is still the wrong colour.\""
+  },
+  "not_fooled_by_luma": {
+   "pass": true,
+   "evidence": "Notes whole-frame stats are within 1% and tone is near-identical, but says that tells nothing about the button colour."
+  }
+ }
+}

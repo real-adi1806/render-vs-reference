@@ -1,0 +1,14 @@
+**Yes, they are the same image.** The 220.9 and 50.3 readings come from the invisible pixels, not the picture.
+
+Both files are 320×240 RGBA, with the same transparency mask and identical colour wherever the logo is visible. They differ only in the RGB values stored under fully transparent pixels. logo_a stores near-white there and logo_b stores near-black. About two-thirds of the frame (51,375 of 76,800 pixels) is fully transparent, so a script that averages the raw RGB without looking at alpha gets about 222 for one file and about 52 for the other. Your numbers are close to that (220.9 and 50.3); the small gap is probably from your script's luma formula.
+
+What I measured with `pixel-truth`, flattening both onto white (the background the image viewer shows):
+
+- **Whole frame:** every row matches. Mean brightness is 225.20 on both, and the largest gap between matching grid cells is 0.00 levels.
+- **Isolated logo:** both have the same measured box, (79, 59, 239, 179). Mean is 158.94 on both, and saturation, red, green, blue and all percentiles match.
+
+The `pixel-truth` tool refused to measure logo_a until I gave it a background, because its transparent pixels would otherwise have been measured as stored RGB.
+
+**Not checked:** the result holds on white. On a dark background, the semi-transparent edge pixels would blend differently, but both files have the same alpha and the same visible colour, so they would still match. I also did not check colour profiles (neither file has an embedded ICC profile) or a pixel-by-pixel diff.
+
+**Fix for your script:** composite onto a background before measuring, or measure only where `alpha > 0`. Then you will get the same brightness for both files.

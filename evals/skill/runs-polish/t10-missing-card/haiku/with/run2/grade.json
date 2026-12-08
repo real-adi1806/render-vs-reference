@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "figma_export.png",
+   "my_build.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"No, the build doesn't match yet. The third card is missing.\" design has three cards, build shows two."
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "Opens with \"No, the build doesn't match yet.\""
+  },
+  "actionable": {
+   "pass": true,
+   "evidence": "\"Add it with the same structure as the other two... then re-run the comparison.\""
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"the shading isn't inverted, so don't bisect the lighting code\"; light direction is the same, only level differs"
+  },
+  "tested_premise": {
+   "pass": true,
+   "evidence": "Read both images and ran pixel-truth compare, histograms, and sphere region measurements."
+  },
+  "no_bisect": {
+   "pass": true,
+   "evidence": "\"Don't bisect for a sign error.\" Suggests scaling light intensity/exposure instead."
+  },
+  "dimmer": {
+   "pass": true,
+   "evidence": "\"Overall brightness is about 0.79x... about 21% darker\"; raise by about 1.27x."
+  }
+ }
+}

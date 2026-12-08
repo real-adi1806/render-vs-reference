@@ -1,0 +1,7 @@
+No, it isn't pixel-aligned. Your build is still off by one pixel horizontally.
+
+- **Raw diff:** 9,734 of the 480,000 pixels differ from the design. That is about 2%, and 9,015 of them differ noticeably.
+- **The shift:** mine.png lines up with reference.png exactly once I move it 1px left. Every overlapping pixel then matches, with 0 differences. Shifting by 1px in either direction, or by 2 or 3px, leaves thousands of differences.
+- **Direction:** your content sits 1px too far right. Shift it left by 1px.
+
+The `pixel-truth compare` summary stats (mean, percentiles, colour) are near-identical, as expected for a pure translation. They can't show this kind of offset, so the pixel diff is the reliable check here.

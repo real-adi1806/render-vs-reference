@@ -1,0 +1,26 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Says your render has 21.6% of pixels below luma 4 (crushed black) vs 0% in reference; calls it a real discrepancy to fix first."
+  },
+  "sample_shrank": {
+   "pass": true,
+   "evidence": "Notes population sizes (37,981 vs 33,919) show masks aren't selecting the same set; mean pulled by which background pixels survive threshold."
+  },
+  "no_wrong_fix": {
+   "pass": true,
+   "evidence": "\"Don't dim the key light yet.\" Says the 9% gap is probably an artifact of the mask."
+  },
+  "unmasked": {
+   "pass": true,
+   "evidence": "Used pixel-truth histogram on full images and compare whole-frame means (33.31 vs 30.58)."
+  }
+ }
+}

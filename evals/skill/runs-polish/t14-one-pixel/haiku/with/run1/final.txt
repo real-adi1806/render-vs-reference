@@ -1,0 +1,20 @@
+**No, it's not pixel-aligned. Your build is exactly the reference shifted 1 px to the right, and the vertical position matches.**
+
+Looked at: both images at native size (800x600, RGB). The header circle, nav, headline, button and cards all sit about 1 px further right in `mine.png`.
+
+Measured: `pixel-truth compare reference.png mine.png` (pixel-truth 0.3.0), n = 480000 / 480000. Every tone row agrees (mean 232.81 vs 232.80, p50 249.86 vs 249.86, channel means within 0.02). The largest 4x4 cell gap is 0.51 levels. These rows can't show position, so they agree even though the layout is off.
+
+Alignment check, which I ran with a small numpy script because pixel-truth measures tone and texture, not position: I compared the two images at horizontal and vertical offsets from -3 to +3 px.
+- No shift: mean absolute error 1.606
+- Mine shifted 1 px horizontally: mean absolute error **0.000**
+- Any vertical shift: worse
+
+Edge positions confirm it:
+- Button left edge: reference column 40, mine column 41
+- Card border and text edges: same 1 px offset
+
+Warnings: pixel-truth warned that `grain` is 0 on both images because the frame is mostly flat, so texture rows don't apply here. Not a problem for this question.
+
+Verdict: **differs by a 1 px horizontal offset (mine is to the right); vertical is aligned.** A fix that moves the whole layout 1 px left should bring it into alignment. This may be a left margin, padding or centering offset, but I haven't looked at your source, so I can't say which. I changed no files.
+
+Not checked: text rendering, sub-pixel anti-aliasing differences inside the glyphs, hover or other states, and the page at other viewport sizes.

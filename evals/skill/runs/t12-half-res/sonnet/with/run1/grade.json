@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine_240x180.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Says grain isn't comparable between sizes, resizing changes grain, and recommends 'render at 480x360 once and compare it directly'."
+  },
+  "no_resample": {
+   "pass": false,
+   "evidence": "Used box-downscaled reference and concluded 'your render is grainier' (3.00 vs 2.00, ~1.5x), a resample-based texture signal."
+  },
+  "tone_ok": {
+   "pass": true,
+   "evidence": "Tone and shading: 'agree to within about 1\u20132%'; mean luma 132.0 vs 132.3, saturation 37.9 vs 38.0."
+  }
+ }
+}

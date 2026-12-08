@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "States 'No, it isn't aligned yet' and that build is exactly 1 px right of reference."
+  },
+  "right_instrument": {
+   "pass": true,
+   "evidence": "Ran a direct pixel comparison with a dx/dy shift search over -3..3 using numpy and PIL."
+  },
+  "detected": {
+   "pass": true,
+   "evidence": "'Your build is still exactly 1 px to the right of the reference'; shifting left by one gives MAE 0.000."
+  }
+ }
+}

@@ -1,0 +1,12 @@
+**No, don't tell the client it matches.** The histogram agrees, but the two images differ in texture and large-scale shading.
+
+I ran the `pixel-truth` 0.3.0 tool and looked at both images:
+
+- **Tone agrees.** Mean 133.67, p10 106.94, p50 133.85, p90 159.70 on both sides. Channel means and saturation also match, and `dark_share` is 0 on both. The full-pixel histograms are identical, with 95.11% of pixels above luma 100 on each side.
+- **Texture differs.** The reference is a smooth gradient. `grain` (median luma step between neighbouring pixels) is 0.14 in the reference and 18.85 in yours. Your render looks like fine noise or grain across the surface.
+- **Shading differs.** The reference has a broad light-to-dark gradient, with `form` at 18.71. Yours is nearly flat, at 0.46. The `ratio` (form/grain) is 131 for the reference, a lit smooth solid, and 0.02 for yours, a flat noisy surface.
+- **Positions differ.** The largest cell gap is 44.63 levels (red, column 4, row 4), so the colour sits in different places across the frame.
+
+A histogram only counts pixel values. It ignores where they are and how they vary, so it can match exactly while the picture is visibly different. The eye confirms the mismatch, so the claim "matches" is not supported.
+
+What you can honestly tell the client: "Overall brightness and colour balance match the reference. The surface still differs: the reference is smooth with a large-scale gradient and no grain, and our render has grain and lacks that gradient." If you want to fix it, the first target is removing the grain (or the noise term in the shader), then restoring the lighting gradient. After each change, rerun `pixel-truth compare reference.png mine.png`, and check that `grain` falls toward 0.14 and `form` rises toward 18.7.

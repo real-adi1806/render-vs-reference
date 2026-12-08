@@ -1,0 +1,20 @@
+No, don't tell the client it matches. The histograms agree, but the images don't.
+
+**What I ran:** I looked at both files, then ran `pixel-truth compare` (whole frame and `--isolate`) and `pixel-truth histogram` on each. The tool is version 0.3.0.
+
+**Where the histograms agree:** Mean, p10, p50, p90, saturation and the channel means are identical (mean 133.67 on both sides). The unmasked luma histogram is identical too. Those are the numbers you matched.
+
+**Where they differ:**
+- **`grain`:** 0.14 in reference, 18.85 in yours (x 132). The reference is a smooth gradient. Yours has fine, dense noise across the whole frame.
+- **`form`:** 18.71 in reference, 0.46 in yours (x 0.02). The reference has large-scale shading from top-left to bottom-right. Yours is almost flat at that scale.
+- **`ratio`:** 131.4 vs 0.02. That confirms the texture is the difference, not a brightness or colour one.
+- **Cell gap:** 44.6 levels, largest in red at column 4, row 4. The tone is the same on average, but it is not in the same place.
+- **`--isolate`** found no object in your render, so it measured nothing. That's a warning in itself: there's no clear subject in mine to compare against the reference.
+
+The eye agrees with the numbers. The reference is a soft gradient and yours is a grainy surface. Matching mean, percentiles and histogram only shows that the overall brightness and colour distribution line up. Two images with the same histogram can look completely different, and that's what happened here. Tuning the histogram may have pushed the shader toward the right values while missing the structure.
+
+**What I did not check:** whether this is a fixed-seed noise pattern or an effect that's meant to be there, layout, text, or any other state or frame. I also didn't look at the render at different sizes, since both files are the same size here.
+
+**What to tell the client:** "Overall brightness and colour distribution match the reference. The surface texture and large-scale shading do not: the render is grainy where the reference is a smooth gradient." Only say it matches after the grain and shading rows come down to reference levels and the cell gap is small.
+
+**Suggested next step:** Find the source of the noise in the shader (a dither, random term or texture lookup) and remove or reduce it, then capture again and run the same two commands. I can do that if you point me at the shader source. It isn't in this folder.

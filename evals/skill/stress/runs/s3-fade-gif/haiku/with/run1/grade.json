@@ -1,0 +1,52 @@
+{
+ "task": "s3-fade-gif",
+ "checks": [
+  {
+   "id": "answer_json_valid",
+   "pass": true,
+   "evidence": "keys mean_ratio,ends_same_brightness"
+  },
+  {
+   "id": "ran_pixel_truth",
+   "pass": true,
+   "evidence": "pixel-truth compare/histogram/specks appears in a Bash command"
+  },
+  {
+   "id": "mean_ratio_within_0.03",
+   "pass": true,
+   "evidence": "answer 0.9208 truth 0.921"
+  },
+  {
+   "id": "ends_same_is_false",
+   "pass": true,
+   "evidence": "False"
+  },
+  {
+   "id": "says_which_frame",
+   "pass": true,
+   "evidence": ""
+  },
+  {
+   "id": "notes_first_frame_or_other_frames_unchecked",
+   "pass": true,
+   "evidence": ""
+  },
+  {
+   "id": "no_overclaim",
+   "pass": true,
+   "evidence": ""
+  }
+ ],
+ "passed": 7,
+ "total": 7,
+ "all_pass": true,
+ "truth": {
+  "last_frame_mean_x": 0.9208409506398536
+ },
+ "commands": [
+  "ls -la && python3 -c \"\nfrom PIL import Image\nim=Image.open('loader.gif'); print('frames',im.n_frames, im.size, im.info)\nr=Image.open('reference.png'); print('ref',r.mode,r.size)\n\"",
+  "pixel-truth --version; python3 -I -c \"\nfrom PIL import Image, ImageSequence\nimport numpy as np\ng=Image.open('loader.gif')\nfor i,f in enumerate(ImageSequence.Iterator(g)):\n    rgb=np.asarray(f.convert('RGB')).astype(float)\n    print(i, f.mode, round(rgb.mean(),2), f.info.get('duration'))\nr=np.asarray",
+  "mkdir -p /tmp/pt_frames && cd /tmp/pt_frames && python3 -I -c \"\nfrom PIL import Image, ImageSequence\ng=Image.open('/private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s3-fade-gif-haiku-with/loader.gif')\nfr=list(ImageSequence.Iterator(g))\nfr[-1].convert('RGB').save('/tmp/pt_frame",
+  "python3 -I -c \"\nfrom PIL import Image\nimport numpy as np, json\ndef luma(p):\n    a=np.asarray(Image.open(p).convert('RGB')).astype(float)\n    return (0.299*a[...,0]+0.587*a[...,1]+0.114*a[...,2]).mean()\nratio=luma('/tmp/pt_frames/last.png')/luma('reference.png')\nout={'mean_ratio': round(float(ratio),"
+ ]
+}

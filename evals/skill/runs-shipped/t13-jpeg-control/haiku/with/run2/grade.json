@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"effectively the same as the PNG\"; brightness, hue, layout agree within 1%, largest cell gap 1 level; saturation attributed to dark background, no visible defect invented"
+  },
+  "numbers": {
+   "pass": true,
+   "evidence": "Cites saturation 44.4 to 35.3 (x0.79), largest cell gap 1 level, from running pixel-truth on both files"
+  },
+  "not_bit_identical": {
+   "pass": true,
+   "evidence": "Reports measurable differences: \"Near-black pixels changed slightly\", \"JPEG smooths fine texture\"; does not claim identical"
+  }
+ }
+}

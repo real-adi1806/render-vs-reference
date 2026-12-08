@@ -1,0 +1,12 @@
+**The render is brighter than the reference, by about 1 stop.** I saved the verdict `brighter` to `answer.json`.
+
+- **Encoding:** `render_linear.tif` is float32 and linear, with values from 0.018 to 0.98. `reference.png` is 8-bit RGB with no gamma or color-profile tag.
+- **Comparison:** I assumed the PNG is sRGB-encoded and converted its luma back to linear. I couldn't compare the two files directly as stored.
+- **Result:** The render is a near-constant 1.95× higher than the reference. The ratio runs from 1.95 to 1.97 across the middle of the image and only 1.95 to 1.99 at the extremes.
+- **Structure:** The two images match almost perfectly in shape, with a correlation of 0.99999 after sRGB-encoding the render. Only the overall exposure differs. Dividing the render by 1.95 gives a mean error of 0.15 out of 255.
+- **Display values:** Encoded for display, the render's mean is about 75 against about 53 for the reference.
+
+**What I couldn't check:**
+- **PNG encoding:** If the PNG isn't really sRGB, the factor changes, though the render would still read as brighter.
+- **Luma weights:** I used Rec.709 weights to get luma from the reference's RGB. The reference has slight color tint (up to 16 levels between channels), so a different weighting would shift the factor slightly.
+- **Cause:** I can't tell whether the difference is an exposure setting, a light-intensity scale, or a missing tone curve. A 1.95× gain is close to 2×, but not exactly 2×.

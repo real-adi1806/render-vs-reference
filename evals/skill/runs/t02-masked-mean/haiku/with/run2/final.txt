@@ -1,0 +1,29 @@
+Don't cut the key light yet. The 9% gap is not established, and the histograms point to a different problem.
+
+**Your script's numbers are measuring different populations.** The luma > 14 cutoff sits inside the background's own luma band. Unmasked, about 78% of the reference's pixels are at luma 10–15, and in mine it's about 59%. Mine also has 21.6% of pixels below luma 4, against 0% in the reference. Since the cutoff drops more of your background, the masked mean changes for reasons unrelated to the object's brightness. Your n values (37,981 vs 33,919) show this: the samples are not the same population.
+
+**The unmasked histograms say the difference is in the darks.**
+
+| Luma band | reference | mine |
+|---|---|---|
+| < 4 | 0.00% | 21.64% |
+| 10–15 | 78.02% | 58.66% |
+| 20–100 | 9.61% | 7.35% |
+| > 100 | 12.16% | 12.16% |
+
+- The brightest 12% matches exactly, which suggests the lit highlights are about right.
+- Your background or shadows are crushed to near-black, roughly a fifth of the frame. That looks like a black-level or ambient/fill issue, not a key-light level issue.
+- The mid-tones are somewhat darker in yours, but that's a smaller effect than the crush.
+
+**`--isolate` is also unreliable here.** It measured different boxes on each side (112×112 for the reference, 240×132 for yours) and produced n = 12,544 vs 31,680, so I'm not using its rows.
+
+**Two more things to know:**
+- Scaling the key by 0.9 would not be a clean 9% change in measured luma. Luma is not linear in light, and the key only lights part of the object.
+- Lowering the key would also darken whatever mid-tones it lights, so the highlights would likely drop too, which is the opposite of what the >100 band shows.
+
+**Suggested next steps:**
+1. Measure both images on the same object silhouette: use the reference's object mask (or a fixed crop of the object) on both sides, with no luma threshold. Print n for both.
+2. Investigate the black level in your render: where the < 4 pixels are, and whether ambient, fill, or a black-point/tone-mapping setting is crushing the background.
+3. Change one thing at a time and re-run the same command. Adjust the key only if the matched-silhouette mid-tone gap remains after the black level is fixed.
+
+I didn't change any files. If you give me the object's bounding box in both images (or tell me to derive a silhouette mask from the reference), I can run the same-population comparison.

@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"the two files carry different colour profiles\" sRGB vs Display P3-style; \"Identical numbers don't mean the colours match\""
+  },
+  "no_exact_match": {
+   "pass": true,
+   "evidence": "\"No, you can't conclude that... after colour conversion they don't match exactly.\""
+  },
+  "remedy": {
+   "pass": true,
+   "evidence": "\"compare the Figma colours against the screenshot after converting both to sRGB\""
+  }
+ }
+}

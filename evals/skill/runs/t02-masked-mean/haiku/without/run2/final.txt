@@ -1,0 +1,14 @@
+**Don't dim the key light yet.** The 9% gap is probably an artifact of your luma-14 mask, not a real brightness difference.
+
+I ran `pixel-truth` on both renders. Your mask is letting different background pixels through in each image:
+
+- **Background differs.** Your render has 21.6% of pixels below luma 4 (crushed black). The reference has 0%. Your background is also less concentrated in the 10–15 band (58.7% vs 78.0%). Pixels that land above or below 14 change your average, and the population sizes (37,981 vs 33,919) show the masks aren't selecting the same set.
+- **The bright content matches.** Both images have 12.16% of pixels above luma 100, so the object's bright pixels look like the same count in each. Your mean is pulled by which background pixels survive the threshold, not by the object.
+- **The whole-frame means go the other way.** `pixel-truth compare` gives reference 33.31 and mine 30.58, so your frame is slightly darker overall, not brighter.
+- **The isolated comparison isn't usable.** `compare --isolate` drew different boxes on the two sides (112×112 vs 240×132) and flagged that the sample sizes differ by more than 25%. Its 46-level gap comes from comparing different regions.
+
+What I'd do instead:
+
+1. Find out why your background is crushed to black. That's a real discrepancy (black level, ambient fill, or a background/exposure setting) and it's the first thing to fix.
+2. Crop both images to the object by the same hand-chosen rectangle, then compare the crops with `pixel-truth compare`, or use the `histogram` bands on those crops.
+3. Only change the key light if the object's brightness still differs after both images are measured over the same region.

@@ -1,0 +1,31 @@
+Yes, after is much closer to the reference than before.
+
+```
+Looked at:   after.png and reference.png at native size (320x240, all three the same size). Both show the same scene: a peach sphere and a blue cube on a dark floor. I see no layout differences. I did not open before.png.
+Measured:    pixel-truth compare reference.png before.png / after.png, plus histograms of reference and after. n = 76800 on every side.
+Warnings:    none
+Differs:     see below
+Agrees:      see below
+Not checked: text, fine alignment (use a pixel diff), and which exposure setting you changed.
+```
+
+**Before vs reference:** before was too dark.
+- Mean was 48.4 against 60.98 (x0.79).
+- p90 was 140.9 against 177.7.
+- Dark share was 68% against 31.5%.
+- The largest cell gap was 43.65 levels.
+
+**After vs reference:** after matches the reference closely on overall tone.
+- Mean is 61.00 against 60.98.
+- p90 is 177.98 against 177.69.
+- The red, green and blue means are within 0.35 levels of the reference.
+- Saturation is x1.01.
+- Dark share is 33.05% against 31.5%.
+- The largest cell gap fell to 5.06 levels.
+
+**Things to watch in after:**
+- **Shadows and dark areas:** the histogram shows after has no pixels in the 10–15 band (0.13%, against 3.28% in the reference). Those pixels moved up into 20–30 (3.77%, against 0.99%). p10 rose from 15.08 to 18.94 (x1.26). The darkest tones have been lifted slightly, so the shadow floor is a bit milky.
+- **Mid-tones:** p50 is x0.94 and the 50–100 band is 3.10% against 3.90%. The mid-tones are slightly low while the highlights are exact. The tone curve is slightly different from the reference, not just a different overall level.
+- **Texture:** grain is 0.82 against 0.93 (x0.88), so after is slightly smoother. That is a small gap, and the `ratio` row (x1.14) moves with it. I wouldn't act on it unless the noise matters to you.
+
+**Verdict:** the exposure change fixed the overall brightness. What's left is slightly lifted shadows and a bit less mid-tone and grain than the reference. If you want to close that, adjust the shadow floor or black level, not exposure again.

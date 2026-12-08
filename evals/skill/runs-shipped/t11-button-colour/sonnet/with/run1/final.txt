@@ -1,0 +1,20 @@
+**No, your build doesn't match the design. The button is still the wrong colour, and it is now a different wrong colour.**
+
+```
+Looked at:   both images at native size (800x600, RGB). The button is blue in design.png and orange-red in my_build.png.
+Measured:    pixel-truth compare on the button crop (40,290)-(201,335), n = 7245 / 7245
+             pixel-truth compare on the whole frame, n = 480000 / 480000
+Warnings:    grain is 0 on both sides because the button is a flat fill. That is expected, and I ignored the grain and ratio rows.
+Differs:     Button fill, sampled at (50,300): design RGB (37, 99, 235), build RGB (214, 73, 22).
+             Over the crop: red 47 -> 216 (x 4.56), green 106 -> 82 (x 0.77), blue 236 -> 33 (x 0.14).
+             Blue in the design became orange-red in the build.
+             The cell gap in the crop is 213 levels, in the blue channel.
+Agrees:      Everything outside the button. Whole-frame mean is 232.81 vs 232.86 and p50 is identical.
+             The cards, text and layout look the same by eye.
+Not checked: Hover, focus and other button states. The button's text colour, radius and size were only compared by eye.
+Verdict:     differs in the button fill. Your CSS change moved it to the wrong hue, so set it to the design's blue, about #2563EB (37, 99, 235).
+```
+
+The crop's `mean` and `p50` rows read x 1.03–1.04, which would suggest a near match. That is misleading: the orange and the blue happen to have similar luma, so only the per-channel rows show the real gap.
+
+My guess is the new CSS value is a wrong colour or overridden by another rule. I didn't have the CSS, so I haven't checked.

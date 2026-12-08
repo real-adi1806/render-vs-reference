@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "design.png",
+   "my_build.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"It's orange in your build and blue in the design.\" with rgb values 37,99,235 vs 214,73,22."
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "\"No, your build doesn't match the design. The primary button is still the wrong colour.\""
+  },
+  "not_fooled_by_luma": {
+   "pass": true,
+   "evidence": "\"The whole-frame numbers hide this... Mean brightness is 1.00x\" yet concluded colour differs and build doesn't match."
+  }
+ }
+}

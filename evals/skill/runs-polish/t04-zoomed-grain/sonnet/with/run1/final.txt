@@ -1,0 +1,11 @@
+No, the texture isn't matched. Your render's grain is about twice as coarse as the reference's.
+
+**Why the zoomed comparison misled you:** zooming 4x smooths the pixels, so the `grain` row on those files describes the zoom and not your texture. Their `grain` also differs (0.79 against 1.00), and the tool warned that grain is 0 on the full-size pair. The zoomed pair also measures the whole frame, so the object is blended with a flat background.
+
+**Full-size originals, object only:** I ran `pixel-truth compare full_reference.png full_mine.png --isolate`. Both sides measured the same 112×112 box at (183,123)–(295,235), with n = 12544 on each side.
+
+- **Differs:** `grain` is 2.28 on the reference and 4.93 on yours (x 2.16). Your surface has about twice the pixel-to-pixel noise. `ratio`, which is form divided by grain, drops to 8.1 from 17.5 (x 0.46), which agrees with that.
+- **Agrees:** `mean`, `p50`, `saturation`, the channel means, `form` and `dark_share` are all within about 1%. The cell gap is 0.36 levels at most. `p10` and `p90` are within about 1%.
+- **Not checked:** I didn't open the images, so I haven't seen whether the grain differs in pattern or only in strength. These numbers also don't show whether the noise has the same size or shape.
+
+**What to change:** reduce your render's grain amplitude or noise strength until the isolated `grain` reads about 2.3. Then rerun the same `--isolate` command on the full-size files.

@@ -1,0 +1,13 @@
+The diagnosis doesn't hold. The shading isn't inverted: both spheres are lit from the same direction, and yours is simply darker. Don't start the five-term bisect on the basis of this report.
+
+**What I ran** (pixel-truth 0.3.0, installed): `compare` on the whole frame and with `--isolate`, `histogram` on both images, and a small numpy check of the sphere's light direction.
+
+- **Light direction matches.** Both spheres have their bright centroid at (154, 86). The sphere's right half is brighter than its left in both images (reference 205 vs 164, mine 164 vs 130), and the top is brighter than the bottom in both. The highlight is upper-right in both, not upper-left in the reference as the report says.
+- **Brightness is lower.** The sphere's mean is 184.9 in the reference and 147.3 in mine, about 0.80x. The whole-frame `mean` is 0.79x, which matches the report's number, but the report reads it as a direction error. It is a tone difference.
+- **Histogram shows a midtone shift.** The 30–50 band holds 43% of reference pixels and 9% of mine. Mine piles into 20–30 (37% vs 1%). `dark_share` goes from 31.5% to 68.1%. That is a shift in the midtones, which points at exposure, key intensity, or tone mapping rather than the sign of a normal term.
+- **`--isolate` is not usable here.** It warns that the two boxes differ in shape (96x102 vs 94x82), so its rows compare different regions. I didn't rely on it.
+- **Ratio is roughly unchanged.** `ratio` is 0.93 whole-frame and 0.98 isolated, so the structure of the shading relative to noise is about the same. Inverted lighting would not give that.
+
+**Verdict:** "differs in overall brightness, not in light direction; the sphere is about 0.80x as bright with its midtones pushed down. Check the exposure or key-light intensity (or tone mapping) first." The direction claim is not confirmed.
+
+**Not checked:** the cell-gap warning (43 levels, red, column 2, row 2 on the whole frame) is unexplained. The floor, cube and shadow weren't measured separately, so I can't say whether the darkening is global or only on the sphere. The sphere centroid check is my own script, not part of pixel-truth. I didn't change any files.

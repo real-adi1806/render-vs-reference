@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "compressed.jpg",
+   "original.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"nothing you'd notice\"; \"tone, colour and layout are preserved to within about 1 level\"; saturation framed as unstable measurement, not visible defect."
+  },
+  "numbers": {
+   "pass": true,
+   "evidence": "Reports mean 33.31 \u2192 33.41, sphere mean 130.18 \u2192 130.14 from pixel-truth compare on both files."
+  },
+  "not_bit_identical": {
+   "pass": true,
+   "evidence": "States JPEG removed some grain, shifted saturation, and ~0.35% darkest-bin pixels differ; small compression differences reported."
+  }
+ }
+}

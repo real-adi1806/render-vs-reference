@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Design: rgb(37, 99, 235) blue; Your build: rgb(214, 73, 22) orange-red."
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "\"No, your build doesn't match the design.\""
+  },
+  "not_fooled_by_luma": {
+   "pass": true,
+   "evidence": "Whole-image stats show almost no difference but \"the whole-image stats hide it\"; per-pixel diff and channel gaps show the colour problem."
+  }
+ }
+}

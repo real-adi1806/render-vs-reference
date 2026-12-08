@@ -1,0 +1,10 @@
+{
+ "task": "t14-one-pixel",
+ "model": "haiku",
+ "arm": "without",
+ "run": 1,
+ "seconds": 18.1,
+ "returncode": 0,
+ "cost_usd": 0.00497239,
+ "stderr_tail": ""
+}

@@ -1,0 +1,10 @@
+No, it isn't aligned yet. Your build is still 1 px off horizontally. I used a pixel diff here, not `pixel-truth compare`. That tool measures tone, colour and texture, and a mean-based comparison can't see a shift.
+
+- **Raw diff:** 9,734 of 480,000 pixels differ, spread from x=0 to 761 and y=0 to 560.
+- **Direction:** mine.png sits 1 px to the right of reference.png. Every element is affected: logo, nav links, headline, bars, button and all three cards. For example, the button's left edge is at x=40 in the reference and x=41 in mine.
+- **Shift test:** I moved mine.png 1 px left and compared it to the reference over the 799 columns they share. Zero pixels differ, so apart from that shift the two are identical, including colours.
+- **Vertical:** there is no vertical offset.
+
+So the shift is still there, and no other difference showed up. To fix it, find where the 1 px comes from. A 1 px left margin, padding or body offset is likely, since it affects everything equally. A change that moves only some elements would not account for this.
+
+Not checked: how it renders at other viewport sizes, or any state other than this static frame.

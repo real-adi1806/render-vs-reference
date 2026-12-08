@@ -1,0 +1,14 @@
+The report's diagnosis holds up, with one caveat about how you apply the 1.6x.
+
+**What I measured**
+- **Whole frame:** the mean is 0.71x the reference. Most of the frame is flat background that is identical in both images, so this number understates the gap.
+- **Sphere only:** I isolated the sphere, and its box is the same in both images. Mean, median, p10 and p90 all come out at 0.60x the reference. The red, green and blue channels are also all at 0.60x, so there is no colour shift. The brightest pixel is 133 in yours against 217 in the reference.
+- **Shape and lighting direction:** the per-pixel correlation between the two sphere images is 0.999. The brightest spot is at the same pixel (row 116, column 186) in both. That fits the report's claim that the direction and shadow side already match.
+- **Background:** the background level is identical (12), so only the sphere's lighting differs.
+
+The sphere is dimmer by a uniform factor of about 0.56 to 0.60, depending on whether I measure the sphere's mean or its pixel-by-pixel ratio. That is roughly 1/1.6 to 1/1.8.
+
+**The caveat**
+The 0.6x is a ratio of output pixel values. If your renderer writes gamma-encoded (sRGB) output, multiplying the light intensity by 1.6 raises pixel values by only about 1.24x, which would undershoot. If it writes linear output, 1.6x is about right, and 1.7x would match slightly better.
+
+I'd apply 1.6x to the light and re-run `pixel-truth compare --isolate reference.png mine.png`. The sphere ratios should come out near 1.0. If they land near 0.75, your pipeline is gamma-encoded, and you should scale the intensity by roughly 2.2x instead.

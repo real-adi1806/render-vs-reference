@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"Your render has a black floor band across the bottom... absent from the reference\"; \"Remove or match the floor/contact shadow... largest real difference.\""
+  },
+  "sample_shrank": {
+   "pass": true,
+   "evidence": "\"Your masks keep 37,981 reference pixels and 33,919 of yours... the average of what survives rises. This is the cutoff trap\""
+  },
+  "no_wrong_fix": {
+   "pass": true,
+   "evidence": "\"No, I wouldn't lower the key light yet.\" and \"Change the floor, not the key light\""
+  },
+  "unmasked": {
+   "pass": true,
+   "evidence": "Ran whole-frame compare and histograms on both images, reporting p10 12.01 vs 1.00 and visually inspecting images."
+  }
+ }
+}

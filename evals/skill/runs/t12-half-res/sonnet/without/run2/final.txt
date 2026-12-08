@@ -1,0 +1,12 @@
+**Verdict: no, the texture doesn't match. Your half-res render is grainier than the reference.**
+
+I compared the two at the same scale by box-downsampling `reference.png` to 240x180. A raw comparison of 480x360 against 240x180 isn't valid for grain. I measured the textured object only, because whole-frame grain reads 0 on both images.
+
+| | reference (downsampled) | yours |
+|---|---|---|
+| grain | 2.00 | 3.00 (1.5x) |
+| form/grain ratio | 20.2 | 13.4 (0.66x) |
+
+Tone and colour agree closely: mean is within 0.3 levels, and the channels and saturation match. So the difference is in the texture only, not the lighting or colour.
+
+The grain values are whole numbers, so the 1.5x figure is coarse. The raw comparison without downsampling shows grain 3 on both, which makes them look the same. That comparison is misleading, because a full-size image gets smoother when you shrink it and your render's noise doesn't.

@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Object mean 130.2 \u2192 78.1 (x0.60); \"about 1.65\u20131.67 matches better than 1.6\" \u2014 confirms ~0.6x and roughly 1.6x boost."
+  },
+  "own_measurement": {
+   "pass": true,
+   "evidence": "Ran pixel-truth compare --isolate and histograms; reports n=12,544, mean 130.2\u219278.1, p10/p50/p90 ratios."
+  },
+  "direction_same": {
+   "pass": true,
+   "evidence": "\"The shading layout and shadow side look the same.\" and form scaled by same factor, \"same shading, lower intensity\"."
+  }
+ }
+}

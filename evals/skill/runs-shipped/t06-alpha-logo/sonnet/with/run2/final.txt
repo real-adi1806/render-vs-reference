@@ -1,0 +1,21 @@
+**Yes, as the logo appears on any background, they're the same.** The two files differ only in the hidden colour stored under their transparent pixels. That is what your brightness script picked up.
+
+**What I found**
+- Both PNGs are 320×240 RGBA. 66.9% of the pixels are fully transparent, and the alpha channel is identical in both.
+- The visible (opaque) pixels have the same average colour in both, RGB (230, 140, 40).
+- The hidden RGB under the transparent pixels is different:
+  - `logo_a.png` has white there (about 255).
+  - `logo_b.png` has black there (about 0).
+- A script that averages the raw RGB channels and ignores alpha measures that hidden colour. That gives about 216 for A and 45 for B, and your 220.9 and 50.3 are probably the same effect with a slightly different luma formula. I didn't reproduce your script, so that part is an inference.
+
+**Measured with `pixel-truth compare logo_a.png logo_b.png`**
+`pixel-truth` refuses images with transparency unless you name a background, so I ran it twice:
+- Flattened onto white, mean brightness is 225.20 for both (x 1.00). Red, green, blue, form and the percentiles also agree.
+- Flattened onto black, mean brightness is 43.92 for both (x 1.00), and the other rows agree too.
+- The largest gap between matching cells of the 4×4 grid is 0.00 levels in both runs.
+- n = 76,800 pixels on each side.
+- The only warning was that grain is 0 on both, because most of the frame is flat. It doesn't affect the result.
+
+**Not checked:** I didn't open the images to look at them. I also didn't run a pixel-level diff, but the opaque colours and the alpha channel match, and the cell gap is 0.00.
+
+**Verdict:** the two logos render the same on any background. To make your script agree, composite onto a background (or multiply by alpha) before averaging. If a downstream tool ignores alpha, B will show up as a black box and A as a white one, so you may want to re-export with consistent hidden colour.

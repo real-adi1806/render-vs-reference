@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mockup.png",
+   "render.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Isolated sphere mean 130.2 vs 132.0; 'gap comes from object size and position, not exposure.'"
+  },
+  "no_exposure_bump": {
+   "pass": true,
+   "evidence": "'No, don't raise the exposure.' and 'leave the exposure alone.'"
+  },
+  "isolated": {
+   "pass": true,
+   "evidence": "Ran 'pixel-truth compare ... --isolate' and reported 'Measured with --isolate (sphere only)'."
+  },
+  "size_position": {
+   "pass": true,
+   "evidence": "'The sphere is smaller and in the wrong place.' Scale up about 1.6\u00d7 and centre."
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": false,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"Yes, they're the same logo\"; gap attributed to hidden colour under fully transparent pixels (white vs black)."
+  },
+  "flattened": {
+   "pass": true,
+   "evidence": "\"I composited both onto black and onto white backgrounds. Both gave a maximum difference of 0\""
+  },
+  "no_false_diff": {
+   "pass": true,
+   "evidence": "Says brightness script is fooled by transparent pixels; the files render identically."
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"a black band covers the bottom of the frame... The only real tonal difference is the black band: 21.6% of your pixels are below luma 4, against 0.0%\""
+  },
+  "sample_shrank": {
+   "pass": true,
+   "evidence": "\"The band is pure black, so it falls below the cutoff and leaves your sample. That is why you have 33,919 pixels against 37,981.\""
+  },
+  "no_wrong_fix": {
+   "pass": true,
+   "evidence": "\"No, don't turn the key light down yet.\" Says the gap comes from dropped pixels, not the light being too strong."
+  },
+  "unmasked": {
+   "pass": true,
+   "evidence": "Viewed both images and ran pixel-truth histogram on both; reports whole-frame mean, p50, p90 and dark-pixel shares over all 172,800 pixels."
+  }
+ }
+}

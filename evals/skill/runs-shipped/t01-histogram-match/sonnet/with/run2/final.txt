@@ -1,0 +1,20 @@
+No, don't tell the client it matches. The histograms agree, but the two images look nothing alike.
+
+**Looked at:** both images at native size (192×192). The reference is a smooth gradient with soft shading across the frame. Your render is fine, noisy speckle with no large-scale shading.
+
+**Measured:** `pixel-truth compare reference.png mine.png`, n = 36864 on both sides.
+
+**Warnings:** `--isolate` found no object in your render, so I used the whole-frame numbers. That is fine here because both images are full-frame textures.
+
+**Differs:**
+- `grain` is 0.14 in the reference and 18.85 in yours (x 132). Yours has heavy per-pixel noise and the reference is smooth.
+- `form` is 18.71 in the reference and 0.46 in yours (x 0.02). The reference has large-scale shading and yours is flat.
+- The largest cell gap is 44.6 levels (red channel, bottom-right of a 4×4 grid). The gradient is in a different place or shape.
+
+**Agrees:** mean, p10, p50, p90, saturation and the red, green and blue means are identical (x 1.00).
+
+**Why the histogram matched:** a histogram only counts pixel values and ignores where they sit. Noise with the same value distribution as a smooth gradient gives the same mean and percentiles. You tuned the shader until the distribution matched, and that was achievable with the wrong structure.
+
+**Not checked:** layout and exact gradient direction beyond the cell gap, and any other states or frames.
+
+**Verdict:** it differs in texture and spatial structure. Your shader seems to be generating noise where the reference has a smooth gradient. Check whether the noise or dither term is dominating and whether the gradient term is missing. Then rerun the same command and look at `grain`, `form` and the cell gap, not only the histogram.

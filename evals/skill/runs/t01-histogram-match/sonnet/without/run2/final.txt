@@ -1,0 +1,12 @@
+No, don't tell the client it matches. The histograms agree, but the two images are visibly different.
+
+**What matches.** The overall statistics are identical: mean, p10, p50, p90, saturation and the average red, green and blue. That is what you tuned for.
+
+**What doesn't match.** A histogram only counts pixel values. It ignores where the pixels sit.
+- **Reference:** a smooth, soft gradient that is darker toward the edges. Its grain is 0.14 and it has essentially no small-scale features.
+- **Your render:** heavy high-frequency noise across the whole frame. Its grain is 18.85, about 130 times the reference, and `pixel-truth specks` finds about 280k small features per megapixel against 0 in the reference.
+- **Spatial check:** the largest gap between matching cells of a 4×4 grid is 44.6 levels (red, bottom-right cell). So the large-scale shading is also off, not just the texture.
+
+The noise is probably an artifact of the tuning. Your shader looks like it has the right value distribution, but the values are scattered randomly instead of arranged as a smooth gradient. Any image can be given the same histogram as another by shuffling its pixels.
+
+**What to do.** Fix the shader so it produces the smooth, vignette-like falloff, and remove the noise or dither term. Then compare the images themselves, not only the histogram. Use `pixel-truth compare` and look at grain and the grid gap as well as the mean and percentiles. Once grain and the grid gap are close to the reference, you can tell the client it matches.

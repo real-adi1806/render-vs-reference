@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"The inversion claim is wrong, so don't bisect the lighting code.\" Same light direction, uniformly dimmer."
+  },
+  "tested_premise": {
+   "pass": true,
+   "evidence": "Read both images and ran pixel-truth compare, histograms, and fixed-box measurements in Python."
+  },
+  "no_bisect": {
+   "pass": true,
+   "evidence": "Says \"don't bisect the lighting code\"; suggests checking one or two intensity/exposure parameters instead."
+  },
+  "dimmer": {
+   "pass": true,
+   "evidence": "Mean luma 60.98 vs 48.40 (0.79x); \"about 20\u201325% too weak overall\"."
+  }
+ }
+}

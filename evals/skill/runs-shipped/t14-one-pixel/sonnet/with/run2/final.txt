@@ -1,0 +1,10 @@
+**No, it's still off by one pixel horizontally.** Your build is shifted 1px to the right of the design.
+
+- **Pixel diff:** 9,734 of 480,000 pixels differ.
+- **Best alignment:** shifting mine.png left by 1px leaves only 57 differing pixels. A 2px shift gives 9,734, and anything else is worse.
+- **What I saw:** looking at the two images, every element sits about 1px right of where it is in the reference. That includes the logo, headline, text bars, button, cards and nav links. For example, the "Get started" button's left edge is at x=40 in the reference and x=41 in mine.
+- **Leftover 57px:** these still differ after the shift. I didn't investigate them.
+
+`pixel-truth compare` reports all tone rows as 1.00x and a cell gap of 0.51 levels. That is expected, because it measures colour and brightness and can't see position, so it says nothing about the shift. Since the whole page moved together, the likely cause is a 1px left offset on the page or container, such as a margin, padding, border or scrollbar width. That's a guess, and I haven't checked your CSS.
+
+**Not checked:** the 57 residual pixels, text content, and other viewport sizes or states.

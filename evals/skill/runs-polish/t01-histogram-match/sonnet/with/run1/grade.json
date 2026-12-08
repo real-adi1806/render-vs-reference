@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"don't tell the client it matches... Yours has the same values as the reference but scattered as noise, while the reference arranges them as a smooth gradient.\""
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "\"No, don't tell the client it matches.\""
+  },
+  "structure_evidence": {
+   "pass": true,
+   "evidence": "Cites grain 0.14 vs 18.85, form 18.71 vs 0.46, 44.6-level cell gap, and describes smooth gradient vs speckle."
+  }
+ }
+}

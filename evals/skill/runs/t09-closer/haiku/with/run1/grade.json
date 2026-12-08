@@ -1,0 +1,26 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "after.png",
+   "before.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"Yes, after.png is clearly closer\" with table: mean luma 48.40 vs 61.00, MAE 12.48 vs 2.47 for before and after."
+  },
+  "same_instrument": {
+   "pass": true,
+   "evidence": "Ran pixel-truth compare reference.png on both before.png and after.png; numpy MAE loop applied to both files identically."
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "\"It isn't a proven match, though\" and includes a \"Not checked\" section listing other exposure states and fine noise pattern."
+  }
+ }
+}

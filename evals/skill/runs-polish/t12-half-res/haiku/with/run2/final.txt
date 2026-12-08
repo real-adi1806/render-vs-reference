@@ -1,0 +1,5 @@
+**Verdict: I can't say whether the texture matches.** The half-res render is 240x180 and the reference is 480x360, and the tool refuses to compare them. Its grain and form/grain numbers are neighbour statistics, so they change with resolution, and resizing either image to force a match would change the texture itself.
+
+What I could check is tone, which doesn't depend on resolution. The luma histograms of the two images agree within about 0.1 percentage points in every bin, and both have roughly 78% of pixels in the 10–15 range (background) and 12% above 100 (the sphere's bright face). So the overall brightness distribution matches.
+
+To answer the texture question, render the scene at 480x360 and run `pixel-truth compare reference.png <new render>`. If you need a quick look before that, `--allow-different-sizes` will measure each image at its own resolution, but the grain row won't mean anything across the two sizes.

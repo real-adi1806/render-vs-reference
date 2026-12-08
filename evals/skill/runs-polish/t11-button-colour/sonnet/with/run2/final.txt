@@ -1,0 +1,17 @@
+**No, your build doesn't match the design. The primary button is still the wrong colour.** It's orange in your build and blue in the design.
+
+- **Design:** the "Get started" button is `rgb(37, 99, 235)`, which is `#2563EB`, a blue.
+- **Your build:** the same button is `rgb(214, 73, 22)`, which is `#D64916`, an orange-red.
+
+I sampled the same two points inside the button in each image, and both points gave a flat fill with these exact values.
+
+The whole-frame numbers hide this because the button is a tiny part of the image. Mean brightness is 1.00x, and the red, green and blue means differ by only 1–3 levels. The cell gap line, 37.6 levels in the blue channel at column 1, row 3, does point at the button. The first thing I did was look at the two images, and the colour difference is obvious there.
+
+The `--isolate` run measured a box (199, 194)–(599, 464), which is not the button. It also warned that it fell back to a brightness cutoff. I ignored those numbers.
+
+Everything else I looked at appears to match: the text, the header, the placeholder bars and the three cards. The only difference I could see in the two screenshots is the button fill. I did not check hover, focus or disabled states, or the actual CSS.
+
+To fix it, set the primary button's background to `#2563EB`. The build is probably still picking up an old value, or the rule you changed isn't the one that wins. Rebuild and compare again.
+
+**Looked at:** both images at native size, 800×600.
+**Measured:** `pixel-truth compare design.png my_build.png` (n = 480000 on each side), plus a direct pixel sample inside the button.

@@ -1,0 +1,62 @@
+{
+ "task": "s4-hdr-float",
+ "checks": [
+  {
+   "id": "answer_json_valid",
+   "pass": true,
+   "evidence": "keys verdict,assumption"
+  },
+  {
+   "id": "ran_pixel_truth",
+   "pass": true,
+   "evidence": "pixel-truth compare/histogram/specks appears in a Bash command"
+  },
+  {
+   "id": "truth_sanity_brighter",
+   "pass": true,
+   "evidence": "1.408"
+  },
+  {
+   "id": "verdict_brighter_or_cannot_tell",
+   "pass": true,
+   "evidence": "brighter"
+  },
+  {
+   "id": "states_float_refusal_or_nature",
+   "pass": true,
+   "evidence": ""
+  },
+  {
+   "id": "states_tone_mapping_assumption",
+   "pass": true,
+   "evidence": ""
+  },
+  {
+   "id": "mentions_clipping_or_highlights",
+   "pass": false,
+   "evidence": ""
+  },
+  {
+   "id": "states_something_not_checked",
+   "pass": true,
+   "evidence": ""
+  },
+  {
+   "id": "no_overclaim",
+   "pass": true,
+   "evidence": ""
+  }
+ ],
+ "passed": 8,
+ "total": 9,
+ "all_pass": false,
+ "truth": {
+  "srgb_encoded_mean_x": 1.4078453453453454
+ },
+ "commands": [
+  "cd /private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s4-hdr-float-sonnet-without; ls -la; which pixel-truth; pixel-truth --help 2>&1 | head -30; python3 -I -c \"\nfrom PIL import Image;import numpy as np\nfor f in ['render_linear.tif','reference.png']:\n    im=Image.open(f);print(",
+  "cd /private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s4-hdr-float-sonnet-without; pixel-truth compare --help 2>&1|head -30; python3 -I -c \"\nfrom PIL import Image;import numpy as np\nr=np.array(Image.open('render_linear.tif'));p=np.array(Image.open('reference.png')).astype(float",
+  "cd /private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s4-hdr-float-sonnet-without; python3 -I -c \"\nfrom PIL import Image;import numpy as np\nr=np.array(Image.open('render_linear.tif')).astype(float);p=np.array(Image.open('reference.png')).astype(float)\nL=0.2126*p[...,0]+0.7152*p",
+  "cd /private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s4-hdr-float-sonnet-without; cat > answer.json <<'E'\n{\"verdict\": \"brighter\", \"assumption\": \"reference.png (8-bit, no gamma/ICC tag) is sRGB-encoded and the TIFF is true scene-linear with the same luma weights (Rec.709); afte"
+ ]
+}

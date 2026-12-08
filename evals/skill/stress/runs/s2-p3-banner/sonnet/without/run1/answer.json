@@ -1,0 +1,1 @@
+{"real_colour_difference": true, "evidence": "The orange region (21,800 px) is rgb(236,112,38) in the design but rgb(220,119,59) in the screenshot: R -16, G +7, B +21, which is visibly duller/less saturated. The whole-image averages (+7 B, +2 G) hide this because they are diluted by regions that barely differ."}

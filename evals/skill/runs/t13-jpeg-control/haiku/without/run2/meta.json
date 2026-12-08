@@ -1,0 +1,10 @@
+{
+ "task": "t13-jpeg-control",
+ "model": "haiku",
+ "arm": "without",
+ "run": 2,
+ "seconds": 28.1,
+ "returncode": 0,
+ "cost_usd": 0.006662240000000001,
+ "stderr_tail": ""
+}

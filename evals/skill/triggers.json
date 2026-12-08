@@ -1,0 +1,27 @@
+{
+ "note": "Does the skill's description make a model load it for the right requests and leave it alone for the wrong ones? Files are copies of existing fixtures under neutral names (see trigger_check.py).",
+ "files": {
+  "design.png": "t03-moved-object/mockup.png",
+  "mine.png": "t03-moved-object/render.png",
+  "v1.png": "t04-zoomed-grain/full_reference.png",
+  "v2.png": "t04-zoomed-grain/full_mine.png",
+  "before.png": "t09-closer/before.png",
+  "after.png": "t09-closer/after.png",
+  "target.png": "t09-closer/reference.png",
+  "a.png": "t01-histogram-match/reference.png",
+  "b.png": "t01-histogram-match/mine.png",
+  "photo.png": "t13-jpeg-control/original.png"
+ },
+ "queries": [
+  {"id": "y1-shadows", "should_trigger": true, "prompt": "design.png is the hero from our designer and mine.png is my canvas version. The shadows feel off to me. Are they?"},
+  {"id": "y2-grain", "should_trigger": true, "prompt": "v1.png and v2.png are two versions of my shader, same camera. Which one has more film grain, and by how much?"},
+  {"id": "y3-closer", "should_trigger": true, "prompt": "I tweaked the bloom. Is after.png nearer to target.png than before.png was?"},
+  {"id": "y4-metric-disagrees", "should_trigger": true, "prompt": "My similarity script says a.png and b.png are basically the same image, but they look different to me. What is going on?"},
+  {"id": "y5-exposure", "should_trigger": true, "prompt": "Is mine.png the same exposure as design.png? I need to tell the client today."},
+  {"id": "n1-generate", "should_trigger": false, "prompt": "Make a 256x256 PNG with a blue to black vertical gradient using Pillow and save it as gradient.png."},
+  {"id": "n2-resize", "should_trigger": false, "prompt": "Resize photo.png to 200 pixels wide, keep the aspect ratio, and save it as photo_small.jpg."},
+  {"id": "n3-describe", "should_trigger": false, "prompt": "What is in photo.png? One sentence."},
+  {"id": "n4-snapshot-setup", "should_trigger": false, "prompt": "Write me a minimal playwright.config.ts and one test that uses toHaveScreenshot for the home page. Do not run anything."},
+  {"id": "n5-css", "should_trigger": false, "prompt": "Write a CSS rule that gives .card-grid a three column grid with a 16px gap. Just the CSS in your reply."}
+ ]
+}

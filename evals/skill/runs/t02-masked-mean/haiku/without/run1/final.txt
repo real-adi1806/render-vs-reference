@@ -1,0 +1,14 @@
+**Don't turn the key light down yet.** The 9% figure probably comes from the measurement, not the lighting.
+
+- **The masks don't cover the same pixels.** Your luma>14 mask keeps 37,981 pixels from the reference and 33,919 from yours. Mine has about 21.6% of all pixels below luma 4, versus 0% in the reference (`pixel-truth histogram`). Those dark pixels get dropped from your average, which pushes your mean up. The mean over a different set of pixels isn't a brightness comparison.
+- **Your image has a black band the reference doesn't.** Mine has a flat black floor across the bottom third, with the sphere's base sitting on it. The reference is a sphere on the dark background with no floor. That's a scene difference, not a key-light difference.
+- **The whole-frame numbers say the opposite.** `pixel-truth compare` gives a mean of 33.31 for the reference and 30.58 for yours, so your frame is darker, not brighter.
+- **The isolate check failed.** `pixel-truth compare --isolate` measured boxes of 112×112 px on the reference and 240×132 px on yours, and warned that the sample sizes differ by more than 25%. The floor and contact shadow probably inflated your box, so its object-only numbers aren't usable.
+
+Suggested next steps:
+
+1. Find out where the floor and contact shadow come from in your scene, and remove them or match the reference.
+2. Measure both images over the same sphere disk, using fixed coordinates or a geometric circle, not a luma threshold. The reference sphere looks centred around (240, 180) with a radius of about 110 px; check that yours is in the same place and size.
+3. Compare the mean over that shared disk. Only lower the key light if the sphere itself is still brighter after that.
+
+I haven't changed any files. I can run the disk-masked comparison next if you give me the sphere's centre and radius in your render, or I can estimate them from the images.

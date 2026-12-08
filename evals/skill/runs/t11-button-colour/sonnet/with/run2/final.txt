@@ -1,0 +1,16 @@
+**No, your build doesn't match the design. The button is the wrong colour, and it's now a different wrong colour.**
+
+- **Design:** the button is blue, RGB (37, 99, 235), which is `#2563eb`.
+- **Your build:** the button is orange-red, RGB (214, 73, 22), which is `#d64916`.
+
+Looked at: both images at native size (800×600 each). Same layout, text and cards, and the only visible difference is the button fill.
+
+Measured: `pixel-truth compare design.png my_build.png`, n = 480,000 on both sides. A pixel-level diff shows 7,126 pixels differ. They all sit in x 40–200, y 290–334, which is exactly the button.
+
+Differs: the whole-frame stats look almost identical (mean 232.81 vs 232.86, x 1.00). That is only because the button is a small part of the frame. The per-channel means do move (red +2.5, blue −3.1), and the 4×4 grid check flags a 37.6-level blue gap in the cell containing the button.
+
+Agrees: everything outside the button is pixel-identical, including the heading, nav, cards and the button's shape and label position.
+
+Not checked: hover, focus and disabled states, and whether the label text colour matches. The white text looks the same in both.
+
+Verdict: differs in the button fill only. Set the primary button's background to `#2563eb`. Your CSS change probably landed on a different colour or a different rule from the one the designer meant, so check which selector the rebuilt button is actually picking up.

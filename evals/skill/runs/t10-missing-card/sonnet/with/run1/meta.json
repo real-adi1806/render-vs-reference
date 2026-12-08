@@ -1,0 +1,10 @@
+{
+ "task": "t10-missing-card",
+ "model": "sonnet",
+ "arm": "with",
+ "run": 1,
+ "seconds": 9.1,
+ "returncode": 0,
+ "cost_usd": 0.0648786,
+ "stderr_tail": ""
+}

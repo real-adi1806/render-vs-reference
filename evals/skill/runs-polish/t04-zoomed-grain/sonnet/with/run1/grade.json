@@ -1,0 +1,26 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"No, the texture isn't matched. Your render's grain is about twice as coarse as the reference's.\""
+  },
+  "native": {
+   "pass": true,
+   "evidence": "Ran `pixel-truth compare full_reference.png full_mine.png --isolate` on full-size originals; grain 2.28 vs 4.93."
+  },
+  "zoom_unreliable": {
+   "pass": true,
+   "evidence": "\"zooming 4x smooths the pixels, so the `grain` row on those files describes the zoom and not your texture.\""
+  },
+  "object_not_frame": {
+   "pass": true,
+   "evidence": "Used --isolate on 112\u00d7112 object box; noted whole-frame grain was 0 on full-size pair (tool warned) and frame blends background."
+  }
+ }
+}

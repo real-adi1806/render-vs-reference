@@ -1,0 +1,11 @@
+**No, don't raise the exposure.** The brightness gap is not about exposure. The sphere in your render is smaller and in a different place, and the whole-frame mean mostly reflects that.
+
+- **The sphere's brightness already matches.** Inside the sphere, the mean is 130.2 in the mockup and 132.0 in yours (x 1.01). The background is identical (p10 and p50 are both 12.0).
+- **The sphere is smaller and offset.** The mockup sphere is about 112 px across, centred near (239, 179). Yours is about 70 px across, centred near (329, 229). Its area is 0.39 of the mockup's (4,900 vs 12,544 pixels), which accounts for the 33 → 21 mean drop.
+- **Raising exposure by 60% would overshoot.** The background would go from 12 to about 19, and the sphere from 132 to about 211. The whole-frame mean would reach roughly 33, but for the wrong reason.
+
+The `--isolate` run warned that the two sample sizes differ by more than 25%, so the sphere-level tone numbers are not fully trustworthy. Still, the mockup and render look equally bright inside the sphere when you view them side by side.
+
+The fix is to scale the sphere up about 1.6x (112/70) and move its centre from about (329, 229) to (239, 179). Then re-run `pixel-truth compare mockup.png render.png --isolate`. Both boxes should be about 112 px, and the sample sizes should match. I haven't changed any files. Do you want me to look for the code that sets the sphere's size and position?
+
+I used pixel-truth 0.3.0 and looked at both images at native size (480×360).

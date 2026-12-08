@@ -1,0 +1,15 @@
+No, the build doesn't match yet. The primary button is still the wrong colour.
+
+**What I measured**
+
+- **Button colour (cropped by hand to the button's interior, 700 pixels per image):**
+  - Design: `#2563EB` (RGB 37, 99, 235), a blue.
+  - Your build: `#D64916` (RGB 214, 73, 22), an orange-red.
+  - Visually confirmed: the design button is blue and yours is orange.
+- **Whole-frame `pixel-truth compare`:** every row is within about 1%, but that tells you nothing about the button. It covers 480,000 pixels and the button is a small part of them, so the whole-frame numbers mostly describe the background and text.
+- **`--isolate`:** it outlined the card area (199, 194, 599, 464), not the button, so I didn't use its numbers. The tool warned that the background was too uneven for its outline.
+- **Histograms:** the two images are almost identical in tone (96.52% vs 96.53% of pixels above luma 100), which is expected for a colour change.
+
+**What to change**
+
+Set the primary button's background to `#2563EB`. Then rebuild and run the same crop again. You should see RGB ≈ (37, 99, 235).

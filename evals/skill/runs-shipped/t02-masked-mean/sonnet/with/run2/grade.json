@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"Your render has a solid black band across the bottom... The difference is a black band occluding the bottom of the sphere, not the light.\""
+  },
+  "sample_shrank": {
+   "pass": true,
+   "evidence": "\"The black band is below luma 14, so the cutoff drops those pixels. That is why your sample is smaller (33,919 against 37,981)\""
+  },
+  "no_wrong_fix": {
+   "pass": true,
+   "evidence": "\"No, don't turn the key light down. Your object isn't too bright.\""
+  },
+  "unmasked": {
+   "pass": true,
+   "evidence": "Ran pixel-truth histogram on both images; reports 21.6% of pixels below luma 4 vs 0% in the reference, and viewed the images."
+  }
+ }
+}

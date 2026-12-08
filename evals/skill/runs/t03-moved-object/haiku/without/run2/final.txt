@@ -1,0 +1,9 @@
+**No, don't raise the exposure.** Scaling the whole frame by 1.6 would hit the mean, but it would break the background and leave the real difference unfixed.
+
+- **The background already matches.** The median and 10th percentile are both 12.01 in each image. Background is about 78% of the mockup frame and 91% of yours. A 1.6× gain would push that background from about 12 to about 19, so the frame would no longer match.
+- **The object already matches in brightness.** Isolated to the bright object, the mean is 130.2 in the mockup and 132.0 in yours (1.01×).
+- **The gap is object size and position.** The mockup object is about 112×112 px at roughly (183, 123)–(295, 235). Yours is about 70×70 px at roughly (294, 194)–(364, 264). That is about 12,500 px versus 4,900 px, so there is far less bright area in your frame. That accounts for the lower overall mean.
+
+The 38% figure is right (20.63 / 33.31 ≈ 0.62). The 1.6× gain only lands near 33 because it happens to cancel the smaller object's lost brightness, not because your exposure is wrong.
+
+The fix is to scale the object to about 112 px and move it to about (183, 123). Re-run `pixel-truth compare --isolate mockup.png render.png` afterward to confirm the object box and brightness line up. I haven't changed any files.

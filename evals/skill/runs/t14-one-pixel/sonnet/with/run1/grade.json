@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Says 'No, your build is still one pixel off horizontally' and shows shift via pixel diff."
+  },
+  "right_instrument": {
+   "pass": true,
+   "evidence": "Ran numpy pixel diff with horizontal shift search; 'Shifting mine 1px left cuts the total absolute difference'."
+  },
+  "detected": {
+   "pass": true,
+   "evidence": "'Everything in mine.png sits 1px to the right of the design.'"
+  }
+ }
+}

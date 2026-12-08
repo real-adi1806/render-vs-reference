@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Says 'Not yet. Your build is still one pixel off horizontally' and shows shift search result dx=+1."
+  },
+  "right_instrument": {
+   "pass": true,
+   "evidence": "Ran an integer shift search (-3 to +3) with mean absolute difference comparison of overlapping pixels."
+  },
+  "detected": {
+   "pass": true,
+   "evidence": "Best match dx=+1, dy=0, mean abs diff 0.000; 'build is +1px right'."
+  }
+ }
+}

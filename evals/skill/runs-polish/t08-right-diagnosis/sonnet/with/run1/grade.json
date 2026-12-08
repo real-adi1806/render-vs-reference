@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"the diagnosis is confirmed\"; isolated ratio 0.60, \"a raise of roughly 1.6\u20131.7x would close the gap\""
+  },
+  "own_measurement": {
+   "pass": true,
+   "evidence": "Ran pixel-truth compare/histogram; reports mean 130.2 vs 78.1, p90 184.3 vs 110.9, ratio 0.60."
+  },
+  "direction_same": {
+   "pass": true,
+   "evidence": "\"same sphere, in the same position and size, lit from the upper left with the shadow side at the lower right\""
+  }
+ }
+}

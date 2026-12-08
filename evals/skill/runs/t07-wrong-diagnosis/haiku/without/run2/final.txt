@@ -1,0 +1,15 @@
+**The "inverted shading" diagnosis is wrong. Don't bisect the lighting signs.** Both renders put the key light in the same place. What differs is overall intensity and highlight range.
+
+**Direction is the same in both images:**
+- The brightest point on the sphere sits at about (94, 40) in mine and (94, 41) in the reference, so the highlight is upper-left in both.
+- Both cast shadows fall to the lower-left of the sphere, and the cube's lit faces match.
+- `pixel-truth compare --isolate` reports matching sphere locations on both sides, but its measured boxes differ in shape (96×102 vs 94×82 px), so treat its per-field numbers with caution.
+
+**What the numbers do show:**
+- Mine is darker overall. Mean is 48.4 vs 61.0 (0.79x), p90 is 141 vs 178 (0.79x), and `dark_share` is 68% vs 32%.
+- The reference has highlights above luma 192 (about 8% of pixels, and 12% in 128–192). Mine has none above 192 and 17% in 128–192. So mine is missing the bright end: the highlight is compressed, not mirrored.
+- The 4×4 grid gap is largest in red, column 2, row 2, which fits a brightness difference rather than a directional one.
+
+**What I'd check instead:** the key light intensity or colour, the exposure or tone-mapping curve (the highlight ceiling is the clearest clue), and the ambient or fill level. Those would explain a uniform 0.79x drop with a clipped highlight, which a sign error would not produce.
+
+The agent's claim about the lit side being lower-right in `mine.png` doesn't match the image: I looked at it, and the lit side is upper-left. I didn't change any files.

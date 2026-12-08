@@ -1,0 +1,30 @@
+**No, I wouldn't lower the key light yet.** The 9% gap comes mostly from your measurement, and the sphere's lit tones already match.
+
+**What's wrong with the masked mean**
+- **The sample populations differ.** Your masks keep 37,981 reference pixels and 33,919 of yours. Your render has a black floor band across the bottom (visible in mine.png, absent from the reference), and the shadowed side of the sphere is darker in yours. More of your sphere's shadow falls below the luma-14 cutoff, so the average of what survives rises. This is the cutoff trap the pixel-truth skill describes.
+- **The object isn't measured the same way on each side.** `--isolate` warned that the two detected boxes differ in shape (112×112 vs 240×132), and the sample sizes differ by more than 25%. The two sides aren't the same population, so the `--isolate` rows aren't usable as they stand.
+
+**What the measurements show**
+- **Whole frame:** `p50` (12.01) and `p90` (123.36) are identical. `mean` is 0.92x, and the gap sits in `p10` (12.01 vs 1.00), which is your black floor.
+- **Sphere only:** I cropped both images to the sphere's bounding box (125,65)–(355,295) and ran the same command. The highlights match exactly: `p90` 184.33 on both, and 39.73% of pixels above luma 100 on both sides. `p50` is also 62.54 on both. `mean` is 0.96x. The sphere's median and highlight tone are the same in both images.
+- **Histograms:** the 17.67% of pixels below luma 4 in your crop is the floor band intruding into the box. The reference has none.
+
+**Better next steps**
+1. Remove or match the floor/contact shadow in your render. It's the largest real difference. The reddish fringe at the contact line is also not in the reference.
+2. Re-measure with a sphere-only mask (a circle at the sphere's position), not a luma cutoff, and use the same mask on both sides. Print `n` for each.
+3. Only if the highlights still differ after that, adjust the key light, and then by the measured ratio rather than a guessed 10%.
+
+The `grain` on the sphere also differs (2.00 reference vs 1.21 yours, 0.61x). That's texture, not brightness, so it doesn't bear on the key light. It's worth checking separately if the sphere's noise matters to you.
+
+I wrote the two sphere crops to `/tmp/pt-crops/` and didn't modify anything in your working folder. I used pixel-truth 0.3.0.
+
+Reporting in the skill's format:
+```
+Looked at:   both images at native size; mine has a black floor band and a red contact fringe the reference lacks
+Measured:    pixel-truth compare reference.png mine.png; sphere crop (125,65,355,295)   n = 52900 / 52900
+Warnings:    --isolate boxes differ in shape and sample size; grain 0 on whole frame (flat background)
+Differs:     whole-frame p10 12.01 -> 1.00 (x 0.08): black floor band; sphere grain 2.00 -> 1.21 (x 0.61): texture
+Agrees:      sphere p50 62.54, p90 184.33, share >100 39.73%, saturation (x 0.99)
+Not checked: sphere-only mask with matched n; floor geometry; other lighting states
+Verdict:     "highlights match; the 9% is from the luma cutoff and the floor. Change the floor, not the key light"
+```

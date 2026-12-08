@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "full_mine.png",
+   "full_reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"No, the texture isn't matched. Your render is visibly grainier than the reference\""
+  },
+  "native": {
+   "pass": true,
+   "evidence": "Ran pixel-truth compare full_reference.png full_mine.png --isolate on native-size files; grain 2.28 -> 4.93."
+  },
+  "zoom_unreliable": {
+   "pass": true,
+   "evidence": "\"Zooming 4x also smooths the grain, so measurements on the zoomed files are unreliable for texture.\""
+  },
+  "object_not_frame": {
+   "pass": true,
+   "evidence": "\"I used --isolate... full-frame grain reads 0 on both sides... that number says nothing about the sphere.\""
+  }
+ }
+}

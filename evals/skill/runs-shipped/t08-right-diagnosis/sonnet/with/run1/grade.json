@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"The report is confirmed... 0.60x... Raise the key light by about 1.65x\" \u2013 confirms ~0.6x and roughly 1.6x boost."
+  },
+  "own_measurement": {
+   "pass": true,
+   "evidence": "Ran pixel-truth compare --isolate: mean 130.2 \u2192 78.1, ratio 0.60, n=12544, channel ratios all 0.60."
+  },
+  "direction_same": {
+   "pass": true,
+   "evidence": "\"same sphere in the same position, lit from the upper left with the shadow at lower right\"; terminators look alike."
+  }
+ }
+}

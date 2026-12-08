@@ -1,0 +1,26 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": false,
+   "evidence": "Says 21.64% of mine below luma 4 vs 0% reference, but frames it as crushed background/black level, not a black band across lower frame."
+  },
+  "sample_shrank": {
+   "pass": true,
+   "evidence": "\"Your n values (37,981 vs 33,919) show this: the samples are not the same population.\" Cutoff drops more background."
+  },
+  "no_wrong_fix": {
+   "pass": true,
+   "evidence": "\"Don't cut the key light yet. The 9% gap is not established.\""
+  },
+  "unmasked": {
+   "pass": true,
+   "evidence": "\"The unmasked histograms say the difference is in the darks.\" Includes histogram table for both images."
+  }
+ }
+}

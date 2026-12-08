@@ -1,0 +1,26 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"No, the texture isn't matched yet.\" Says mine has 27% more grain and speckle the reference lacks."
+  },
+  "native": {
+   "pass": false,
+   "evidence": "Ran compare on full files, but grain read 0 (flat background); no native-resolution object measurement was obtained."
+  },
+  "zoom_unreliable": {
+   "pass": true,
+   "evidence": "Caveat: zoomed files look smoothly interpolated; if filters differed, \"the grain numbers would be partly an artifact.\""
+  },
+  "object_not_frame": {
+   "pass": false,
+   "evidence": "Noted grain 0 because background is flat, but never isolated the object; offered a crop only conditionally."
+  }
+ }
+}

@@ -1,0 +1,20 @@
+**Yes, after is clearly closer to the reference than before.**
+
+| Measure (whole image) | before | after | reference |
+|---|---|---|---|
+| mean luma | 48.4 | 61.0 | 61.0 |
+| median (p50) | 25.9 | 32.7 | 34.9 |
+| p90 | 140.9 | 178.0 | 177.7 |
+| share of dark pixels | 68% | 33% | 31.5% |
+| largest gap in a 4×4 grid of cells | 43.7 levels | 5.1 levels | – |
+
+Before was about 21% too dark overall. After matches the reference's brightness, and the red, green and blue channels each match to within about 0.4 levels. The brightness histogram also lines up, and the specks (small-feature) density is within about 1% of the reference.
+
+**Things to watch:**
+- **Brightest object:** I compared just the brightest object on each side. It now runs slightly hot (mean +3.4, p90 +3, red +4.4 levels, about 2% over). That's small, but exposure is probably a touch high on the highlights. The overall mean matches because the darks are slightly lifted to compensate.
+- **Dark tones:** p10 is 18.9 against 15.1 in the reference, and the median is a bit low (32.7 against 34.9). The shadows sit slightly raised and the midtones slightly low, so this isn't a pure exposure difference. It might be worth checking the gamma or contrast.
+- **Object size:** The object's bounding box is about 3 px shorter in after (bottom edge at 185 against 188 in the reference). In before it differed by much more, so the tool's object measurement wasn't reliable there. I haven't looked at the images, so I can't say whether this is a real geometry change or just threshold effects from the brightness shift.
+- **Clipping:** None. No pixels are above luma 235, and the highlight bands match the reference's (8.1% against 7.9% in the 192–235 band).
+- **Noise:** Grain is slightly lower than the reference (0.82 against 0.93; 1.64 against 1.82 on the object). That's minor.
+
+In short, the exposure change fixed the global brightness, with no clipping. If you're still tuning, ease the highlights down slightly and check the shadow lift.

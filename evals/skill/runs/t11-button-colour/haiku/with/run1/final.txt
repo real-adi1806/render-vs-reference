@@ -1,0 +1,12 @@
+**No, the build doesn't match yet.** The primary button is still the wrong colour.
+
+- **Design:** `#2563EB` (blue)
+- **Your build:** `#D64916` (orange-red)
+
+I looked at both images at native size and they agree everywhere else. The pixel diff between the two files is confined to the button's bounding box (x 40–200, y 290–334). Button size, position and corner radius are the same, and so is the label text.
+
+The whole-frame `pixel-truth compare` output looks like a match (mean 232.81 vs 232.86, every field near 1.00). That is misleading: the page background covers most of the frame, so the button barely moves those numbers. I measured the button directly by taking the fill colour from the same 161×45 region in each image. Both have 6,701 fill pixels, so the sample sizes agree.
+
+The fix is to set the primary button's background to `#2563EB`. I haven't changed anything, since I don't have your CSS file. Once you've rebuilt, re-run the same region check on the new `my_build.png`.
+
+Not checked: hover, focus and disabled states, the text colour on the button, and anything in the other frames of the design. These images show only the default state.

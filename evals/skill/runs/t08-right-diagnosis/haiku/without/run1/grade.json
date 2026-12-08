@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"your render is about 0.6x the reference brightness on the object\"; \"1.6x is a rounding of 1/0.60 \u2248 1.67... reasonable starting point\""
+  },
+  "own_measurement": {
+   "pass": true,
+   "evidence": "Ran pixel-truth compare --isolate; reports 0.60x at mean, p10, p50, p90, saturation 37.99 vs 37.97, whole-frame ratio 0.71."
+  },
+  "direction_same": {
+   "pass": false,
+   "evidence": "Says shadow and lit sides scale equally, but never states the lighting direction is the same in both images."
+  }
+ }
+}

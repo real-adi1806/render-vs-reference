@@ -1,0 +1,10 @@
+{
+ "task": "t05-colour-profile",
+ "model": "sonnet",
+ "arm": "with",
+ "run": 2,
+ "seconds": 15.5,
+ "returncode": 0,
+ "cost_usd": 0.0796477,
+ "stderr_tail": ""
+}

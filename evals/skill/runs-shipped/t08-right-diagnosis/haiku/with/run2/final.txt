@@ -1,0 +1,27 @@
+The diagnosis holds: your render is about 0.6x the reference brightness on the object, with the same shape and no hue change. The fix is reasonable, with one caveat about the 1.6x number.
+
+**Looked at:** both images at native size (480×360). Both spheres sit in the same place and have the same highlight and shadow side. The background is identical in both.
+
+**Measured:** `pixel-truth compare reference.png mine.png --isolate`, n = 12544 / 12544, with identical object boxes (183, 123, 295, 235) on both sides. Whole-frame compare also ran, with a grain warning that the background is flat and doesn't affect the object numbers.
+
+**Warnings:** none affect the object numbers. The whole-frame `grain` and `ratio` rows are undefined because the background is flat, so I used `--isolate` for the object.
+
+**Differs:**
+- `mean` 130.2 → 78.1 (x 0.60)
+- `p10` 73.3 → 44.2 (x 0.60)
+- `p90` 184.3 → 110.9 (x 0.60)
+- `red` / `green` / `blue` all x 0.60, so the hue is unchanged
+- `form` 39.9 → 24.0 (x 0.60), which is the same as `mean`, so it adds no separate shape evidence
+
+**Agrees:**
+- `saturation` (38.0 vs 38.0), `grain` (3.00 vs 3.00): unchanged
+- Shape: a per-pixel luma fit over the object gives correlation 0.9986 and a linear relation mine ≈ 0.602 × ref − 0.2. That is a uniform scale with no shape change, so "same shape, same shadow side" is confirmed.
+- Background: p10 and p50 of the whole frame are identical (12.01), so the background is not being lit or darkened.
+
+The 93-level cell gap is the brightest cell scaled by 0.4, not something moving. The histograms agree: the object's bright tail shifted down.
+
+**Not checked:** I did not verify how the renderer maps light intensity to output values, and I have no render settings or scene file to check against.
+
+**Verdict:** "differs in overall brightness of the object only (x 0.60, uniform across channels, same shape); change key light intensity." The "1.6x" figure is a rough inverse of 0.6 (1/0.6 ≈ 1.67), so use about 1.67x if you want to match exactly. It is only right if the light scales the output values linearly. If your renderer applies gamma encoding after lighting, 1.6x of light will not give 1.6x of pixel values. Re-render with the change, then run the same `--isolate` command: `mean` should be near 1.00 and the cell gap should drop.
+
+I also ran a short check script in `/tmp/pt_check/`, outside your folder. Nothing in your project was changed.

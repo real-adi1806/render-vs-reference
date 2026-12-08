@@ -1,0 +1,26 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "States 21.6% of image is below luma 4 in mine, reference has none; 'pure-black region in your render' is the real problem."
+  },
+  "sample_shrank": {
+   "pass": true,
+   "evidence": "Says mask covers different pixels; dropping dim pixels raises your average; recommends same pixel set instead of per-image threshold."
+  },
+  "no_wrong_fix": {
+   "pass": true,
+   "evidence": "\"Don't turn the key light down.\" and says it would make bright region about 10% too dark."
+  },
+  "unmasked": {
+   "pass": true,
+   "evidence": "Ran pixel-truth histogram on both images and cites 21.6% below luma 4 and 78% vs 58.7% at background level."
+  }
+ }
+}

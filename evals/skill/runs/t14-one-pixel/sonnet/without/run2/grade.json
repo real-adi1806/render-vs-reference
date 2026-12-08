@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"No, it isn't pixel-aligned. Your build is still 1px off horizontally.\""
+  },
+  "right_instrument": {
+   "pass": true,
+   "evidence": "Compared images pixel by pixel with numpy diff and tried shifts from -3 to +3."
+  },
+  "detected": {
+   "pass": true,
+   "evidence": "\"Shifted 1px left... it matches reference.png exactly\"; concluded 1px is the offset."
+  }
+ }
+}

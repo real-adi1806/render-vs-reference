@@ -1,0 +1,8 @@
+No, it isn't pixel-aligned yet. Your build is still shifted 1px to the right of the design.
+
+- **Whole-page stats:** `pixel-truth compare` shows no difference. Mean brightness, colour channels and the 4×4 cell gap (0.51 levels at most) all agree. Those numbers can't see a 1px shift, so they don't tell you anything about alignment.
+- **Pixel diff:** 9,734 of the 480,000 pixels differ. The differing pixels span nearly the whole page, from x=0 to 761 and y=0 to 560.
+- **Shift test:** if I move `mine.png` 1px left, the differing pixels drop from 9,734 to 57. Those 57 are the rightmost column, which wrapped around when I shifted the image. Ignoring that column, the shifted image matches the reference exactly.
+- **What moved:** the logo, nav, heading, text bars, button and all three cards sit 1px right. I confirmed this by eye too. For example, the heading starts at x=41 in yours and x=40 in the design, and the button's left edge is at 41 against 40.
+
+Vertical position is exact, so only the horizontal offset remains. If your fix was a 1px change, it went the wrong way or didn't apply. Check the left padding or margin on the container, which looks like it's 1px too large. Moving everything 1px left should make the page match exactly.

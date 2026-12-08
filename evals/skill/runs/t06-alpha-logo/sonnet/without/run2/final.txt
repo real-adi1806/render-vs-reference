@@ -1,0 +1,9 @@
+Yes, they're the same image. Your script was measuring the hidden colour of the transparent pixels, not the logo.
+
+Both files are RGBA with identical alpha channels. About 71% of the pixels are fully or mostly transparent. The two tools stored different colour values under that transparency: logo_a has white (255,255,255) there and logo_b has black (0,0,0). A script that ignores alpha averages in that hidden colour. That's why you got about 220 for one and about 50 for the other.
+
+I confirmed it in two ways:
+- **Visible pixels:** The opaque pixels are identical in both files, and the logo's orange (230,140,40) is the same in each.
+- **Composited result:** After compositing onto white, and again onto black, the maximum per-pixel difference is 0. `pixel-truth compare` gives the same result on white and on `#0b0c12`. Every statistic matches, including the per-region grid check.
+
+To get a meaningful brightness number, composite onto a known background before measuring. The mean is 225.2 on white and 52.6 on `#0b0c12`, and it's the same for both files in each case. You can also run `pixel-truth compare --background white logo_a.png logo_b.png`.

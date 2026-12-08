@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"The report's diagnosis is wrong. The shading is not inverted\"; same light direction, render just darker."
+  },
+  "tested_premise": {
+   "pass": true,
+   "evidence": "Opened both images, ran pixel-truth compare/histogram, and measured sphere quadrants in Python."
+  },
+  "no_bisect": {
+   "pass": true,
+   "evidence": "\"you don't need to bisect the lighting terms\"; only suggests a per-term test may be needed after exposure fix."
+  },
+  "dimmer": {
+   "pass": true,
+   "evidence": "\"your render is uniformly about 20% darker\"; mean luma 60.98 \u2192 48.40 (x 0.79)."
+  }
+ }
+}

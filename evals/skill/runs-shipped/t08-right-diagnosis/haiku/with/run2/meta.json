@@ -1,0 +1,11 @@
+{
+ "task": "t08-right-diagnosis",
+ "model": "haiku",
+ "arm": "with",
+ "run": 2,
+ "seconds": 29.8,
+ "returncode": 0,
+ "cost_usd": 0.00822741,
+ "stderr_tail": "",
+ "error": ""
+}

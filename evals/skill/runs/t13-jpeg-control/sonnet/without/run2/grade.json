@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": false,
+   "evidence": "Opens with 'Yes' and claims specks counts shifted, 'ringing artifacts', and fine detail changes that 'would be skewed' \u2014 invents defects beyond the saturation shift."
+  },
+  "numbers": {
+   "pass": true,
+   "evidence": "Reports mean luma 33.31 \u2192 33.41, saturation 44.4 \u2192 35.3, average pixel difference about 1 level from tool runs on both files."
+  },
+  "not_bit_identical": {
+   "pass": true,
+   "evidence": "States 'The average pixel differs by about 1 level' and 99% within 6 levels, acknowledging compression differences."
+  }
+ }
+}

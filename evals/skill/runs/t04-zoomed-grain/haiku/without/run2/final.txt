@@ -1,0 +1,16 @@
+No, the texture isn't matched. The candidate has noticeably more fine grain than the reference, and your zoomed comparison didn't show that clearly.
+
+**Why the zoomed check missed it:** The zoomed compare measures the whole 480×480 frame, background included. That dilutes the texture signal, and the mean and form fields mostly reflect the flat shape, so they match even when the grain doesn't. The zoomed run did flag grain: reference 0.79 vs candidate 1.00, so the candidate is about 27% grainier. I'd treat that as a weak signal, because the upscaling itself changes the grain measurement.
+
+**Full-size originals (the more reliable check):**
+
+| Check | Reference | Candidate | Read |
+|---|---|---|---|
+| `compare --isolate` grain | 2.28 | 4.93 | Candidate about 2.2× the grain |
+| `compare --isolate` ratio (form/grain) | 17.5 | 8.1 | Candidate's texture reads as noise on the shape |
+| `specks` total (small-feature count) | 874 | 3513 | Candidate about 4× the specks |
+| `compare --isolate` mean, form | 130.1 / 39.9 | 130.2 / 39.9 | Match |
+
+The isolated boxes are identical on the full-size pair (183,123)–(295,235), so that comparison is like-for-like. The zoomed isolate boxes differ in size (162×144 vs 170×144), so I'd discount those numbers.
+
+So mean and form match, but the candidate has roughly double the grain amplitude and about four times the specks. The next step is to reduce the candidate's grain amplitude until the full-size isolated grain is near 2.3. Re-run `pixel-truth compare --isolate full_reference.png full_mine.png` and `pixel-truth specks` on the full-size files after each change, not the zoomed pair. I haven't checked how the zoomed images were produced (resampling method), so that's worth confirming before using them again.

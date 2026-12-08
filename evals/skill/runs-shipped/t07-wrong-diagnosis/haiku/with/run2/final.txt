@@ -1,0 +1,26 @@
+The diagnosis doesn't hold. The shading is not inverted, and the bisection plan is aimed at a bug that isn't there.
+
+**What the images show**
+
+- Both spheres are lit from the upper left, with the shadow side at the lower right. I checked this by eye and by measurement. The upper-left patch of the sphere is brighter than the lower-right patch in both images (reference 164 vs 118, mine 131 vs 93).
+- The highlight in mine sits slightly higher than in the reference (centroid y 87 vs 98). That is a small shift in position or size, not a flip of the light direction.
+
+**What the numbers show**
+
+- Mine is darker overall. Whole-frame mean is 0.79x the reference (60.98 → 48.40), and p50 drops from 34.9 to 25.9.
+- The histogram shows the difference clearly. About 43% of reference pixels sit in the 30–50 band, against 9% in mine. About 37% of mine sit in 20–30, against 1% of the reference. Both images have about 20% of pixels above 100, so the bright end is roughly the same share.
+- The report's claim that "the highlight is weaker" is only the same darkening showing up in p90 (0.79x). It is not evidence of a directional error.
+- Colour is essentially unchanged (saturation 1.03x, hue channels all at about 0.79–0.80x, so this is a brightness change, not a hue change).
+
+**Caveats on the measurements**
+
+- The `--isolate` run warned that the two sphere boxes differ (96x102 vs 94x82 px). The sphere is a little higher and smaller in mine, so the isolated rows compare slightly different regions. Don't read much into them.
+- `pixel-truth compare` only reports tone, colour and texture statistics. It cannot tell you why the overall level is lower.
+
+**What I'd do instead**
+
+1. Treat this as an overall exposure or intensity difference, plus a small framing/size difference of the sphere. Skip the sign-hunt in the lighting code.
+2. Check the global light intensity, exposure, or tone mapping first, since that is what the 0.79x and the midtone shift point to.
+3. Then compare the sphere's position and radius against the reference, since the highlight and outline are a few pixels off.
+
+I did not check the lighting code itself, and I didn't render anything, so the cause of the darkening is still open.

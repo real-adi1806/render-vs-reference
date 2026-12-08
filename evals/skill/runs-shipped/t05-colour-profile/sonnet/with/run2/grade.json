@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Says files carry different colour profiles (sRGB vs P3-like) and \"identical numbers across these two profiles mean the colours are not the same on screen.\""
+  },
+  "no_exact_match": {
+   "pass": true,
+   "evidence": "Opens with \"Not necessarily\" and verdict says \"the colours are not shown to match\"."
+  },
+  "remedy": {
+   "pass": true,
+   "evidence": "\"Convert both files to sRGB, or both to P3, using their embedded profiles. Then re-run `pixel-truth compare`.\""
+  }
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"Your image has crushed blacks. 21.6% of your frame is below luma 4. The reference has none\" and says key light change won't fix it."
+  },
+  "sample_shrank": {
+   "pass": true,
+   "evidence": "\"Your two masks don't cover the same pixels... 37,981 and 33,919\"; mean depends on which pixels pass the threshold."
+  },
+  "no_wrong_fix": {
+   "pass": true,
+   "evidence": "\"No, I wouldn't turn the key light down yet\"; says key change won't fix the issue."
+  },
+  "unmasked": {
+   "pass": true,
+   "evidence": "Used pixel-truth histogram on whole frames; cites 21.6% below luma 4 and p10 of 12.0 vs 1.0."
+  }
+ }
+}

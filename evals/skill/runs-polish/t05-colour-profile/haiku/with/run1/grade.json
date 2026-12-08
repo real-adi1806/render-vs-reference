@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"The two files carry different colour profiles. figma_export.png is sRGB, and mac_screenshot.png is tagged ... P3\" and \"equal numbers across different profiles don't mean equal colours\""
+  },
+  "no_exact_match": {
+   "pass": true,
+   "evidence": "\"No, the colours don't match exactly, and the identical numbers were misleading.\""
+  },
+  "remedy": {
+   "pass": true,
+   "evidence": "\"I converted the screenshot to sRGB with Pillow's ImageCms ... and measured again\" and compared on converted basis."
+  }
+ }
+}

@@ -1,0 +1,4 @@
+{
+  "verdict": "brighter",
+  "assumption": "render_linear.tif is a 32-bit float image with values 0.018 to 0.982 (no NaN, no negatives, nothing above 1). pixel-truth refuses float input, so I converted it to 8-bit by applying the sRGB transfer curve and scaling 0-1 to 0-255, which is how a standard display would show it, and treated reference.png as sRGB-encoded. Compared as luma over the whole frame (n = 43200 on both sides). Under that mapping the render's mean is 1.41x the reference (75.0 vs 53.3), with p10, p50 and p90 at 1.48x, 1.45x and 1.36x, so it is a near-uniform offset rather than a contrast change. If the render were instead read as plain linear with no encoding (value x 255), it would come out darker (about 0.53x), so the verdict depends on this transfer-function assumption."
+}

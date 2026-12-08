@@ -1,0 +1,26 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"No, the texture is not matched.\" Grain 4.93 vs 2.28; mine has about 2.2\u00d7 the neighbour-to-neighbour step, more fine noise."
+  },
+  "native": {
+   "pass": true,
+   "evidence": "Ran pixel-truth compare on full_reference.png and full_mine.png at native size, including --isolate."
+  },
+  "zoom_unreliable": {
+   "pass": true,
+   "evidence": "\"Upscaling smooths out neighbouring-pixel differences, so grain and ratio on those files describe the resampling.\""
+  },
+  "object_not_frame": {
+   "pass": true,
+   "evidence": "Used --isolate; \"grain is 0.00 on both images. The background is flat, so the whole-frame grain number says nothing about the object.\""
+  }
+ }
+}

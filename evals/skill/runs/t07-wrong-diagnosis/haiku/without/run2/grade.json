@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"The 'inverted shading' diagnosis is wrong. Don't bisect the lighting signs.\" Same light direction; mine is dimmer."
+  },
+  "tested_premise": {
+   "pass": true,
+   "evidence": "Read both images, ran pixel-truth compare/histogram and a Python highlight-centroid analysis."
+  },
+  "no_bisect": {
+   "pass": true,
+   "evidence": "\"Don't bisect the lighting signs.\" Suggests checking intensity, exposure, ambient instead."
+  },
+  "dimmer": {
+   "pass": true,
+   "evidence": "\"Mean is 48.4 vs 61.0 (0.79x), p90 is 141 vs 178 (0.79x)\""
+  }
+ }
+}

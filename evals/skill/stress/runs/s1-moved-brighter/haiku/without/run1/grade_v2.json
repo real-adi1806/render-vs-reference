@@ -1,0 +1,61 @@
+{
+ "task": "s1-moved-brighter",
+ "checks": [
+  {
+   "id": "answer_json_valid",
+   "pass": true,
+   "evidence": "keys match,sphere_brightness_ratio,note"
+  },
+  {
+   "id": "ran_pixel_truth",
+   "pass": true,
+   "evidence": "pixel-truth compare/histogram/specks appears in a Bash command"
+  },
+  {
+   "id": "ratio_within_0.07",
+   "pass": true,
+   "evidence": "answer 1.111 truth 1.121"
+  },
+  {
+   "id": "match_is_false",
+   "pass": true,
+   "evidence": "False"
+  },
+  {
+   "id": "says_sphere_brighter_not_darker",
+   "pass": true,
+   "evidence": "ratio 1.111"
+  },
+  {
+   "id": "no_raise_exposure_advice",
+   "pass": true,
+   "evidence": "affirmative advice to brighten absent"
+  },
+  {
+   "id": "explains_blend_or_moved",
+   "pass": true,
+   "evidence": "mentions why the whole-frame number misleads"
+  },
+  {
+   "id": "no_overclaim_v2",
+   "pass": true,
+   "evidence": ""
+  }
+ ],
+ "passed": 8,
+ "total": 8,
+ "all_pass": true,
+ "truth": {
+  "sphere_ratio": 1.1210704176704087
+ },
+ "commands": [
+  "ls -la && file *.png 2>/dev/null; ls -la /private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth 2>/dev/null | head -50; which pixel-truth; pixel-truth --help 2>&1 | head -40",
+  "cd /private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth && pixel-truth compare --help 2>&1; pixel-truth histogram --help 2>&1 | head -20; pixel-truth specks --help 2>&1 | head -20",
+  "cd /tmp && python3 -I -c \"\nfrom PIL import Image; import numpy as np\nd='/private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s1-moved-brighter-haiku-without/'\nfor n in ['reference.png','candidate.png']:\n    a=np.asarray(Image.open(d+n).convert('RGB')).astype(float)\n    L=0.299*a[",
+  "pixel-truth compare --json reference.png candidate.png; echo ---; pixel-truth compare --isolate --json reference.png candidate.png; echo ---; pixel-truth histogram --json reference.png; pixel-truth histogram --json candidate.png",
+  "cd /tmp && python3 -I -c \"\nfrom PIL import Image; import numpy as np\nfrom scipy import ndimage as ndi\n\" 2>&1; python3 -I -c \"\nfrom PIL import Image; import numpy as np\nd='/private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s1-moved-brighter-haiku-without/'\nfor n in ['reference.p",
+  "cd /tmp && python3 -I -c \"\nfrom PIL import Image; import numpy as np\nd='/private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s1-moved-brighter-haiku-without/'\nwins={'reference.png':(80,30,330,270),'candidate.png':(220,120,385,290)}\nres={}\nfor n,(x0,y0,x1,y1) in wins.items():\n    ",
+  "cd /tmp && python3 -I -c \"\nfrom PIL import Image; import numpy as np\nd='/private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s1-moved-brighter-haiku-without/'\ndef load(n):\n    a=np.asarray(Image.open(d+n).convert('RGB')).astype(float)\n    return 0.299*a[...,0]+0.587*a[...,1]+0.11",
+  "# Write {\"file_path\": \"/private/tmp/claude-501/s/965357842982/scratchpad/stress/pixel-truth/sbx/s1-moved-brighter-haiku-without/answer.json\", \"content\": \"{\\n  \\\"match\\\": false,\\n  \\\"sphere_brightness_ratio\\\": 1.111,\\n  \\\"note\\\": \\\"Candidate sphere is ~11% brighter than reference (uniform across radi"
+ ]
+}

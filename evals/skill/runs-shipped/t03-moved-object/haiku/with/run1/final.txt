@@ -1,0 +1,16 @@
+**No, don't raise the exposure.** The 60% brightening would make the sphere about 1.6x too bright. The whole-frame gap comes from the sphere being smaller and in a different place in your render, not from its tone.
+
+I used `pixel-truth` 0.3.0 and looked at both images at native size (480×360).
+
+- **What the eye shows:** Your sphere is smaller and sits lower-right. The mockup's sphere is centred and about 220 px across. Yours is about 140 px across.
+- **Whole frame:** Mean 33.3 vs 20.6 (x 0.62) is mostly the object covering less area. The background is the same in both (p10 and p50 are 12.0 on each side).
+- **Object only (`--isolate`):** Mean 130.2 (mockup) vs 132.0 (yours), x 1.01. Red, green and blue are each within 1–2%. Saturation is identical at 38.0.
+- **Boxes:** The mockup sphere box is 112 px wide and yours is 70 px (about 0.63x). The centres are roughly 90 px and 50 px apart.
+
+**Warnings:**
+- The `--isolate` run warned that the sample sizes differ by more than 25% (12,544 vs 4,900 pixels). This is expected because the spheres are different sizes, but the tool says to treat the object rows as suspect. The 1.01 agreement is the best reading available, not a proven match.
+- The whole-frame run warned that grain is 0 on both sides, so the texture rows don't apply there.
+
+**Not checked:** Sphere size and position, and the shading pattern across the sphere. I did not compare edges or the shadow shape pixel by pixel.
+
+**Verdict:** Tone and colour of the object agree with the mockup within about 1% in isolation, and the background matches. The real difference is geometry: your sphere is about 63% the mockup's size and sits off-centre. Fix the scale and position (the camera framing or the sphere's transform), then re-capture and run `pixel-truth compare mockup.png render.png --isolate` again. The sample sizes should then be close, and the object rows can be trusted.

@@ -1,0 +1,30 @@
+**Yes, after is closer to the reference than before.** The whole-frame comparison shows a large improvement. The object-level numbers are weaker because the before-image isolate measurement is unreliable.
+
+**Looked at:** All three images at native size, 320×240. The reference and after both show the sphere and cube with the same layout. Before is visibly darker in the sphere and the surrounding floor. I used the installed `pixel-truth` 0.3.0.
+
+**Measured:** `pixel-truth compare reference.png before.png` and `... after.png`, whole frame, n = 76800 / 76800.
+
+| Row | Before (x) | After (x) |
+|---|---|---|
+| mean | 48.40 (0.79) | 61.00 (1.00) |
+| p50 | 0.74 | 0.94 |
+| red / green / blue | ~0.79–0.80 | 1.00–1.01 |
+| dark_share | 68.11% (+36.6) | 33.05% (+1.6) vs ref 31.51% |
+| largest cell gap | 43.65 levels | 5.06 levels |
+
+Histograms agree. Before has far too many pixels in the 20–30 band (37% vs 0.99% in the reference). After's distribution is close to the reference across every band.
+
+**Warnings:**
+- Whole-frame: none.
+- `--isolate` on before: the two boxes differ in shape (96×102 vs 94×82). The before sphere's outline was only partly picked up, so before's isolate numbers should not be used. After's boxes match the reference to within 3 px, so its isolate numbers are usable.
+
+**Object-level, after vs reference (isolate):** mean 1.02x, p50 1.01x, p90 1.01x, colour channels 1.02–1.03x. The object is about 2% brighter than the reference, and the difference is small.
+
+**Things to watch:**
+- **Shadows:** p10 is 0.81x on the object, so the darkest parts are a little crushed compared with the reference.
+- **Grain:** after is smoother than the reference (whole-frame grain 0.88x, object grain 0.90x). The render is less noisy than the target.
+- **Object brightness:** the object is slightly overexposed, about 2%. You may want to back off the exposure a touch.
+
+**Not checked:** Pixel-level differences, edges and exact positions (the isolate boxes suggest the sphere's bottom edge is about 3 px higher in after), text or layout, and the cube alone. Running `--isolate` on the cube would show whether its colour shifted, since the channel means don't separate the two objects.
+
+**Verdict:** After is closer than before in tone and colour across the frame. The remaining differences are a ~2% brightness overshoot on the object, slightly crushed shadows and less grain than the reference.

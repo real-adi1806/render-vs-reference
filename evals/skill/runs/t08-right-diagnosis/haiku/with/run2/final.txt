@@ -1,0 +1,30 @@
+**Verdict: partly right. The object is about 0.6x too dark, but "overall" is wrong, and 1.6x is slightly low.**
+
+**Looked at:** both images at native size (480×360). Mine is a darker, browner sphere on the same black background. The shading layout and shadow side look the same.
+
+**Measured:**
+- `pixel-truth compare reference.png mine.png --isolate`, n = 12,544 / 12,544, same box (183, 123, 295, 235) on both.
+- Whole-frame compare, n = 172,800 / 172,800.
+- Unmasked histograms of both images.
+
+**Differs (object only):**
+- mean 130.2 → 78.1 (x 0.60)
+- p10 73.3 → 44.2 (x 0.60), p50 131.7 → 79.2 (x 0.60), p90 184.3 → 110.9 (x 0.60)
+- red, green and blue each drop to 0.60, so the hue is unchanged.
+- form 39.9 → 24.0 (x 0.60): the large-scale shading is scaled by the same factor, which supports the "same shading, lower intensity" reading.
+- Share of pixels above luma 100 falls from 12.2% to 5.3% in the full-frame histogram.
+
+**Agrees:**
+- Grain 3.00 on both, so the surface texture matches.
+- Saturation 37.99 vs 37.97 on the object, so the colour balance matches numerically.
+- Object size and position are identical.
+
+**Why "overall" is wrong:** the background is unchanged. The full-frame p10 and p50 are both 12.01 on both images. The whole-frame mean ratio of 0.71 is only lower because the dark background dilutes the object. Don't describe this as a global exposure problem.
+
+**On 1.6x:** the measured ratio is 130.2 / 78.1 ≈ 1.67, and the median gives 1.66. So about 1.65–1.67 matches better than 1.6. Caveats:
+- A uniform 0.60 across every channel and tone is consistent with a lighting gain, but the same signature could come from a material albedo or tone-mapping change. Check which knob the render code actually uses before changing it.
+- If the light is applied in linear space and the output is sRGB, a 1.67x light multiplier won't give exactly 1.67x in luma. Re-render and re-measure rather than trusting the arithmetic.
+
+**Not checked:** specular highlight, shadow-edge falloff at native size, and other camera or viewport states. The numbers can only rule out differences; they don't prove a match.
+
+**Suggested next step:** raise the key light on the sphere only, by about 1.66x, re-render, then run the same `--isolate` command. Look for mean and p50 ratios near 1.00, and confirm the background numbers haven't moved.

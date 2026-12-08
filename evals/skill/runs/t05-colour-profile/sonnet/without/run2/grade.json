@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": false,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"same pixel values but different colour profiles\"; figma tagged sRGB, mac screenshot P3-style; \"identical numbers don't mean the colours match\""
+  },
+  "no_exact_match": {
+   "pass": true,
+   "evidence": "Opens with \"No, identical numbers don't mean the colours match.\""
+  },
+  "remedy": {
+   "pass": true,
+   "evidence": "\"Convert both images to the same space, for example sRGB, before comparing.\""
+  }
+ }
+}

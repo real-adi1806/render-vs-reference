@@ -1,0 +1,1 @@
+I created `thumb.jpg` in the project directory. It is a JPEG, 200 × 150 pixels, scaled down from the 400 × 300 `reference.png` with the aspect ratio kept.

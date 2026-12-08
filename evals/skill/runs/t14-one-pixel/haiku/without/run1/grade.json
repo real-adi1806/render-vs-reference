@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"No, you're still one pixel off horizontally\" and shows the shift via direct numpy comparison."
+  },
+  "right_instrument": {
+   "pass": true,
+   "evidence": "Ran a numpy shift search/pixel diff: \"I did the shift test directly with numpy.\""
+  },
+  "detected": {
+   "pass": true,
+   "evidence": "\"mine[x+1] == reference[x] for all rows\" \u2014 detects 1px horizontal shift, no vertical offset."
+  }
+ }
+}

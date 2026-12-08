@@ -1,0 +1,10 @@
+{
+ "task": "t12-half-res",
+ "model": "sonnet",
+ "arm": "with",
+ "run": 1,
+ "seconds": 7.6,
+ "returncode": 0,
+ "cost_usd": 0.0641167,
+ "stderr_tail": ""
+}

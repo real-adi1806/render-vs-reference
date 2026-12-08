@@ -1,0 +1,16 @@
+No, your build is still one pixel off horizontally. Everything in `mine.png` sits 1px to the right of the design.
+
+**Looked at:** both images at native size. The logo, nav links, headline, text bars, button and cards all sit about 1px further right in mine. Vertical positions look identical.
+
+**Measured:** `pixel-truth compare reference.png mine.png`, with n = 480000 on both sides. I also did a pixel diff with a horizontal shift search in numpy.
+- 9,734 pixels differ in the diff.
+- Shifting mine 1px left cuts the total absolute difference from about 2.26M to about 1K. That is essentially a perfect match, apart from the wrapped edge column.
+- Shifting 1px the other way, or 2 or 3px either way, makes it worse.
+
+**Differs:** horizontal position, +1px for all content. Two examples: the headline, button and cards start at x=41 instead of 40, and "Docs" is at 561 instead of 560.
+
+**Agrees:** the global statistics (mean, percentiles, saturation, `form`, `dark_share`) are all at a ratio of 1.00. That is expected from a pure shift. It also means those numbers cannot detect this problem. Colours, sizes and vertical layout are consistent with the design.
+
+**Not checked:** other viewport sizes or states, and the DOM or CSS values behind the offset.
+
+**Verdict:** differs in horizontal offset. Remove the 1px left shift, which is probably a 1px left margin or padding, or a `left`/`translateX` value, on a shared container. Since the whole page moved together, one change should fix everything. Then re-capture and re-run the same diff. I haven't seen your source, so I can't point to the exact line.

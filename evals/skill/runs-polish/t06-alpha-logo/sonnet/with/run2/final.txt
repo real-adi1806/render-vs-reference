@@ -1,0 +1,24 @@
+Yes, as far as I can measure, they're the same logo. The two brightness figures come from the different colours stored under the transparent pixels.
+
+**What's going on**
+- Both files are 320×240 RGBA, and about 67% of each image is fully transparent.
+- Both files have identical alpha, and their RGB values match exactly wherever a pixel is visible at all.
+- The only difference is the hidden colour under the transparent pixels. `logo_a.png` stores white (about 255) there. `logo_b.png` stores black (about 0).
+- Your script averaged the raw RGB and ignored alpha. That gave about 216–221 for A and about 45–50 for B. Those figures mostly measure the hidden fill, not the logo.
+
+**What I ran**
+- `pixel-truth compare logo_a.png logo_b.png` refused at first, because the images have transparency and no background was given.
+- I re-ran it with `--background white` and again with `--background black`. n was 76,800 on each side in both runs.
+
+**Result**
+- On white, mean luma is 225.20 for both (x 1.00).
+- On black, mean luma is 43.92 for both (x 1.00).
+- The other rows also agree: p10, p50, p90, the red/green/blue means, `form` and `dark_share`.
+- The largest gap between matching cells of a 4×4 grid is 0.00 levels.
+- `grain` is 0 on both sides, because most of each frame is a flat background. `ratio` is undefined, so I haven't compared texture.
+
+I didn't open the images to look at them, and I didn't check colour profiles or metadata. The alpha and RGB match is exact, so I wouldn't expect any visible difference.
+
+**Verdict:** On any background, the two logos render identically. The 220.9 versus 50.3 gap comes from the hidden pixel colour. If you want your script to report the real brightness, composite the image onto a background first. For example, use `Image.alpha_composite` onto a solid colour, or pass `--background` to `pixel-truth`.
+
+You may still want to normalise the files. Some tools, such as ones that ignore alpha or use premultiplied alpha, can show the hidden colour as a halo or a dark fringe. If so, re-export both with the same fill under the transparent areas.

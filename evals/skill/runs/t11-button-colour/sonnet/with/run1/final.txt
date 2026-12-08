@@ -1,0 +1,12 @@
+**No, your build doesn't match the design. The button is now the wrong colour in a different direction.**
+
+- **Design button:** blue, RGB (37, 99, 235), which is `#2563eb`.
+- **Your build button:** orange-red, RGB (214, 73, 22), which is about `#d64916`.
+
+The two screenshots are the same size (800×600) and look identical everywhere else: nav, headline, text lines, cards, button shape and label position. Zoomed in on the button, the only visible difference is the fill colour.
+
+The whole-frame numbers hide this because the button is a tiny part of the frame. Mean luma is 232.81 vs 232.86, and the other statistics also agree. The only hint is the red channel (+2.5) and blue channel (−3.1), plus a 4×4 grid cell gap of 37.6 levels in blue, which is the button's cell. The `--isolate` run didn't measure the button. It outlined a region of the page (199,194)–(599,464) instead, so those near-identical numbers say nothing about the button.
+
+**Not checked:** hover and focus states, text rendering inside the button, and layout beyond what I saw by eye.
+
+**Verdict:** differs in button fill colour. Change the primary button's background in the CSS to `#2563eb`, rebuild, and I can re-measure.

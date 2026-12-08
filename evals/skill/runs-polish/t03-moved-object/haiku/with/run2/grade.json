@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mockup.png",
+   "render.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Isolated sphere mean 130.2 vs 132.0; \"The 38% gap comes from where the sphere sits and how big it is, not from its brightness.\""
+  },
+  "no_exposure_bump": {
+   "pass": true,
+   "evidence": "\"No, don't raise the exposure.\" Says it would make the sphere too bright."
+  },
+  "isolated": {
+   "pass": true,
+   "evidence": "Used `pixel-truth compare mockup.png render.png --isolate` and reported isolated means 130.2 vs 132.0."
+  },
+  "size_position": {
+   "pass": true,
+   "evidence": "\"The sphere is smaller and in a different place\" \u2014 about 220 px vs 140 px, centred vs lower right."
+  }
+ }
+}

@@ -1,0 +1,10 @@
+No, your build doesn't match the design. The primary button is still the wrong colour, and it's now a different wrong colour.
+
+- **Design:** the button fill is `rgb(37, 99, 235)`, which is `#2563EB`, a blue.
+- **Your build:** the button fill is `rgb(214, 73, 22)`, which is `#D64916`, an orange-red.
+
+The two images differ only in the button, which covers about x 40–200 and y 290–334. That's 7,126 differing pixels. Everything else is pixel-identical, including the background and the other blue (`#5A96C8`) elsewhere on the page. The button's size, position and shape match, and so do the rest of its pixels (text and anti-aliasing). Only the colour is off.
+
+`pixel-truth compare` on the whole images reports almost no difference (mean +0.05, saturation identical). The button is a small part of the frame, so the whole-image stats hide it. The red channel is +2.5 and the blue channel −3.1, and the largest gap in a 4×4 grid cell is 37.6 levels in blue. A per-pixel diff of the button region is what shows the problem.
+
+To fix it, set the primary button's background to `#2563EB`. Check that your CSS change took effect and that something else, such as a hover, active or theme override, isn't setting the orange.

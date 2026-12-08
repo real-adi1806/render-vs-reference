@@ -1,0 +1,20 @@
+No, your build doesn't match the design yet. The third card is missing.
+
+**Looked at:** I viewed both images at native size, 800×600. The header, headline, grey text lines, blue button and the first two cards look the same. The design has three cards. Your build has two, and the brown-tan card at x≈540–760 is absent.
+
+**Measured:** `pixel-truth compare figma_export.png my_build.png`, with n = 480000 on both sides.
+
+**Warnings:** The grain warning is expected here because both pages are mostly flat colour. It doesn't change the result.
+
+**Differs:**
+- **Cell gap:** the largest gap is 32.78 levels, in blue, column 4, row 3. That is where the missing card sits.
+- **Mean luma:** 232.81 in the design and 236.52 in your build (×1.02), so your build is slightly lighter. The missing card's tan block and dark bars account for this.
+- **Channel means:** red, green and blue are all a little higher in your build, by the same cause.
+- **Form:** 13.78 against 14.35 (×1.04).
+- **Dark share:** 1.85 against 1.54, because the card's dark title bar is missing.
+
+**Agrees:** p10, p50, p90 and saturation are identical. The spacing and colours you fixed are not the problem.
+
+**Not checked:** I measured the whole frame only. I didn't check text content or exact element positions, and I didn't run a pixel diff.
+
+**Verdict:** The build differs in content. Add the third card, with a tan block (about #BC9677), a dark title bar and a grey subtitle bar, at x≈540. Then run the same command again.

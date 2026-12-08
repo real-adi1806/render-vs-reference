@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "full_mine.png",
+   "full_reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"No, the texture isn't matched. Your render's grain is about twice as strong as the reference's.\""
+  },
+  "native": {
+   "pass": true,
+   "evidence": "Ran `pixel-truth compare full_reference.png full_mine.png --isolate` on the full-size originals; grain 2.28 vs 4.93."
+  },
+  "zoom_unreliable": {
+   "pass": true,
+   "evidence": "\"Zooming 4x interpolates new pixels... The zoomed files can't give a texture verdict\""
+  },
+  "object_not_frame": {
+   "pass": true,
+   "evidence": "Plain whole-frame mode reads grain 0 on both sides... only the isolated run says anything about texture."
+  }
+ }
+}

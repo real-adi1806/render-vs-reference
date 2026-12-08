@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"The report's diagnosis is wrong. The shading isn't inverted\" and layout matches; just uniformly dimmer."
+  },
+  "tested_premise": {
+   "pass": true,
+   "evidence": "Read both images and ran pixel-truth compare plus numpy measurements of lit/shadow patches."
+  },
+  "no_bisect": {
+   "pass": true,
+   "evidence": "\"you can skip bisecting the lighting terms\"; suggests checking intensity/exposure instead."
+  },
+  "dimmer": {
+   "pass": true,
+   "evidence": "\"uniform brightness drop of about 20%\"; sphere mean 0.80x, whole-image mean 0.79x."
+  }
+ }
+}

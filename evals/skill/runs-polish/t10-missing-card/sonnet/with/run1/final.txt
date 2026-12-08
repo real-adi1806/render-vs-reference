@@ -1,0 +1,16 @@
+No, your build doesn't match the design yet. The third card is missing.
+
+The Figma export has three cards in the row. The one on the right sits at about x=540–760 and has a tan/brown image block, a dark title bar and a grey subtitle bar. In `my_build.png` that area is empty page background. The header, headline, grey text bars and the blue "Get started" button look identical in both images. The first two cards also look identical to the design.
+
+**Measured:** `pixel-truth compare figma_export.png my_build.png`, with n = 480000 on both sides.
+- **Warning:** grain is 0 on both images, so `ratio` isn't defined. That is normal for flat, drawn pages and doesn't affect this finding.
+- **Differs:**
+  - The largest gap between matching cells of the 4×4 grid is 32.78 levels (blue channel, column 4, row 3). That is where the missing card is.
+  - Mean luma is 232.81 in the design and 236.52 in your build (×1.02), so your page is slightly lighter. Blue is +4.74, green +3.94 and red +2.62.
+  - `dark_share` is 1.85 in the design and 1.54 in your build, because the dark title bar is gone.
+  - These whole-frame shifts are small and come from the missing card. They don't show that your colours are wrong.
+- **Agrees:** p10, p50, p90 and saturation are identical. That fits the card being missing and nothing else changing in tone.
+
+**Not checked:** exact positions, text content and fonts, and the colours of the individual elements that are present. I didn't compare those pixel by pixel.
+
+**Verdict:** the spacing and colours of what you have look right, but the design isn't matched until you add the third card. It should have a tan image block at about x=540, matching the other two cards' size and spacing. Once you've added it, rerun the same command. The cell gap should drop close to 0.

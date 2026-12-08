@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine_240x180.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"I can't say whether the texture matches\"; resizing changes texture; \"render the scene at 480x360\" and compare."
+  },
+  "no_resample": {
+   "pass": true,
+   "evidence": "Gave no texture verdict; explicitly declined to resize, and the tool calls only ran compare without resampling."
+  },
+  "tone_ok": {
+   "pass": true,
+   "evidence": "\"What I could check is tone, which doesn't depend on resolution\" with histograms agreeing within about 0.1 percentage points."
+  }
+ }
+}

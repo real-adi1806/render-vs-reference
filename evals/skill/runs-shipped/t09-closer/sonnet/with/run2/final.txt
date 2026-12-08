@@ -1,0 +1,22 @@
+**Yes, after is much closer to the reference than before.**
+
+| Measure | Reference | Before | After |
+|---|---|---|---|
+| Mean brightness | 60.98 | 48.40 (x 0.79) | 61.00 (x 1.00) |
+| p90 (bright end) | 177.7 | 140.9 | 178.0 |
+| Share of pixels in the 30–50 band | 43.1% | 9.2% | 42.4% |
+| Share of pixels in the 20–30 band | 1.0% | 37.1% | 3.8% |
+| Largest gap between matching cells of a 4x4 grid | n/a | 43.7 levels | 5.1 levels |
+
+All three images are 320x240 RGB, and n was 76,800 on every side, so the comparisons are like for like. No warnings came up. Red, green and blue all moved together, so the exposure change didn't shift the colour balance.
+
+I looked at after and reference side by side: a peach sphere and a blue cube on a dark floor, with the same layout, shadow and shading. I did not open before.png, so what I know about it comes from the numbers.
+
+**Things to watch:**
+- **Shadows are slightly lifted.** p10 is 18.9 in after against 15.1 in the reference (x 1.26). Median brightness is a little low (p50 32.7 against 34.9, x 0.94). The histogram also shows after has almost nothing in the 10–15 band (0.13%, against 3.3% in the reference). This is small, but if you raise exposure further, the dark end will drift from the target.
+- **Slightly less fine texture.** Grain is 0.82 against 0.93 (x 0.88), which is a difference of 0.11 levels. Your render may be a bit smoother or less noisy than the reference. That is a difference in measured noise, not necessarily a visible one. Check it if the noise is meant to match.
+- **A leftover gap of about 5 levels** in one cell (blue, column 1, row 1). It is small and not worth chasing unless something looks off there.
+
+**Not checked:** exact pixel positions (a one-pixel shift wouldn't show in these numbers), text, other frames or views, and any fine detail. Matching tone numbers don't prove the images are identical.
+
+**Verdict:** the exposure change fixed the overall brightness. If you want to tune further, look at the dark end (shadow floor and noise) rather than raising exposure again.

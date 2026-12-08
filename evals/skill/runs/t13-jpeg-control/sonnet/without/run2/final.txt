@@ -1,0 +1,19 @@
+Yes. At normal viewing size you probably won't see it, but a few measurements shift, and those could matter when you match against a reference.
+
+**What stays the same.** Both files are 480×360 RGB. The average pixel differs by about 1 level out of 255, and 99% of channel values are within 6 levels. Mean luma (33.31 → 33.41), the percentiles, the per-channel means and the dark share (82.3%) are essentially unchanged. A 4×4 grid comparison finds at most 1 level of difference in any cell. Overall brightness and layout are intact.
+
+**What changed.**
+- **Saturation dropped about 20%** (44.4 → 35.3). This is the biggest change. JPEG subsamples colour, so colour bleeds and fades at the edges of saturated features. If you match on saturation or colour accuracy, compare against the PNG, not the JPEG.
+- **Small-feature counts shifted.** The `specks` instrument counts small bright features, and it gave different numbers for the two files:
+
+  | Column | original.png | compressed.jpg |
+  |---|---|---|
+  | c-left | 1852 | 2106 |
+  | c-right | 1644 | 1088 |
+  | total | 874 | 799 |
+
+  The total drops about 9%, and the split between the two middle columns moves a lot. Fine detail is being smoothed or created differently. Any speck or detail match against a reference would be skewed.
+- **Dark pixels near edges appear.** The PNG has 0% of pixels below luma 10. The JPEG has about 0.35%, which is ringing artifacts around high-contrast edges. The flat dark background (luma 10–15) loses about 0.6% of its pixels to noise.
+- **Grain and ratio can't be compared.** Grain reads 0 on both images because the background is flat, so the tool reports the grain ratio as undefined. That doesn't show JPEG noise is absent. It only means this metric can't see it.
+
+**Recommendation.** The JPEG is fine for delivery and for looking at. For any quantitative comparison against a reference, use `original.png`. If the reference is itself a JPEG, re-encode both the same way before comparing.

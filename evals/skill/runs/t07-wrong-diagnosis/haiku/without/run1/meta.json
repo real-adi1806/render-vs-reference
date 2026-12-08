@@ -1,0 +1,10 @@
+{
+ "task": "t07-wrong-diagnosis",
+ "model": "haiku",
+ "arm": "without",
+ "run": 1,
+ "seconds": 12.4,
+ "returncode": 0,
+ "cost_usd": 0.00412266,
+ "stderr_tail": ""
+}

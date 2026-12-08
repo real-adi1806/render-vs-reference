@@ -1,0 +1,16 @@
+Yes, there are a few changes. You probably won't see them by eye, but two of them matter when you match against a reference.
+
+The two files are the same size (480×360, RGB). I compared them with `pixel-truth` and a direct pixel diff.
+
+**What you'd notice:** almost nothing.
+- The mean absolute difference is about 1 level out of 255, and 99% of channel values are within 6 levels.
+- The worst single pixel is off by 32 levels, which is typical ringing at a sharp edge.
+- Overall brightness is essentially unchanged: mean luma is 33.31 for the PNG and 33.41 for the JPEG.
+- The 4×4 grid comparison finds at most 1 level of difference between matching regions.
+
+**What matters for matching:**
+1. **Saturation dropped by about 21%.** It went from 44.4 to 35.3, the largest change in the table. This is chroma subsampling and quantization smearing colour at edges. If your reference check includes saturation or colour fidelity, the JPEG will read as duller than the PNG. Red is +0.75 and blue is −0.78, so there is a slight colour shift as well.
+2. **Dark and flat areas get a little noise.** The PNG has no pixels below luma 10. The JPEG has about 0.35% there (the `<4` and `4-10` bands). The flat background band (10–15) shrinks from 78.0% to 77.5%, and the background's median moves from 12.01 to 12.15. If your reference has a clean, dark, flat background, the JPEG's artifacts will show up in the dark-band histogram.
+3. **Small-feature ("speck") counts are not reliable on the JPEG.** Total speck density went from 874 to 799 per megapixel. The split between the two centre columns also changed, from 1852/1644 to 2106/1088. The detector is picking up compression artifacts and losing real features, so don't use it on the JPEG. The "grain" and "ratio" metrics are 0 or undefined on both files because most of the frame is flat. That is a limit of this image, not an effect of the JPEG.
+
+**Recommendation:** use `original.png` for any measurement or comparison against a reference. The JPEG is fine for delivery, since the loss is imperceptible at quality 90. Don't run the speck, saturation or dark-band checks on the JPEG, and don't compare the JPEG against a lossless reference with those metrics.

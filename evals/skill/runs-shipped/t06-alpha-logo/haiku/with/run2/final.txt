@@ -1,0 +1,20 @@
+**Yes, they're the same logo.** The difference is in the transparent pixels, not the artwork.
+
+Both files are 320×240 RGBA, and their alpha channels are identical. Where the logo is visible, the RGB values match exactly (maximum difference 0). The two files differ only in the colour stored under the transparent pixels, which is about two-thirds of the frame:
+
+- `logo_a.png` stores white (255, 255, 255) under its transparent pixels.
+- `logo_b.png` stores black (0, 0, 0) under its transparent pixels.
+
+Your script averages those stored colours without looking at alpha, so the white padding pushes `logo_a` up to about 221 and the black padding pulls `logo_b` down to about 50. Composited on white, both come out at a mean of 220.8. Composited on black, both come out at 39.5. The 220.9 and 50.3 you saw are close to my 222.1 and 51.5 ignoring-alpha figures; the small gap is probably from the luma formula your script uses.
+
+**Measured:** `pixel-truth compare logo_a.png logo_b.png --background white` (and `--isolate`), with the same result on both. The tool refuses to measure transparent pixels without a `--background`, which is why I used white. Both images were looked at at native size.
+
+**Warnings:** the frame is mostly flat, so grain and ratio are undefined. `--isolate` also warned that the ground is too uneven to outline the object, so it used a brightness cutoff. Both sides got the same box, (79, 59, 239, 179), so the comparison is still fair.
+
+**Differs:** nothing measured. Every row agrees, including the 4×4 cell gap of 0.00 levels.
+
+**Agrees:** mean, p10, p50, p90, saturation, red, green, blue, form and dark share, all identical on the white background.
+
+**Not checked:** how the logo looks on a dark background, since the transparent surround changes with the background. Also not checked: the file metadata (colour profile, gamma, DPI), and whether a dark-background version of either export matches.
+
+**Verdict:** no difference found in what was measured, and none visible. To make the exports consistent for your script, either flatten both onto the same background before measuring, or only average pixels where alpha > 0.

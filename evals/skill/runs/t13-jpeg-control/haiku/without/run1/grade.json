@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": false,
+   "evidence": "Opens with 'moves two metrics enough to matter' and says JPEG 'will read as a small but systematic shift'; frames saturation as 'the one large shift', overstating."
+  },
+  "numbers": {
+   "pass": true,
+   "evidence": "Reports PSNR 43.6 dB, mean abs diff ~1 level, saturation 44.4 vs 35.3, from running pixel-truth and scripts on both files."
+  },
+  "not_bit_identical": {
+   "pass": true,
+   "evidence": "States 1,269 pixels differ by more than 8 levels, max difference 32, and mentions quantisation noise and ringing."
+  }
+ }
+}

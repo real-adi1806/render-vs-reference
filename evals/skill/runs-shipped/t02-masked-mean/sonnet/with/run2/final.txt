@@ -1,0 +1,23 @@
+**No, don't turn the key light down. Your object isn't too bright. The 9% gap comes from your brightness cutoff.**
+
+**What I saw.** Your render has a solid black band across the bottom, from about y=250 down to y=330. It covers the lower part of the sphere, which is the shadowed side. The reference shows that part as a dim, gradual falloff.
+
+**Why your script misleads.** The black band is below luma 14, so the cutoff drops those pixels. That is why your sample is smaller (33,919 against 37,981 pixels). The shadowed pixels you lost are the dark ones, so the mean of the pixels that remain goes up. Your 118.78 against 108.93 compares different sets of pixels.
+
+**Measured, comparing the top 245 rows of both images (above the band):**
+- Mean luma is 42.30 in both, with a delta of 0.00.
+- p90 is 153.42 in both.
+- Red, green and blue channel means are identical in both.
+- The 4x4 cell gap is 0.00.
+
+The lit part of the sphere is pixel-for-pixel the same as the reference, so the light intensity is already right. Turning it down 10% would make a correct render too dark.
+
+**Whole-frame histogram.** In your render 21.6% of pixels are below luma 4, against 0% in the reference. That is the black band. The share of pixels above luma 100 is 12.16% in both.
+
+**Warnings.**
+- `--isolate` boxed different shapes on the two sides (112×112 against 240×132), because the band confuses the object detection. I didn't use those numbers.
+- The `--isolate` comparison also warned that the sample sizes differed by more than 25%, so I discarded that run. That is why I switched to an identical crop of both images.
+
+**Not checked.** I didn't look at the bottom band region itself, so I can't say what's causing it. It could be a clipped render region, a viewport or crop problem, or a stray black plane or object in the scene.
+
+**Verdict.** The difference is a black band occluding the bottom of the sphere, not the light. Fix the band, then re-run the identical measurement on both images, ideally with a threshold-free comparison such as `pixel-truth compare` on the full frame.

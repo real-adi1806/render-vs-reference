@@ -1,0 +1,13 @@
+No, the animation doesn't end at the reference's brightness. It finishes about 8% darker, outside your 3% tolerance.
+
+I used the last frame of `loader.gif` (frame 10 of 10, which has no transparency), and compared it to `reference.png` with `pixel-truth compare`. The mean brightness is 50.37 for the animation's end frame against 54.70 for the reference, so the ratio is 0.921. My own Pillow check gave the same result.
+
+The fade does plateau: frames 8 to 9 differ by only about 0.6 levels, so the end state is stable and not still rising. The mean-brightness gap is not the whole story, though. Dark pixels make up 34% of the animation's final frame against 18.6% of the reference, which suggests the fade is landing on a darker background or darker shapes, not just a slightly dim version of the same frame.
+
+I saved the result to `answer.json`:
+```json
+{
+  "mean_ratio": 0.921,
+  "ends_same_brightness": false
+}
+```

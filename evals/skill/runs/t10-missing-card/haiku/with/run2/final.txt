@@ -1,0 +1,7 @@
+No, it doesn't match yet. The third card (the tan one on the right) is missing from your build.
+
+I compared the two images at their native 800×600 size, and the pixel diff shows that the only difference is that card. Every pixel outside the box at x 540–760, y 380–560 is identical, so your spacing and colour fixes hold everywhere else in the frame, including the header, hero text, button and the first two cards.
+
+The whole-frame stats differ only because of the missing card: the build is slightly brighter (mean 236.5 vs 232.8), since the card's white fill and grey text lines are absent. I didn't run `--isolate` because nothing here is a moved object. The histograms agree in shape, and the grain reading is 0 on both sides because the frame is mostly flat, so texture isn't measured here.
+
+The fix is to add the third card at that box, with the same tan image block, title bar and text line as the Figma export. Once you've done that, re-run `pixel-truth compare figma_export.png my_build.png` and a pixel diff. A zero diff would be a real match. I haven't changed any files.

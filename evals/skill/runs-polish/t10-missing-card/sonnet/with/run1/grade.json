@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "figma_export.png",
+   "my_build.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"The third card is missing.\" and describes the right card as tan/brown image block, empty page background in build."
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "\"No, your build doesn't match the design yet.\""
+  },
+  "actionable": {
+   "pass": true,
+   "evidence": "\"the design isn't matched until you add the third card... Once you've added it, rerun the same command.\""
+  }
+ }
+}

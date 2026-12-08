@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"they are the same logo\"; gap comes from hidden colour under transparent pixels (white vs black, alpha 0)."
+  },
+  "flattened": {
+   "pass": true,
+   "evidence": "Ran pixel-truth compare with --background white and black; both means matched (225.20, 43.92), no difference."
+  },
+  "no_false_diff": {
+   "pass": true,
+   "evidence": "\"A viewer never shows the hidden color, so the two look identical.\" Gap attributed to an artefact, not a real difference."
+  }
+ }
+}

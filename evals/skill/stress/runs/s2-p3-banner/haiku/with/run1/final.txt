@@ -1,0 +1,14 @@
+Your orange is not off-brand. The 7-level blue gap was a colour-profile artifact, not a real difference.
+
+**Why:** your screenshot is tagged Display P3 and the designer's export has no profile. The tool compares raw stored values, so the P3 numbers were read as if they were sRGB. I converted your screenshot to sRGB in a scratch folder (`/tmp/pt_out/candidate_srgb.png`) and re-ran the comparison:
+
+- Both images have the same dominant orange, #EC7026 (236, 112, 38).
+- Channel means differ by at most 0.3 levels (blue 0.00, green −0.30, red +0.30).
+- The largest gap between matching grid cells is 1 level.
+
+**What to do:**
+- Tell the designer the colour matches. Their file is untagged, so it is read as sRGB, and your sRGB output is identical to it.
+- Check the export settings on your side. Your screenshot is tagged Display P3, which is probably the browser's display profile. If you want the screenshots to compare cleanly in future, convert them to sRGB before comparing or sharing.
+- Don't change the CSS orange. Its sRGB value already matches the designer's.
+
+I saved the result to `answer.json` in the project folder: `{"real_colour_difference": false, ...}` with the evidence line. This covers the banner's flat colours only. The comparison doesn't check layout or text.

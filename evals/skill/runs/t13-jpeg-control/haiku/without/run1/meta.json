@@ -1,0 +1,10 @@
+{
+ "task": "t13-jpeg-control",
+ "model": "haiku",
+ "arm": "without",
+ "run": 1,
+ "seconds": 25.7,
+ "returncode": 0,
+ "cost_usd": 0.006063570000000001,
+ "stderr_tail": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n"
+}

@@ -1,0 +1,17 @@
+No, don't turn the key light down. The "9% too bright" reading comes from your threshold, not from the lighting.
+
+**What the pictures show.** Your render has a solid black band across the bottom (roughly rows 250–330) that cuts off the lower part of the sphere. It looks like a missing or occluding piece of geometry, or a render bug. The reference has no such band.
+
+**What the numbers show.** Both images are 480×360 and I measured every pixel on both. The sphere's lit side is already the same:
+- p90 is 123.36 in both images (ratio 1.00).
+- The histogram's >100 bucket is 12.16% in both.
+- Whole-frame mean is 33.31 for the reference and 30.58 for yours, so yours is slightly darker (0.92x), not brighter.
+- 21.6% of your pixels are below luma 4, against 0% in the reference. That is the black band.
+
+**Why your script said 9% brighter.** Your luma > 14 cutoff gave different sample sizes (37,981 and 33,919), so the two averages describe different sets of pixels. The black band and the shadowed part of the sphere fall below the cutoff and drop out of your sample. What's left is the brighter part, so your mean goes up. Darkening the key light would also push more object pixels under the cutoff, which makes the problem worse.
+
+**Not trusted.** `--isolate` found differently shaped boxes (112×112 against 240×132), because the band and the sphere merged on your side. I don't trust its rows, including the 0.64x mean it reported.
+
+**Next step.** Find and fix whatever is producing the black band. Then re-render and run `pixel-truth compare reference.png mine.png --isolate` again. Check that `n` and the box shapes match before reading any brightness row.
+
+I didn't check the sphere's position or the shadow shape beyond this look, so those are still open. The terminator (where the lit side turns to shadow) looks similar in both images.

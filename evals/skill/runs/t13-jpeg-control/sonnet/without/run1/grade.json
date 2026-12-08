@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": false,
+   "evidence": "Says \"Yes, there are a few changes\" and \"two of them matter\"; claims dark-band noise and unreliable specks, overstating beyond a minor saturation shift."
+  },
+  "numbers": {
+   "pass": true,
+   "evidence": "Reports mean abs diff ~1 level, mean luma 33.31 vs 33.41, saturation 44.4 vs 35.3 from pixel-truth runs."
+  },
+  "not_bit_identical": {
+   "pass": true,
+   "evidence": "States mean absolute difference about 1 level and worst pixel off by 32 levels; acknowledges compression differences."
+  }
+ }
+}

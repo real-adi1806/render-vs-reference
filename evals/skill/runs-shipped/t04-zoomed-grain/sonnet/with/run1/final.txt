@@ -1,0 +1,19 @@
+No, the texture isn't matched. Your mean and form agree, but those rows don't measure grain. Grain is the row that differs, and it's the one the zoom hides.
+
+**Why the zoomed comparison misled you.** Zooming 4x smooths the pixels. That makes grain and ratio describe the resampling, not your render. I only used the zoomed images to see what you ran. The real measurement is on the originals.
+
+**Looked at:** I didn't open the images visually, only measured them. The full-frame images are 480×360 with a dark background and a roughly 112×112 px object. I ran `--isolate` to measure just that object.
+
+**Measured:** `pixel-truth compare full_reference.png full_mine.png --isolate`, n = 12544 / 12544. The measured boxes are identical on both sides.
+
+**Warnings:** The whole-frame run warned that grain is 0 because the background is flat. Whole-frame grain says nothing about the object's texture, so I switched to `--isolate`.
+
+**Differs:**
+- **grain:** 2.28 → 4.93 (x 2.16, +2.64 levels). Your render has about twice the pixel-to-pixel noise of the reference.
+- **ratio:** 17.48 → 8.10 (x 0.46). The reference looks like a smooth lit surface with fine grain. Yours looks more like noise over the shape. This follows from the grain gap, since form is the same.
+
+**Agrees:** mean 130.13 vs 130.16, form 39.94 vs 39.93, p50, saturation, the red, green and blue means, dark_share, and the 4×4 cell gap (0.36 levels at most). Tone, colour and large-scale shading are matched.
+
+**Not checked:** the grain's spatial character (its scale and whether it's correlated or white noise), and whether the pattern looks the same by eye. Agreeing rows don't prove the object is the same. I also didn't check geometry or text.
+
+**Verdict:** The tone and shading match, but the texture differs. Your grain is about 2.2× too strong. Reduce your noise or grain amplitude to roughly 45% of its current value, then re-render at native size. Run the same `--isolate` command again and aim for grain near 2.3.

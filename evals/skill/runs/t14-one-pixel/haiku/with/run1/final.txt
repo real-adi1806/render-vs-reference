@@ -1,0 +1,8 @@
+**Not yet.** Your build is still one pixel off horizontally. It's 1px to the right of the reference.
+
+- **Looked at:** both images at native size (800x600). Mine is shifted right: "Fixture" starts at x≈61 versus x≈60, the nav links and the left edge of the hero text sit 1px further right, and the cards are offset the same way.
+- **Measured:** I searched integer shifts from -3 to +3 px in each axis and compared the overlapping pixels. The best match is dx=+1, dy=0, with a mean absolute difference of 0.000. Shifting mine one pixel left makes the overlapping area identical to the reference. Without a shift the difference is 1.61, and vertical alignment is already correct.
+- **Why `pixel-truth compare` didn't catch it:** it reports brightness, saturation and texture, and those are the same for a shifted image (mean 232.81 vs 232.80, identical histograms). It doesn't check alignment, so a matching report says nothing about position.
+- **Not checked:** I don't have your source or CSS, so I can't say which element or offset causes the shift. Hover, focus and other states are also unchecked.
+
+**Verdict:** differs by a 1px horizontal offset (build is +1px right). Apart from that offset, the frame is pixel-identical to the reference. Shift the layout one pixel left, or check whether your last change moved it the wrong way, then re-capture and re-run the shift check.

@@ -1,0 +1,13 @@
+**No, your build doesn't match the design yet. The third card is missing.**
+
+The design has three cards in the row at the bottom. Your build has only two, and the right-hand area where the third card should sit (the brown/tan one, at about x=540–760) is empty page background.
+
+**Looked at:** both images at native size, 800×600.
+
+**Measured:** `pixel-truth compare figma_export.png my_build.png`, n = 480000 on both sides, so the sample sizes agree.
+- **Differs:** mean luma went from 232.81 to 236.52 (×1.02), and the blue channel is the largest gap. The candidate is slightly lighter because a card is missing. The 4×4 grid check puts the biggest gap at column 4, row 3, which is where the third card sits.
+- **Agrees:** p10, p50, p90 and saturation are identical. The header, headline, text bars, button and the first two cards look identical by eye, so your spacing and colour fixes appear to have worked on those.
+
+**Not checked:** the pixel-level alignment of the elements that look the same. I only compared them by eye and with whole-frame statistics. I also haven't checked text content, hover states or other viewports.
+
+**Verdict:** it differs in the missing third card. Add it, with the tan image block, the dark title bar and the grey subtitle bar. Place it at x≈540, the same 250px spacing as the other cards. Then re-run the same command.

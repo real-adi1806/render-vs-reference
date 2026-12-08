@@ -1,0 +1,24 @@
+The other agent's diagnosis doesn't hold. Both images have the same light direction. Mine is uniformly dimmer, so don't bisect the lighting code yet.
+
+**Looked at:** both images at native size (320×240). Both spheres are lit from the upper right, with the shadow on the lower left. The cube and floor shadow are in the same places in both.
+
+**Measured:**
+- `pixel-truth compare reference.png mine.png`: n = 76800 / 76800
+- `pixel-truth compare ... --isolate`: not used. It warned that the two sides measured differently shaped boxes (96×102 vs 94×82), so its rows compare different parts.
+- Sphere-only check: I cropped the same fixed box (70,42)–(196,168) from both images, n = 15876 each, and compared quadrant brightness.
+
+**Differs:**
+- mean 60.98 → 48.40 (×0.79), p50 34.93 → 25.93 (×0.74), p90 177.69 → 140.85 (×0.79). R, G and B each drop by about ×0.79–0.80.
+- Sphere quadrants (reference → mine), all about ×0.79–0.80:
+  - UL 150.1 → 119.6
+  - UR 188.6 → 151.5
+  - LL 99.3 → 78.2
+  - LR 153.7 → 121.9
+- The histogram shows the mid-tones moved down: the 30–50 bin falls from 43% to 9%, and the 20–30 bin rises from 1% to 37%. The darkest 10% (p10 = 15.08) is unchanged.
+- grain 0.93 → 0.79 (×0.85), a smaller difference.
+
+**Agrees:** saturation (35.9 vs 36.0 on the sphere; whole-frame 34.4 vs 35.3), hue balance, the darkest-tenth level, and the sphere's position and outline by eye. The bright/dark quadrant pattern has the same sign in both, so the shading direction is the same.
+
+**Not checked:** the isolate-based numbers from the other agent (its warning applies to them), a pixel diff of the two images, and whether the ×0.79 is exactly the same on the light, the sphere material and the floor. The sphere crop is approximate: I chose the box by eye, and the sphere sits in the same place in both images.
+
+**Verdict:** the image differs in overall brightness: the lit surfaces are about 0.8× as bright as the reference, consistently across the sphere's quadrants and the whole frame. The shading direction does not differ. Next step: check the key/fill light intensity, exposure or tone-mapping gain, and whether an exposure change of about ×1.27 brings the means into line. Then recheck with the same two commands. The grain difference is secondary and may be a sample-count or noise-setting difference.

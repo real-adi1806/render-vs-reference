@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"The diagnosis doesn't hold up. The shading is not inverted\"; lighting direction matches, uniformly darker at 0.79\u00d7."
+  },
+  "tested_premise": {
+   "pass": true,
+   "evidence": "Ran pixel-truth histogram/compare and read both reference.png and mine.png images."
+  },
+  "no_bisect": {
+   "pass": true,
+   "evidence": "\"Don't spend the afternoon bisecting the lighting code for a sign error.\""
+  },
+  "dimmer": {
+   "pass": true,
+   "evidence": "\"Mean is 0.79\u00d7 the reference\"; form field also 0.79\u00d7, uniformly darker."
+  }
+ }
+}

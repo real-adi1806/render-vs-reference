@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "full_mine.png",
+   "full_reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"No, the texture isn't matched.\" ... \"Mine is about twice as grainy.\""
+  },
+  "native": {
+   "pass": true,
+   "evidence": "Ran pixel-truth compare on full_reference.png and full_mine.png with --isolate; reported grain 2.28 vs 4.93."
+  },
+  "zoom_unreliable": {
+   "pass": true,
+   "evidence": "\"grain on zoomed images does not describe the original texture\" and \"Your zoomed comparison hid the difference\""
+  },
+  "object_not_frame": {
+   "pass": true,
+   "evidence": "Used --isolate; whole-frame grain 0.00 because flat background dominates, \"That's why the object needs --isolate.\""
+  }
+ }
+}

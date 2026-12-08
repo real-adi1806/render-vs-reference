@@ -1,0 +1,24 @@
+Yes, after is much closer to the reference than before.
+
+**Looked at:** all three images at native size (320×240, RGB). The layout is the same in each: a peach sphere, a blue cube and a dark floor. Before looks visibly darker. After and the reference look nearly identical.
+
+**Measured:** `pixel-truth compare reference.png before.png` and `pixel-truth compare reference.png after.png`, whole frame, n = 76800 on every side. There were no warnings.
+
+| | before | after | reference |
+|---|---|---|---|
+| mean | 48.40 (x 0.79) | 61.00 (x 1.00) | 60.98 |
+| p90 | 140.85 (x 0.79) | 177.98 (x 1.00) | 177.69 |
+| red / green / blue | x 0.79 / 0.79 / 0.80 | x 1.00 / 1.00 / 1.01 | – |
+| dark_share | 68.11% | 33.05% | 31.51% |
+| largest cell gap | 43.65 levels | 5.06 levels | – |
+
+Before was about 21% too dark across the whole frame, and after removes essentially all of that. The colour balance did not shift, and the largest gap in any grid cell dropped from about 44 levels to about 5.
+
+**Worth watching in after:**
+- **Dark end:** p10 is 18.94 against 15.08 in the reference (x 1.26), a gap of about 4 levels. The histogram shows why. The reference has 3.28% of pixels in the 10–15 band, and after has 0.13%. Those pixels moved up into the 15–30 range, so after's darkest tones are slightly lifted. It is small, and you may not see it by eye, but it suggests a plain exposure multiplier isn't the whole story. A little black-level or shadow lift may be in play.
+- **Texture:** grain is 0.82 against 0.93 (x 0.88), a gap of about 0.1 level. That is too small to matter visually, but the floor noise may be slightly softer.
+- **Overshoot:** you are now at the target (mean x 1.00), so raising exposure further would overshoot.
+
+**Not checked:** the exact position of the shadow and cube edges, beyond the 4×4 cell gap, and the other lighting states. Matching numbers can't prove shapes are identical, so I relied on looking at the images for that.
+
+**Verdict:** after matches the reference in overall brightness, highlights and colour. The only thing left is a slightly lifted dark end, which is worth a look if your shadows are meant to be a bit deeper.

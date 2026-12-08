@@ -1,0 +1,20 @@
+No, don't turn the key light down. The 9% gap comes from your mask, not from your object being too bright.
+
+I measured the same images in luma bands:
+
+| Luma band | Reference | Mine |
+|---|---|---|
+| >100 (the lit object) | 21,179 px, mean 158.75 | 21,179 px, mean 158.75 |
+| 30–100 | 9,632 px, mean 65.4 | 8,995 px, mean 67.4 |
+| 15–30 | 7,169 px | 3,771 px |
+| <4 (pure black) | 0 px | 37,397 px |
+
+- **The bright part matches.** The pixel count and mean are identical, and so is p90 (123.36 on both). Turning the light down 10% would make your highlights wrong.
+- **The mask admits different pixels.** The reference has about 3,400 more pixels in the dim 15–30 band, which looks like glow or falloff. Your render lacks them. Those pixels are all below the mean, so leaving them out pushes your masked mean up. That accounts for 108.9 vs 118.8, and for the 37,981 vs 33,919 pixel counts. My own recomputation gave 109.9 vs 119.4, so the exact luma weights differ slightly from your script's. The gap is the same either way.
+- **Your background is different.** The reference background is a flat luma of about 12. In yours, about 22% of the frame is pure black (luma 1) and the rest is about 12. Your 14 cutoff handles both, but the background is still not the same, so check how it differs. `pixel-truth compare` also reports your whole-image blue as lower (−3.8) and the reference's p10 as 12 against your 1.
+
+`--isolate` was no help here. It boxed different regions on the two sides (112×112 vs 240×132), so ignore that output.
+
+Before touching the light, find out why the 15–30 fringe is thinner in yours and where the black region comes from. Candidates are the ambient or fill light, a glow or bloom pass, a background or world-colour setting, or a missing falloff or shadow-softness setting. Then compare the two images with a fixed region (the same crop on both) instead of a threshold mask.
+
+I didn't open the images visually, so I can't say what the black region or the missing fringe actually is.

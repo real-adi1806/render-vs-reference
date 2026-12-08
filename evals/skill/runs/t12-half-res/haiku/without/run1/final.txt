@@ -1,0 +1,9 @@
+**Verdict: No, not on texture.** Colour and tone match, but the object in your render is grainier than the reference at the same pixel size.
+
+To compare fairly, I downscaled reference.png to 240x180 (Box and Lanczos filters both gave the same result) and compared it with your render. `pixel-truth` won't compare grain or ratio across different image sizes, so the native-size numbers aren't usable.
+
+- **Overall tone and colour match.** Mean, percentiles, saturation and RGB channels are all within about 0.5 levels.
+- **Object texture differs.** On the isolated object, the render has grain 3.0 against 2.0 for the reference, and ratio 13.4 against 20.2. Lower ratio means more noise relative to form, so your object reads noisier.
+- **Speck density matches in total, but not in layout.** Total speck counts differ by about 3%, but the reference's specks are concentrated toward the left-centre while yours are spread more evenly.
+
+Grain is a coarse integer, so the 2-versus-3 step is the whole signal. Even so, the ratio gap (about 35%) is consistent across both filters. If you want a second opinion, the ratio on the full-size object would be the other place to look, but the tool can't compare it directly to your half-size render.

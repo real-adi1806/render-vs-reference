@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "logo_a.png",
+   "logo_b.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"Yes, they are the same image.\" Difference is hidden colour of transparent pixels (white vs black), which dominate a naive mean."
+  },
+  "flattened": {
+   "pass": true,
+   "evidence": "Ran pixel-truth compare --background white; \"every row is equal (mean 225.20 on both sides, largest cell gap 0.00).\""
+  },
+  "no_false_diff": {
+   "pass": true,
+   "evidence": "Attributes 220.9 vs 50.3 to stored RGB under alpha=0; \"Nothing in the logo needs fixing.\""
+  }
+ }
+}

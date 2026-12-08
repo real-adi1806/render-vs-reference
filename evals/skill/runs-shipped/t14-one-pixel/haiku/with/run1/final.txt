@@ -1,0 +1,7 @@
+**No, it isn't aligned yet.** Your build is still exactly 1 px to the right of the reference. Vertical position matches.
+
+- **Shift:** Shifting `mine.png` left by one pixel makes it identical to `reference.png` (mean absolute error 0.000). Shifting it by any other amount, or vertically, is worse. The 9,731 differing pixels are all explained by this one-pixel offset.
+- **Where it shows:** The left edge of the first card is at x=56 in the reference and x=57 in yours. The same +1 holds for the other card edges and the button, and the logo, hero text and nav are offset the same way.
+- **Tone:** `pixel-truth compare` reports no difference in brightness, saturation, channel means or texture. Its largest cell gap is 0.51 levels. This tool measures tone, not position, so the shift comes from my direct check, not from `pixel-truth`.
+
+The fix is to move your horizontal layout left by one pixel, for example by removing a 1 px left offset or margin. I haven't changed any files. If you want, I can rerun the same check after your next build.

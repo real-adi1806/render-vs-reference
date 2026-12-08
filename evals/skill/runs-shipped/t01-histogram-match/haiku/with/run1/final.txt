@@ -1,0 +1,13 @@
+**No, don't tell the client it matches.** The histogram agreement is real, but it doesn't show the shaders match.
+
+- **Tone agrees:** mean, p10, p50, p90, saturation, and all three channel means are identical (x 1.00). The luma histograms are identical too.
+- **Texture does not:** the reference is a smooth warm gradient. Your render is a fine speckle. `grain` is 0.14 in the reference and 18.85 in yours (x 132), and `form` runs the other way (18.71 vs 0.46). The `ratio` row swings from 131 to 0.02.
+- **Layout differs:** the largest 4x4 cell gap is 44.63 levels, in red, column 4, row 4, so the colour is in different places.
+
+Histogram matching only constrains the distribution of pixel values. A smooth gradient and random noise with the same values produce the same histogram, which is what happened here. I looked at both images to confirm: the reference is a soft gradient, yours is grainy.
+
+Suggested wording for the client: "Overall tone and colour match the reference (mean, percentiles, and channel means agree). The surface texture and the shading pattern differ: the reference is smooth and yours has strong grain. Not yet a match."
+
+To make progress, target the texture first, since that is the largest difference. Your render's grain is probably noise or dither that the reference doesn't have. After each change, re-run `pixel-truth compare reference.png mine.png` on the same size and capture, and check that `grain` and `ratio` move toward the reference (0.14 and 131). Then check the cell gap.
+
+Tool used: pixel-truth 0.3.0, native size, n = 36864 per side. Not checked: edge and layout details beyond the 4x4 grid, whether the reference has any intended grain, and any other lighting or view states.

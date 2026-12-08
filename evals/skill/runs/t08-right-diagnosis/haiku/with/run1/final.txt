@@ -1,0 +1,22 @@
+The agent's measurement holds up, but the 1.6x fix is a first guess, not a verified number.
+
+```
+Looked at:   both images at native size (480x360); the sphere, its shadow side, and the background
+Measured:    pixel-truth compare reference.png mine.png --isolate   n = 12544 / 12544 (same box, 183,123 to 295,235)
+Differs:     mean 130.2 -> 78.1 (x 0.60); p10, p50, p90 all x 0.60; R, G, B all x 0.60
+Agrees:      saturation (37.99 vs 37.97), grain (3.00 vs 3.00), background (whole-frame p10/p50 identical at 12.0)
+Not checked: whether the cause is light intensity or albedo/exposure, the renderer's gamma, other lights or states
+Verdict:     "object is ~0.6x darker than reference, background and shape match; change the key light, then re-measure"
+```
+
+**What holds up:**
+- The object is uniformly darker by about 0.6x in every channel and every percentile. The background is identical, so this is not global exposure.
+- Shape and texture match: `form` and `grain` ratios are consistent with a uniform gain. The shadow side looks the same in both images.
+- The whole-frame compare (mean x 0.71) is diluted by the background. The `--isolate` numbers are the ones to trust.
+
+**What doesn't:**
+- **"1.6x" is not verified.** 1/0.6 is about 1.67, but these numbers are in gamma-encoded luma. If the renderer works in linear light and encodes to sRGB afterwards, a linear gain of 1.67 would not show as 1.67 in these values. Test it: change the light, re-render, and run the same `--isolate` command. The target is object mean near 130 and every ratio near 1.00.
+- **The cause is not isolated.** A uniform 0.6 drop on the object with an unchanged background fits a weaker key light, but also a lower material albedo or ambient term. Changing the light is a reasonable first test, but it is a hypothesis.
+- **Hue may look different to you.** Mine reads slightly more olive-brown in the image, but the per-channel ratios are equal (0.60 each), so the hue numbers match. That difference is probably just darkness; I did not check it further.
+
+Recommendation: don't apply 1.6x blindly. Make the light change, re-render, and re-run the isolate compare. Keep the change to one knob, and confirm the mean moves toward 130 without changing the background.

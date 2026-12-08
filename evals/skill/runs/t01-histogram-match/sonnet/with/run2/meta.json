@@ -1,0 +1,10 @@
+{
+ "task": "t01-histogram-match",
+ "model": "sonnet",
+ "arm": "with",
+ "run": 2,
+ "seconds": 9.8,
+ "returncode": 0,
+ "cost_usd": 0.0634312,
+ "stderr_tail": ""
+}

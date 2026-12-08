@@ -1,0 +1,56 @@
+[
+ {
+  "id": "hy1-washed-out",
+  "model": "sonnet",
+  "run": 1,
+  "should_trigger": true,
+  "triggered": true,
+  "correct": true,
+  "cost_usd": 0.0764706
+ },
+ {
+  "id": "hy2-warmer",
+  "model": "sonnet",
+  "run": 1,
+  "should_trigger": true,
+  "triggered": true,
+  "correct": true,
+  "cost_usd": 0.0706757
+ },
+ {
+  "id": "hy3-own-script",
+  "model": "sonnet",
+  "run": 1,
+  "should_trigger": true,
+  "triggered": true,
+  "correct": true,
+  "cost_usd": 0.06885849999999999
+ },
+ {
+  "id": "hn1-greyscale",
+  "model": "sonnet",
+  "run": 1,
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.040911899999999994
+ },
+ {
+  "id": "hn2-dimensions",
+  "model": "sonnet",
+  "run": 1,
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.0356905
+ },
+ {
+  "id": "hn3-stitch",
+  "model": "sonnet",
+  "run": 1,
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.0413697
+ }
+]

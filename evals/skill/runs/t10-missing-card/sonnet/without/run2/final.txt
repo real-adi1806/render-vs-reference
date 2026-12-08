@@ -1,0 +1,7 @@
+No, it doesn't match yet. Your build is missing the third card. The design has three cards in the row, and yours stops after two.
+
+The third card should sit at about x=540–760, y=380–560. It has a tan/brown image block (about #BC9677), a dark title bar and a light grey subtitle bar. Everything else lines up: the header, the heading, the grey text lines, the button, and the first two cards.
+
+The measurements agree with this. The whole-image stats are nearly identical, and the one real difference is in the right-hand columns of the lower area. There the build is brighter, because the card is absent. The largest gap is 32.8 levels in blue, in column 4, row 3 of a 4×4 grid. That is where the missing tan card would be.
+
+Since you fixed spacing and colours, the fix is probably to add the third card, or to check whether it's wrapping or being hidden by overflow. A third card at the same 250px spacing would land exactly at x=540.

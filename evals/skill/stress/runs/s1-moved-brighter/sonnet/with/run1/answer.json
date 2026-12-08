@@ -1,0 +1,1 @@
+{"match": false, "sphere_brightness_ratio": 1.12, "note": "Sphere is ~12% brighter in candidate (mean luma 135.4 vs 120.6); the 15% darker frame is only because the sphere is smaller (r~57 vs ~94 px), so do not raise exposure."}

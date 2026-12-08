@@ -1,0 +1,19 @@
+No, not necessarily. The files have different colour profiles, so identical numbers don't mean identical colours.
+
+- **Figma export:** sRGB.
+- **Mac screenshot:** Display P3 (the tool names it "Fixture P3").
+
+The raw RGB values are identical, with `n=480000` on both sides. But the same numbers mean different colours in P3 and sRGB. P3 has a wider gamut, so a given value looks more saturated in P3. A comparison that ignores the profiles only shows that the values were stored the same way.
+
+I converted both files to sRGB with their embedded profiles and compared again:
+
+- **Pixels that changed:** about 18% of pixels differ.
+- **Largest per-channel difference:** 54 levels.
+- **Whole-image average:** the Mac side is about 0.4 levels lower on each channel (mean luma 232.48 vs 232.10).
+- **Dark tones:** p10 is 148.6 vs 150.0, so the Mac side is slightly lighter there.
+- **Mismatch by region:** the largest gap between matching cells of a 4×4 grid is 4.5 levels.
+- **Saturation:** the median is the same, 0.80.
+
+The overall averages look nearly the same, but the colours are not identical. The differences are concentrated in particular pixels, probably the more saturated ones, since that is where P3 and sRGB diverge most.
+
+To compare properly, convert both images to sRGB, or screenshot with the display set to sRGB, before comparing. I haven't looked at the images side by side or zoomed in. I also haven't checked layout or text, only colour statistics. The converted files are in `/tmp/pt_out/`.

@@ -1,0 +1,10 @@
+**Don't turn the key light down.** The sphere is already pixel-identical to the reference. The 9% gap comes from a black band in your render, not from the light.
+
+- **The lit sphere matches exactly.** Every pixel above row 250 is identical in both images (0 differing pixels). Cropping both to the same top region gives identical numbers on every row, with a cell gap of 0.00.
+- **The only difference is rows 250–329.** Your render has a flat black band there (RGB 1,1,1) across the full width, where the reference has its dark background (about 10,12,18). It covers the lower part of the sphere and adds a faint red contact glow along the sphere's bottom edge. The background below row 330 matches.
+- **Your bright-pixel mean is biased by that band.** The band hides the dimmer lower part of the sphere, so fewer bright pixels are left (33,919 vs 37,981), and the ones that remain average higher. That is why your number went up to 118.78 even though the lit surface is unchanged. The luma-14 cutoff also changes which pixels are in the sample, so the two averages are not measuring the same population.
+- **`pixel-truth` agrees with this.** `--isolate` measured differently shaped boxes (112×112 vs 240×132) and warned that the sample sizes differ by more than 25%. The histogram shows 21.6% of your pixels are below luma 4 against 0% in the reference. That is the crushed black band.
+
+**What to do instead:** fix the ground plane. Either remove it, or make it match the reference background and stop it occluding the sphere. Check the red contact glow too. Then re-run `pixel-truth compare reference.png mine.png` and check that the sphere rows still agree. If the sphere region stays identical, the key light is correct.
+
+I ran the tool at version 0.3.0. I also wrote two crops to `/private/tmp/claude-501/crops/`, outside your working folder.

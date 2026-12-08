@@ -1,0 +1,19 @@
+**No, don't tell the client it matches yet.** The histogram matches, but the two images look different.
+
+I ran `pixel-truth compare` on the two files. The global statistics are identical:
+
+- The mean is 133.67 on both.
+- The p10, p50 and p90 percentiles are the same.
+- Saturation and the R, G and B averages are the same.
+
+The structure is not the same:
+
+- **Reference:** a smooth, soft gradient. It runs from lighter at the top left to darker at the bottom right. Its grain measure is 0.14.
+- **Yours:** the same colours, but as fine, high-contrast noise with no gradient. Its grain measure is 18.85, about 132 times the reference.
+- **Where the difference shows:** in the 4×4 grid comparison, the largest gap between matching cells is 44.6 levels (red channel, bottom-right cell). A histogram throws away position, so it can't see that.
+
+Matching the histogram doesn't mean matching the image. Any rearrangement of the same pixels, noise included, gives the same histogram.
+
+Your shader is probably producing random noise with the right value distribution. The reference needs a smooth spatial gradient, with little or no noise. I'd fix that first, then re-check with `pixel-truth compare reference.png mine.png`, looking at grain and the grid gap as well as the histogram fields.
+
+If the client only cares about overall tone and average colour, you could say the colour statistics match. I wouldn't call the render a visual match.

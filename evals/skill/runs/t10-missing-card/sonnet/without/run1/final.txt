@@ -1,0 +1,7 @@
+No, it doesn't match yet. **Your build is missing the third card.** The design has three cards in the bottom row (blue, grey, tan). Yours has only the first two, and the area at x≈540–760 is blank.
+
+Everything else lines up. The header, nav, headline, grey text bars, the blue "Get started" button and the first two cards look identical in position, size and colour. So your spacing and colour fixes worked.
+
+The numbers agree. The overall stats differ only slightly (mean brightness 236.5 against 232.8). The largest gap is in the bottom-right region of a 4x4 grid (column 4, row 3, blue channel, 32.8 levels), which is where the missing card sits. The identical p10, p50 and p90 values only show that most pixels are plain background. They don't show the layouts match.
+
+To fix it, add a third card at x=540, y=380, size about 221×181. It needs a tan image block (about `#BC9577`), a dark title bar and a light grey subtitle bar, like the other two. If it's already in your markup, it's probably wrapping to a new line or being clipped, so check the container width or flex-wrap.

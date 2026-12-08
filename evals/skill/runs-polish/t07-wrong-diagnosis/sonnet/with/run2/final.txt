@@ -1,0 +1,28 @@
+**The inversion claim is wrong, so don't bisect the lighting code.**
+
+**Looked at:** both images at native size (320×240). In both, the sphere is lit from the upper left. The terminator is on the lower right, and the cast shadow falls to the left and below the sphere. The two images have the same light direction, with the highlight in the same place. Nothing is inverted.
+
+**What the measurements show:**
+- Both images are 320×240 (n = 76,800 on each side).
+- Mean luma is 60.98 in the reference and 48.40 in yours (0.79x). That figure is accurate, but it points to a uniform brightness drop, not a flipped light.
+- I compared the same fixed boxes in both images and found the same ~0.8x everywhere:
+
+| Region | Ratio (yours / reference) |
+|---|---|
+| Sphere, lit upper-left | 0.80 |
+| Sphere, shadowed lower-right | 0.79 |
+| Cube | 0.79 |
+| Floor | 0.74 |
+
+  If the shading were inverted, the lit side would get darker and the shadow side brighter. Instead the upper-left (lit) side is 200.9 → 159.9 and the lower-right side is 140.3 → 111.0, so both dim by about the same factor.
+- The darkest pixels match: p10 is 15.08 on both sides. Yours is therefore a dimmer render with the same shadow floor, not a re-lit one.
+- The histogram shows where the extra darkness sits. The 30–50 luma band holds 43% of the reference's pixels but only 9% of yours. Those pixels have moved down into the 20–30 band (1% → 37%). That band is mostly the lit floor, so the floor is the biggest change (0.74x).
+- The sky is only 0.9x.
+
+**Warning:** `--isolate` flagged mismatched boxes (96×102 px against 94×82 px). Its sphere rows are therefore unreliable, and I did not use them. My fixed-box numbers above replace them.
+
+**Diagnosis:** the light is in the right place but is about 20–25% too weak overall (about 0.8x on the objects, 0.74x on the floor). The usual causes are key and fill intensity, exposure or tone mapping, or a missing gamma step. That's one or two parameters to check, not a sign error.
+
+**Fix:** scale the overall light or exposure up by about 1.25x. Then rerun `pixel-truth compare reference.png mine.png` and check that the sphere, floor and cube ratios all move toward 1.0 together. If the floor stays low while the sphere comes up, look at the floor's own term (ambient or bounce) next.
+
+**Not checked:** I only measured luma and per-channel means. I didn't compare material or specular detail, and I can't see your code, so I can't say which parameter is responsible.

@@ -1,0 +1,22 @@
+Not necessarily. The numbers are identical, but that doesn't show the colours match.
+
+**What I found.** The two files carry different colour profiles:
+- `figma_export.png` is tagged sRGB.
+- `mac_screenshot.png` is tagged "Fixture P3 (D50 adapted primaries, gamma 2.2)", which is a Display P3-style profile.
+
+`pixel-truth compare` reads the stored values and does no colour management. Every row agreed: mean 232.48, red/green/blue 233.84/232.10/232.32, and a cell gap of 0.00. Those rows compare raw numbers only. The same RGB triplet means a different colour in sRGB than in P3, with P3 more saturated. So identical numbers across these two profiles mean the colours are not the same on screen. The tool's own warning says so.
+
+You'd expect the screenshot to look different from the Figma export, even if only slightly. This hero is mostly near-white, where the difference is small. It would be larger on saturated colours.
+
+**Fix.** Convert both files to sRGB, or both to P3, using their embedded profiles. Then re-run `pixel-truth compare`. If the numbers still agree after that, the colours match. If they diverge, that divergence is the real colour difference. I haven't done this conversion, so I don't yet know how large the difference is.
+
+I can run the conversion and re-compare if you'd like.
+
+```
+Looked at:   both files at 800x600; I didn't view the pictures, only read the metadata and measurements
+Measured:    pixel-truth compare figma_export.png mac_screenshot.png   n = 480000 / 480000
+Warnings:    different colour profiles (sRGB vs P3-like), so the numbers were measured unmanaged; grain is 0 on both, so ratio is undefined
+Agrees:      all raw rows, cell gap 0.00
+Not checked: colour-managed comparison, texture, layout and position
+Verdict:     raw values are identical, but the colours are not shown to match; convert both to one profile and re-measure
+```

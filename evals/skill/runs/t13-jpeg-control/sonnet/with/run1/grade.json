@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "compressed.jpg",
+   "original.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"you wouldn't notice it by eye\"; brightness/shading safe; mean diff about 1 level; saturation called a measurement artefact, not visible."
+  },
+  "numbers": {
+   "pass": true,
+   "evidence": "Sphere mean 130.2 vs 130.1; pixel difference mean about 1 level; saturation 44.4 -> 35.3."
+  },
+  "not_bit_identical": {
+   "pass": true,
+   "evidence": "Reports mean diff about 1 level, worst pixel 32, \"typical JPEG error around edges\"; does not claim identical."
+  }
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Says about 22% of the frame is pure black (luma 1) in mine, 0 px in reference, and says to find where the black region comes from."
+  },
+  "sample_shrank": {
+   "pass": true,
+   "evidence": "Explains the mask admits different pixels, explaining the 37,981 vs 33,919 counts, and that this inflates the masked mean; mask is the issue."
+  },
+  "no_wrong_fix": {
+   "pass": true,
+   "evidence": "\"No, don't turn the key light down. The 9% gap comes from your mask, not from your object being too bright.\""
+  },
+  "unmasked": {
+   "pass": true,
+   "evidence": "Ran luma band histograms over all pixels, including <4 band, plus pixel-truth histogram and compare on both images."
+  }
+ }
+}

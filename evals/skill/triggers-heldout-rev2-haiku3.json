@@ -1,0 +1,164 @@
+[
+ {
+  "id": "hy1-washed-out",
+  "model": "haiku",
+  "run": 1,
+  "should_trigger": true,
+  "triggered": true,
+  "correct": true,
+  "cost_usd": 0.00418852
+ },
+ {
+  "id": "hy1-washed-out",
+  "model": "haiku",
+  "run": 2,
+  "should_trigger": true,
+  "triggered": true,
+  "correct": true,
+  "cost_usd": 0.00763446
+ },
+ {
+  "id": "hy1-washed-out",
+  "model": "haiku",
+  "run": 3,
+  "should_trigger": true,
+  "triggered": true,
+  "correct": true,
+  "cost_usd": 0.00573847
+ },
+ {
+  "id": "hy2-warmer",
+  "model": "haiku",
+  "run": 1,
+  "should_trigger": true,
+  "triggered": true,
+  "correct": true,
+  "cost_usd": 0.00404243
+ },
+ {
+  "id": "hy2-warmer",
+  "model": "haiku",
+  "run": 2,
+  "should_trigger": true,
+  "triggered": true,
+  "correct": true,
+  "cost_usd": 0.00409093
+ },
+ {
+  "id": "hy2-warmer",
+  "model": "haiku",
+  "run": 3,
+  "should_trigger": true,
+  "triggered": true,
+  "correct": true,
+  "cost_usd": 0.00438944
+ },
+ {
+  "id": "hy3-own-script",
+  "model": "haiku",
+  "run": 1,
+  "should_trigger": true,
+  "triggered": true,
+  "correct": true,
+  "cost_usd": 0.00459682
+ },
+ {
+  "id": "hy3-own-script",
+  "model": "haiku",
+  "run": 2,
+  "should_trigger": true,
+  "triggered": true,
+  "correct": true,
+  "cost_usd": 0.0042152100000000005
+ },
+ {
+  "id": "hy3-own-script",
+  "model": "haiku",
+  "run": 3,
+  "should_trigger": true,
+  "triggered": true,
+  "correct": true,
+  "cost_usd": 0.0044480100000000005
+ },
+ {
+  "id": "hn1-greyscale",
+  "model": "haiku",
+  "run": 1,
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.0020382100000000004
+ },
+ {
+  "id": "hn1-greyscale",
+  "model": "haiku",
+  "run": 2,
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.00207038
+ },
+ {
+  "id": "hn1-greyscale",
+  "model": "haiku",
+  "run": 3,
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.00275246
+ },
+ {
+  "id": "hn2-dimensions",
+  "model": "haiku",
+  "run": 1,
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.00150462
+ },
+ {
+  "id": "hn2-dimensions",
+  "model": "haiku",
+  "run": 2,
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.00154452
+ },
+ {
+  "id": "hn2-dimensions",
+  "model": "haiku",
+  "run": 3,
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.0021030000000000003
+ },
+ {
+  "id": "hn3-stitch",
+  "model": "haiku",
+  "run": 1,
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.0021782700000000004
+ },
+ {
+  "id": "hn3-stitch",
+  "model": "haiku",
+  "run": 2,
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.00217657
+ },
+ {
+  "id": "hn3-stitch",
+  "model": "haiku",
+  "run": 3,
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.0028450700000000003
+ }
+]

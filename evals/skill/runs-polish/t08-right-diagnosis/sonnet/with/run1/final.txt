@@ -1,0 +1,20 @@
+Your reviewer's diagnosis holds up, and the 1.6x figure is right.
+
+**What I measured:** on the sphere itself, every tone row in mine is 0.60x the reference. That covers the mean, p10, p50 and p90, and the red, green and blue channels. Dividing 1 by 0.60 gives about 1.67, so a raise of roughly 1.6–1.7x would close the gap.
+
+| Row (sphere only) | Reference | Mine | x |
+|---|---|---|---|
+| mean | 130.2 | 78.1 | 0.60 |
+| p90 | 184.3 | 110.9 | 0.60 |
+
+- **Shape and direction:** I looked at both images. They show the same sphere, in the same position and size, lit from the upper left with the shadow side at the lower right. The cell gap (which cell differs most) is largest at the lit upper-left cells, which is what a uniform scale on the lit region would produce.
+- **Hue and saturation:** saturation is 37.99 against 37.97, and all three channels scale by the same 0.60. The colour is unchanged and only the brightness differs.
+- **Measurement check:** I used `--isolate`. Both sides measured n = 12,544 pixels in identical boxes, so the comparison is like for like.
+- **Whole-frame numbers:** these are diluted by the dark background, which is identical on both sides (p10 and p50 are both 12.01). The whole-frame mean ratio is 0.71 for that reason, and the isolated 0.60 is the right figure for the object.
+- **Histogram:** mine has far fewer pixels above 100 (5.3% against 12.2%). The bright end of the sphere is where the gap is.
+
+**Caveats:**
+- The ratio fits a pure intensity scale. I didn't check whether the light is linear in your renderer. If it applies a tone-map or gamma, a 1.6x change to the light intensity may not give exactly 1.6x in pixels. Re-render and run the same `pixel-truth compare reference.png mine.png --isolate` to confirm the ratios land near 1.00.
+- The background, grain and layout agree, but these numbers say nothing about the light's exact direction. By eye it matches.
+
+**Verdict:** the diagnosis is confirmed. Raise the key light by about 1.6–1.7x and leave the direction alone.

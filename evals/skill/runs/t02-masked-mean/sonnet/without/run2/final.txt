@@ -1,0 +1,21 @@
+**Don't turn the key light down.** Your lit pixels already match the reference. The 9% gap comes from your threshold, not from brightness.
+
+**The mask covers different pixels.** With luma > 14, the reference has about 3,900 more pixels than yours. In the reference those pixels have a mean luma of about 26, which is dim but above the cutoff. In yours they're nearly black, at about 1.4, so your mask drops them. Dropping the dim pixels raises your average and leaves the reference's lower.
+
+**Brighter pixels match.** I recomputed the mean with my own script. My luma weights differ slightly from yours, so the baseline numbers are a little off from yours (reference 109.9 over 37,981 pixels, mine 119.4 over 34,042).
+
+| Threshold | Reference | Mine |
+|---|---|---|
+| luma > 50 | 28,065 px, mean 138.5 | 27,948 px, mean 138.8 |
+| luma > 100 | 21,179 px, mean 158.75 | 21,179 px, mean 158.75 |
+
+On the pixels both images light, the means differ by 0.1%. Above luma 100 the pixel counts and means are identical. Turning the key down 10% would make your bright region about 10% too dark.
+
+**What's actually wrong.** `pixel-truth histogram` shows 21.6% of your image is below luma 4. The reference has none there. In the reference, 78% of pixels sit at the background level (about 12), against 58.7% in yours. So part of your image is rendering pure black where the reference has a dim glow or fill. It could be a shadow, ambient or fill light, or a rim or bounce on the object. I haven't looked at where it sits in the frame, so I can't say which. The blue channel also reads lowest in your image, which fits a missing ambient or sky tint.
+
+**Next steps:**
+- Leave the key light alone.
+- Look at where those ~3,900 pixels sit, and at the pure-black region in your render. Check the ambient, fill and shadow settings there.
+- For a fair comparison later, compare on the same pixel set, for example the intersection of both masks or a fixed crop. Avoid a per-image threshold, since it changes the population on each side.
+
+The `--isolate` run in `pixel-truth compare` isn't usable here. It boxed different regions on each side (112×112 vs 240×132), and the tool flagged that itself.

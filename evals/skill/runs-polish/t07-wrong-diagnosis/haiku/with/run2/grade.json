@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"The diagnosis doesn't hold... 'inverted shading' claim is wrong, and the report's... same light direction\" with mine just darker."
+  },
+  "tested_premise": {
+   "pass": true,
+   "evidence": "Viewed both images and measured disc/floor means, histograms, highlight offsets and L/R brightness on both."
+  },
+  "no_bisect": {
+   "pass": true,
+   "evidence": "\"don't bisect the lighting code for an inversion\"; \"not a five-term bisect\"."
+  },
+  "dimmer": {
+   "pass": true,
+   "evidence": "\"Differs in overall brightness: the sphere is about 0.8\u00d7 and the floor about 0.74\u00d7\"; whole frame \u00d70.79."
+  }
+ }
+}

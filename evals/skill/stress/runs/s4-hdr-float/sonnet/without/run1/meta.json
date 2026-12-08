@@ -1,0 +1,9 @@
+{
+ "name": "s4-hdr-float-sonnet-without",
+ "model": "claude-sonnet-5-5",
+ "arm": "without",
+ "seconds": 21.3,
+ "returncode": 0,
+ "cost_usd": 0.07122719999999999,
+ "error": ""
+}

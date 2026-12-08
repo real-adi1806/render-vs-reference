@@ -1,0 +1,16 @@
+**No, your build doesn't match the design yet.** The third card is missing.
+
+The design has three cards in the bottom row: blue, grey and tan. Your build has only the first two. The right-hand card, at roughly x=540–760, y=380–560, is empty page background. The header, headline, text bars, button and the first two cards look the same to my eye.
+
+The numbers agree with this:
+- **Whole-frame brightness:** mean is 232.81 in the design and 236.52 in your build (x 1.02). Your build is slightly brighter, which fits a card-sized area of tan and white being replaced by light background.
+- **Blue channel:** 235.12 in the design and 239.86 in your build.
+- **Biggest cell difference:** 32.78 levels, in blue, at column 4, row 3 of the 4×4 grid. That is the area where the third card should be.
+- **Rows that agree:** p10, p50, p90 and saturation are identical. That fits your spacing and colour fixes being right on the parts that are there.
+- **Sample size:** n is 480,000 on both sides, so the two were measured the same way.
+
+The grain warning (0 on both images) only means these are flat drawn pages. It doesn't affect the result.
+
+Not checked: text content and exact positions. I compared only by eye and by the whole-frame statistics. For a pixel-level check of the other elements after you add the card, use a pixel diff such as `pixelmatch` or `odiff`.
+
+To fix it, add the third card, with the tan swatch and the same title and subtitle bars. Place it at x≈540, with the same 250px pitch as the other cards. Then re-run `pixel-truth compare figma_export.png my_build.png` and check that the cell gap drops close to 0.

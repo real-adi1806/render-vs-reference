@@ -1,0 +1,36 @@
+**The report's central claim is wrong: the shading isn't inverted, so don't bisect the lighting code for a sign error.**
+
+**Looked at:** I opened both images at native size (320×240).
+- In both, the sphere is lit from the upper left, and the cast shadow falls to the lower left on the floor, away from the light.
+- The cube is lit the same way in both.
+- The light direction and the scene layout are the same.
+
+**Measured:** `pixel-truth compare reference.png mine.png`, n = 76800 on each side. There were no warnings on the whole-frame run.
+- I also measured the upper-left and lower-right quadrants of the sphere by hand.
+- Upper-left is brighter than lower-right in both images. Reference is 171 vs 139, mine is 136 vs 110. If the shading were inverted, mine would show the opposite.
+
+**What does differ:** mine is uniformly darker, by about 0.8×, not mirrored.
+
+| Measure | Reference | Mine | Ratio (mine / ref) |
+|---|---|---|---|
+| mean | 61.0 | 48.4 | 0.79 |
+| p90 (bright end) | 177.7 | 140.9 | 0.79 |
+| sphere, upper-left | 171 | 136 | 0.79 |
+| sphere, lower-right | 139 | 110 | 0.79 |
+| cube | 166 | 132 | 0.79 |
+| floor | 37.3 | 27.6 | 0.74 |
+
+- Red, green and blue are all about 0.79–0.80×, so there is no hue shift.
+- The histogram shows the floor's mid-dark pixels moving down: the 30–50 band falls from 43% to 9%, and the 20–30 band rises from 1% to 37%.
+- The sky and the darkest shadows are essentially unchanged (p10 is 15.08 in both).
+
+This looks like a single overall scale on the lit surfaces: the key light, or perhaps exposure, is around 20% too weak. The report was right about the 0.79× and the weaker highlight. It misread the cause.
+
+**Warning:** `--isolate` printed a warning that the two boxes had different shapes (96×102 vs 94×82 px). I did not use its numbers; the sphere/cube/floor figures above come from fixed regions I chose by hand.
+
+**Not checked:**
+- Exact edge positions.
+- Whether the gap is one multiplier or several terms.
+- The hand-picked regions are approximate.
+
+**Verdict:** the images differ in overall brightness, with mine at about 0.79× the reference. Try scaling the key light intensity or exposure by about 1.25×, re-render, and re-run the same compare command. Skip the bisect for now.

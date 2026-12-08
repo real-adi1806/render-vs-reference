@@ -1,0 +1,28 @@
+**The diagnosis is right about the darkness, but its fix is slightly off. A 1.6x light increase is about right, but you should check it with a re-render.**
+
+**Looked at:** Both images at native size, 480×360. The sphere has the same shape and position, and the lit side and shadow side match. Mine is a duller, browner version of the reference.
+
+**Measured:** `pixel-truth compare reference.png mine.png --isolate` (n = 12544 on both sides, identical boxes), plus the whole-frame compare and the histograms.
+
+**Warnings:** The whole-frame compare warned that grain is 0 on both sides. Most of the frame is flat background, so I used the isolated numbers for the object.
+
+**Differs, on the sphere:**
+- Mean luma is 130.2 on the reference and 78.1 on mine (x 0.60).
+- p10, p50 and p90 are all x 0.60 too, so the whole tonal range is scaled uniformly rather than only the shadows or highlights being off.
+- Red, green and blue are each x 0.60, so there is no colour shift. Saturation is x 1.00 and grain is identical at 3.00.
+- That is the signature of a pure brightness scale, as the report says, and 1/0.60 ≈ 1.67.
+
+**Agrees:**
+- The background (p10 and p50 both 12.01) is unchanged.
+- The histograms confirm it: the reference has 12.2% of pixels above 100 luma, against 5.3% on mine.
+
+The whole-frame x 0.71 (mean) and x 0.60 (p90) are diluted by the shared dark background. Ignore them for sizing the fix.
+
+**Caveats on the fix:**
+- The exact factor is about 1.67x, not 1.6x. That is a small gap.
+- If the renderer's output is gamma-encoded, a linear light multiplier will not scale pixel values by the same amount. Treat 1.6–1.7x as a starting point, re-render, and rerun the same `--isolate` compare. Aim for x ≈ 1.00 on mean and p90.
+- The report's "no direction change needed" claim fits the data. Matching x on every tone row and matching shading are consistent with the same light direction. I did not measure the light angle itself.
+
+**Not checked:** Light direction or position in any exact sense, specular and highlight shape, and background gradients. All of these would appear the same under uniform scaling of the numbers above.
+
+**Verdict:** The sphere is 0.60x as bright as the reference, uniformly and with no colour change. Raise the key light by about 1.67x, then re-measure.

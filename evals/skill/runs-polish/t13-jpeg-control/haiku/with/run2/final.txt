@@ -1,0 +1,18 @@
+**Short answer:** At quality 90 the sphere's brightness and colour are essentially unchanged. The JPEG does smooth its fine grain a little, and that is the one change that matters if you measure texture against a reference. For matching, compare against the PNG.
+
+I looked at both images. They look the same at this size. I then measured both with `pixel-truth` 0.3.0, reference first. Both are 480×360.
+
+**What changed**
+
+- **Sphere tone and colour:** No meaningful change. Measured on the sphere alone (`--isolate`, 12,544 pixels per side, same box), mean luma is 130.18 vs 130.14, and channel means are within 0.1.
+- **Sphere grain:** Median step between neighbouring pixels drops from 3 to 2 (x 0.67). Because the grain is a small integer median, this is one level of change, so treat it as "slightly smoother" rather than a precise figure. The sphere's `ratio` (form/grain) goes from 13.3 to 20.0 (x 1.50). That is the quantity most sensitive to JPEG, so it is the number to avoid if you need a texture match.
+- **Whole-frame saturation:** Drops from 44.4 to 35.3 (x 0.79). This is not a real colour change. The frame is about 82% near-black background, so the whole-frame median saturation is dominated by that background. On the sphere alone, saturation is 37.99 vs 38.07 (x 1.00). Don't report the whole-frame saturation number.
+- **Near-black pixels:** The histogram shows the JPEG adds a few very dark pixels that the PNG does not have (0.33% in the 4–10 band vs 0.00%, and 0.02% below 4). These are compression artifacts around the dark background and will not be visible.
+
+**What it means for matching**
+
+- Brightness and colour comparisons on the object are safe at q90.
+- Texture comparisons (grain, ratio) can shift by roughly a level or two, so they will read as different even when they look the same. Measure texture on the PNG, or on the PNG against the PNG.
+- Whole-frame saturation and any whole-frame numbers on this dark scene are unreliable for this comparison. Use `--isolate`.
+
+**Not checked:** I only compared this one image pair, and I did not check fine edges or the colour-subsampling detail that JPEG can affect. Layout, text and other render states were not part of this comparison.

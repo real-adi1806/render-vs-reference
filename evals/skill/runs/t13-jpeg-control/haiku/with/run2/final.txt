@@ -1,0 +1,15 @@
+The JPEG did change the image, but the brightness change is negligible. The colour change is the one that matters for matching.
+
+**What changed**
+
+- **Brightness and structure: effectively unchanged.** Mean luma is 33.31 vs 33.41, and the unmasked histograms agree within about 0.3 percentage points per bin. The largest per-pixel difference is 32 levels, and 99% of pixels differ by 6 levels or less. About 0.7% of pixels differ by more than 8 levels, probably at edges, though I didn't check where they sit.
+- **Saturation: this is the real change.** Median saturation drops from 44.4 to 35.3 (ratio 0.79), about a 21% loss of colour. Red, green and blue medians shift by under 1 level, so this is a chroma effect, not a shift in any one channel. My guess is that the JPEG's chroma subsampling (usually 4:2:0) and quality 90 smooth out colour detail, but I haven't tested that.
+- **Specks: small numbers, weak evidence.** The total count drops from 874 to 799, and the right-hand columns fall more (1644 to 1088). These counts are small, so I wouldn't read much into them, but if the render has fine bright particles, the JPEG may be dropping some.
+- **Grain and ratio: not meaningful here.** Grain is 0 on both images because most of the frame is flat background (about 82% of pixels are dark). To check texture on the object, use `--isolate` or crop both images to the object.
+
+**What this means for matching**
+
+- For brightness, layout or overall tone, q90 is fine.
+- For colour matching, the 21% saturation loss is a real difference. If your reference is a lossless PNG and you're comparing colour, use the PNG, or re-encode at a higher quality with 4:4:4 chroma (Pillow: `quality=95, subsampling=0`). For bandwidth, the q90 file is 11.6 KB against 56 KB for the PNG.
+
+I haven't looked at the two images side by side, which the routine asks for first, so I can't confirm the visual result beyond these numbers. I also haven't measured a reference, so I can't say whether the saturation drop moves the image away from it. The verdict is "differs in saturation; luma and structure agree." I can test whether q95 with 4:4:4 closes the saturation gap if you want.

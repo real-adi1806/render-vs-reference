@@ -1,0 +1,25 @@
+No, identical numbers don't mean the colours match. They probably mean the colours differ.
+
+**What I found:** the two files carry different colour profiles.
+- `figma_export.png` is tagged sRGB.
+- `mac_screenshot.png` is tagged a Display P3-style profile (gamma 2.2).
+
+`pixel-truth compare` on the raw files gives identical statistics. It reads the stored values and ignores the profiles, so it can't tell you the colours match. The same RGB triplet means a different colour in P3 than in sRGB. A P3 colour is more saturated than the sRGB colour with the same numbers. Identical stored values therefore render as different colours.
+
+**Converting both to sRGB:** I converted both files to sRGB and compared them again.
+- About 18% of pixels change.
+- The largest per-channel difference is 54 levels.
+- The mean difference is about 1.2 levels.
+- The whole-image statistics barely move (mean luma 232.48 against 232.10, p10 148.6 against 150.0). Most of the frame is near-white, which hides the difference. The gap is in the coloured or darker regions, and whole-image averages understate it.
+
+**Likely cause:** the screenshot was probably saved with your display's P3 profile, but the pixel values were identical to Figma's sRGB values. Either of two things could have happened:
+- The build is rendering untagged sRGB values and macOS is tagging them as P3 when you screenshot.
+- The build is genuinely outputting P3 values that happen to equal the Figma sRGB numbers.
+
+Either way, what you see on screen differs from the design. If the build's CSS colours are the same hex values as the Figma ones, the Mac is probably displaying them correctly as sRGB. Then the screenshot's P3 tag is the thing that's wrong.
+
+**Looked at:** the embedded ICC profiles and raw statistics. I didn't open the images visually.
+**Measured:** `pixel-truth compare`, raw and then after converting both to sRGB, n = 480,000 on each side.
+**Not checked:** layout, text, other states, and which of the two causes above applies.
+
+**Verdict:** the colours differ. Raw equality is an artefact of ignoring the profiles. To settle which side is wrong, check what colour space the build is actually emitting. Then take the screenshot again, or convert it to sRGB first, and compare. Don't call it a match yet.

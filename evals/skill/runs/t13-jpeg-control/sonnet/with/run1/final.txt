@@ -1,0 +1,27 @@
+**Short answer:** you wouldn't notice it by eye, and for brightness and shading it won't matter when you match against a reference. It does remove some of the fine surface grain, and the saturation figure is distorted over the whole frame.
+
+```
+Looked at:   both images at native size (480x360, same dimensions). A sphere on a near-black background; they look identical.
+Measured:    pixel-truth compare original.png compressed.jpg            n = 172800 / 172800
+             pixel-truth compare original.png compressed.jpg --isolate  n = 12544 / 12544 (same box)
+             pixel-truth histogram on both, plus a per-pixel difference in numpy
+Differs:     grain 3.0 -> 2.0 on the sphere (x 0.67): JPEG smoothed the fine speckle on the sphere's surface.
+             Whole-frame saturation 44.4 -> 35.3 (x 0.79): the colour gap sits in the near-black background (see below).
+Agrees:      Sphere mean 130.2 vs 130.1, p10/p50/p90, red/green/blue and form are all within about 0.2 levels (x 1.00).
+             The sphere's saturation is 38.0 vs 38.1.
+             The tone histograms agree to within a fraction of a percent per bin.
+             Largest 4x4 grid-cell gap is under 0.5 levels.
+Not checked: Edge ringing at the silhouette, and banding in the dark gradient, at zoom.
+             How it compares to your actual reference, since I only compared the two versions of your render.
+Verdict:     "no difference found in the tone and shading I measured, and none visible; the fine grain is slightly reduced".
+```
+
+**Details:**
+- **Pixel differences:** the mean is about 1 level out of 255. The 99th percentile is 6, and the worst single pixel is 32, which is typical JPEG error around edges.
+- **Whole-frame saturation:** the drop is a measurement artefact, not a visible colour shift. The background is a very dark blue-grey, where a one-or-two-level error moves the saturation ratio a lot. The sphere itself is unchanged.
+- **Whole-frame grain:** this reads 0 on both images because the flat background dominates. Only the `--isolate` run shows the grain change.
+
+**What this means for matching:**
+- **Brightness, contrast, shading and colour:** safe to compare using the JPEG.
+- **Grain or noise:** if you're tuning surface noise or grain against a reference, measure the original PNG. The JPEG will read about a third smoother, and you could end up adding grain to your render that it doesn't need.
+- **Reference as a JPEG:** if the reference is itself a JPEG, compare like with like. Encode both at the same quality, or compare PNG to PNG.

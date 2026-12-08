@@ -1,0 +1,12 @@
+**No, it doesn't match, and please don't raise the exposure by 60%.** The frame is darker because your object is smaller and in a different place. It isn't underexposed.
+
+- **Brightness:** the object's own brightness already matches. Its mean luma is 130.2 in the mockup and 132.0 in yours, and the background is identical (p10 and p50 are both 12.01 in the two images). Raising the exposure would make the object too bright to fix a problem it doesn't have.
+- **Size:** the object's core is about 112×112 px in the mockup and about 70×70 px in yours, so yours is roughly 60% of the size. Its bright area is about 29,100 px in the mockup against 11,800 px in yours. That accounts for the lower whole-frame mean (33.3 against 20.6) and the higher dark share (82% against 93%).
+- **Position:** the core's bounding box is (183,123)–(295,235) in the mockup and (294,194)–(364,264) in yours. Your object sits roughly 110 px further right and 70 px further down, and its centre is at about (329,229) against (239,179).
+
+Next steps:
+1. Fix the object's scale, which needs to go up by about 1.6×, and its position.
+2. Re-run `pixel-truth compare mockup.png render.png --isolate`. The sample-size warning should disappear, and the brightness rows should then be comparable.
+3. Check the whole-frame mean again after that. It should land close to 33 without any exposure change.
+
+The 38% gap in whole-frame mean is mostly an area effect, so don't read it as a brightness gap.

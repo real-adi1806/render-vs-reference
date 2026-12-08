@@ -1,0 +1,12 @@
+Not yet. Your build is still off by one pixel horizontally, and the tool's whole-frame numbers couldn't have shown that.
+
+**Measured:** both images are 800x600 RGBA. Whole-frame `pixel-truth compare` gives the same tone, colour and texture rows (every `x` = 1.00, `n` = 480000 on both sides), and the histograms match. I ran those first, but they average over the whole frame, so they can't see a position change.
+
+**Alignment check:** I searched horizontal and vertical offsets of -3 to +3 pixels and compared the overlapping area.
+
+- Offset (0, 0): mean absolute error 1.18 per channel. About 9,700 pixels differ.
+- Offset dx = -1, dy = 0: error exactly 0.0 over the 799-column overlap. Every pixel matches.
+
+So `mine.png` has its content one pixel to the right of `reference.png`. Moving your build one pixel to the left should make the two identical. Your fix may have moved it, or the offset may have come from a different source, such as a half-pixel rounding or a box position. I did not look at the rendered images by eye, and I did not inspect your source code.
+
+Next step: shift your element left by one pixel, re-export, and run the same check. You can also run the shift search again on the new `mine.png`; it should report dx = 0 with error 0.

@@ -1,0 +1,23 @@
+**Yes, after is clearly closer to the reference than before.**
+
+I checked that all three images are 320×240 RGB, that n = 76,800 on both sides, and that the tool raised no warnings. I also looked at the images. They show the same scene in the same layout: a sphere, a cube and a floor. Before looks dimmer.
+
+| | before vs ref | after vs ref |
+|---|---|---|
+| mean luma | 48.4 vs 61.0 (x0.79) | 61.0 vs 61.0 (x1.00) |
+| p90 | x0.79 | x1.00 |
+| form (large-scale shading) | x0.79 | x1.00 |
+| dark_share (<30) | 68% vs 31.5% | 33% vs 31.5% |
+| largest 4×4 cell gap | 43.7 levels | 5.1 levels |
+
+The histogram of every pixel shows why. In before, 37% of pixels sit in the 20–30 band, and the reference has 1%. That is the floor and background, which were too dark. In after, those pixels are back in the 30–50 band at 42%, against 43% in the reference.
+
+**Things to watch:**
+- **Shadows are slightly lifted.** p10 went from 15.1 in the reference to 18.9 in after (x1.26). The 10–15 band is almost empty (0.13% vs 3.3% in the reference), so the darkest pixels moved up into 15–20 and the shadow floor is a little raised. The sphere's cast shadow may look a bit milky. It is small, but it is the only tonal difference left.
+- **Mid-tones are a little low.** p50 is 32.7 against 34.9 in the reference (x0.94). The overall exposure now matches, so the shape of the tone curve is probably not quite right.
+- **Texture differs a little, in both versions.** Grain is x0.88 in after (x0.85 in before). The ratio row went from x0.93 to x1.14, but that row is built from form and grain, so it follows the tone changes. It is not a separate problem.
+- **Colour is fine.** Saturation and the red, green and blue means are all within about 1% of the reference.
+
+**Not checked:** I didn't run `--isolate`, so these are whole-frame numbers. The layout is unchanged, so that seems fine here. Position, edges and noise patterns were only compared by eye and by the 4×4 grid.
+
+**Verdict:** after is much closer. If you want the last bit, bring the shadow floor back down (for example with a small gamma or black-point adjustment) rather than changing exposure again.

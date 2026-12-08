@@ -1,0 +1,88 @@
+diff -ru -x dev -x .DS_Store measured-skill/SKILL.md ../../skills/pixel-truth/SKILL.md
+--- measured-skill/SKILL.md
++++ ../../skills/pixel-truth/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: pixel-truth
+-description: Compare a rendered image with a reference image by measurement, using the pixel-truth command-line tool, so that the numbers describe the object and nothing is called a match on numbers alone. Use when there are two images to compare and the question is whether or how they differ in brightness, shadows, contrast, colour, saturation, texture, grain or lighting. Typical cases are a render, screenshot, canvas or WebGL frame, or generated image against a mockup, design export, video frame or earlier build; before and after screenshots ("is it closer now?"); "does this match the reference?"; a visual metric that got worse after a fix; and checking a visual diagnosis that someone else wrote. Also use when writing your own code to measure one image against another. Not for creating or editing images, for describing a single image with no reference, or for setting up pixel-diff snapshot tests.
++description: Compare a rendered image with a reference image by measurement, using the pixel-truth command-line tool, so that the numbers describe the object and nothing is called a match on numbers alone. Use whenever there are two images to compare and the question is whether or how they differ in brightness, exposure, shadows, contrast, colour, hue or warmth, saturation, texture, grain or lighting, even if nobody asks for a measurement. Typical cases are a render, screenshot, canvas or WebGL frame, or generated image against a mockup, design export, video frame or earlier build; two versions or before and after screenshots ("is it closer now?", "did the colours shift?"); a quick yes or no question such as "does this match the reference?" or "is this the same exposure as that one?"; a script, metric or similarity score whose verdict on two images needs checking, or one that got worse after a fix or disagrees with what the eye sees; and checking a visual diagnosis that someone else wrote. Also use when writing your own code to measure one image against another. Not for creating, editing, converting or combining images, for describing a single image with no reference, or for setting up pixel-diff snapshot tests.
+ ---
+ 
+ # pixel-truth
+@@ -34,8 +34,8 @@
+    pixel ratio, same moment (scroll position, animation frame, hover), same content. For
+    one component in a browser, capture the element, not the page.
+ 
+-2. **Look before you measure.** Open both images and look at them, then at the region in
+-   question. A missing element, a different pattern, wrong text or a shifted layout is
++2. **Look before you measure.** Open both image files and look at them, then at the region
++   in question. A missing element, a different pattern, wrong text or a shifted layout is
+    obvious to the eye and nearly invisible to every statistic below. If the picture
+    already answers the question, say so. The numbers are for what the eye cannot judge,
+    such as "is ours 10% darker?".
+@@ -88,9 +88,9 @@
+ | `saturation` | median, 0 to 100 | washed-out or oversaturated colour |
+ | `red`, `green`, `blue` | channel means, 0 to 255 | a hue change that brightness cannot show |
+ | `grain` | median luma step between neighbouring pixels | fine texture: noise, dither, compression |
+-| `form` | spread of the cell averages on a 4 by 4 grid | large-scale shading: lighting, gradients |
++| `form` | spread of the cell averages on a 4 by 4 grid | large-scale shading, but only when its `x` differs from `mean`'s (a uniformly darker copy reads the same `x` on both) |
+ | `ratio` | `form / grain`, compared between the two images only | a lit solid (high) against noise on a shape (low) |
+-| cell gap (line under the table) | largest difference between matching cells of a 4 by 4 grid | something is in a different place |
++| cell gap (line under the table) | largest difference between matching cells of a 4 by 4 grid | when the rows above agree: something is in a different place. When they already differ: the same brightness or colour gap seen in one cell, not a sign that anything moved |
+ 
+ A `-` in a row means "not measured", not zero. Details for every row and every warning are
+ in [references/reading-the-output.md](references/reading-the-output.md).
+@@ -114,9 +114,10 @@
+       size. The tool cannot detect an upscale.
+ - [ ] **Every row agrees.** That proves nothing about position or small details. Read the
+       cell gap, and look at the pictures.
+-- [ ] **A row moved.** That is not yet a visible change. Whole-frame `saturation` on a
+-      mostly dark frame swings between copies that look the same; check it with `--isolate`
+-      before reporting it.
++- [ ] **A row moved.** That is not yet a visible change. Read `delta` as well as `x`: a
++      ratio looks dramatic when the values are small (grain 3.00 against 2.00 is x 0.67
++      and one level). Whole-frame `saturation` on a mostly dark frame swings between copies
++      that look the same; check it with `--isolate` before reporting it.
+ - [ ] **Someone handed you a diagnosis.** Measure the premise directly before following
+       the prescription. Confirm it plainly if it holds.
+ 
+@@ -130,9 +131,10 @@
+ check a claim and your measurement agrees with it, say it is confirmed.
+ 
+ **Agreeing numbers only fail to find a difference.** Two images can agree on every row
+-and look nothing alike (the tool's own example pair has identical pixel values: one is a
+-lit, curved surface and the other is static). So do not write "matches". Write what you
+-looked at, which rows agree, which differ and what was not checked.
++and look nothing alike: in the tool's stress test a page mirrored left to right, and a
++picture cut into sixteen shuffled tiles, read the same as the original on every row. So
++do not write "matches". Write what you looked at, which rows agree, which differ and what
++was not checked.
+ 
+ **Answer the question that was asked first**, then add caveats. If the eye and the
+ numbers disagree, trust the eye that something differs and use the numbers to say how.
+@@ -149,7 +151,9 @@
+ 
+ ## Reporting
+ 
+-Close with this shape, kept short. Leave out lines that have nothing to say.
++Close with this shape, kept short. `Warnings` and `Agrees` can be dropped when empty.
++Always keep `Not checked`: it is the line that stops a reader taking "no difference
++found" for "identical".
+ 
+ ```
+ Looked at:   both images at native size; <what you saw>
+diff -ru -x dev -x .DS_Store measured-skill/references/reading-the-output.md ../../skills/pixel-truth/references/reading-the-output.md
+--- measured-skill/references/reading-the-output.md
++++ ../../skills/pixel-truth/references/reading-the-output.md
+@@ -58,6 +58,11 @@
+ between matching cells, on any of red, green and blue. It read 63.36, 61.51 and 45.74 for
+ those three.
+ 
++A large cell gap means "moved" only when the whole-image rows agree. If one side is
++simply darker or a different colour, every cell differs by that much, and the cell gap
++reports the same gap in its strongest cell: an object at 0.60x brightness, in the same
++place, read a cell gap of 93 levels with `--isolate`.
++
+ It is coarse on purpose and is not a pixel diff. A page shifted by one pixel read 0.51, a
+ reworded headline 0.33, a recoloured chart line 3.63. A small cell gap does not mean the
+ layout is the same. For anything smaller than a sixteenth of the frame, use a pixel diff

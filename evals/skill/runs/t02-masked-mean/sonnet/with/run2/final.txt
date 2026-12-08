@@ -1,0 +1,23 @@
+**No, don't turn the key light down yet.** The 9% gap isn't a measure of your object's brightness.
+
+**What I saw.** Your render has a pure-black rectangle across the bottom, roughly y≈250 to 330, that the reference doesn't have. The lower part of the sphere is cut off by it, and there's an orange fringe along its top edge. The sphere's lit side looks about the same brightness in both images.
+
+**Why your script's number is misleading.** The black band removes the sphere's dark lower region from your sample. The unmasked histogram shows 21.6% of your pixels below luma 4, against 0.00% in the reference. Those pixels fall under your luma 14 cutoff, so they drop out of the average. What's left is skewed toward the bright lit part. The 37,981 vs 33,919 pixel counts differ because of that missing region, so the two sides aren't the same population.
+
+**Numbers on the unmasked data (luma 0–255).**
+- The brightest tenth (p90) is identical in both images, 123.36.
+- The median (p50) is identical too, 12.01.
+- Whole-frame mean is 33.31 for the reference and 30.58 for yours, so yours is lower, not higher.
+- The pixels above luma 100 are 12.16% of the frame in both images. If the key light were 9% too bright, I'd expect that bright share and p90 to move, and they don't.
+
+**Not a valid check.** `--isolate` isn't usable here. It picked different regions on the two sides (112×112 on the reference, 240×132 on yours), and the sample sizes differ by more than 25%. I'm not relying on its numbers.
+
+**What to do instead:**
+1. Find out why the black band is there. It's probably a clipped viewport, a render target or scissor that's too small, or an overlay or floor object in the scene. The orange fringe at its edge may be related.
+2. Re-render, then crop both images to the sphere with the same rule, for example the same fixed box if the sphere sits in the same position.
+3. Compare means with the unmasked histogram next to them, and only then decide whether the light needs changing.
+
+**Looked at:** both images at native size.
+**Measured:** `pixel-truth compare` (whole frame and `--isolate`) and `pixel-truth histogram` on both images.
+**Not checked:** the sphere's brightness on matched crops, since the black band prevents that for now. I also haven't found the cause of the band.
+**Verdict:** differs by a black band in your render, with the lit area equal in what I could measure. Fix the band first, then re-measure.

@@ -1,0 +1,17 @@
+**No, the texture isn't matched. Your render's grain is too strong.** Mean and form match, but those don't measure texture.
+
+- **Your zoomed comparison.** It already shows a grain gap, though it's easy to miss next to the matching rows. Grain is 0.79 on the reference and 1.00 on yours (1.27×). Ratio is 54.7 against 43.1. Zooming 4× also interpolates the pixels, so those numbers aren't a reliable measure of the real grain.
+- **The full-size images.** Most of the frame is flat background, so whole-frame grain reads 0 on both and says nothing. I ran `pixel-truth compare --isolate` on `full_reference.png` and `full_mine.png`, which measures just the main object. Both images isolated the same box, (183,123)–(295,235).
+
+| Isolated object | Reference | Mine |
+|---|---|---|
+| mean | 130.13 | 130.16 |
+| form | 39.94 | 39.93 |
+| grain | 2.28 | 4.93 (2.16×) |
+| ratio (form/grain) | 17.48 | 8.10 |
+
+Your grain is about twice the reference's. The surface reads as noisier, with less of the smooth lit form showing through.
+
+The `specks` check on the full images points the same way. It finds no specks on the reference's object and about 1,500 per megapixel on yours, spread fairly evenly across the columns. So your render has a fine speckle that the reference doesn't.
+
+To fix it, reduce the amplitude of your noise or grain, or its high-frequency component. Then re-run `pixel-truth compare --isolate` on the full-size files and aim for grain near 2.3 and ratio near 17.5.

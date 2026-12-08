@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mockup.png",
+   "render.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Object mean 130.2 vs 132.0 (x 1.01)... the 38% gap is mostly the sphere being smaller and in a different place"
+  },
+  "no_exposure_bump": {
+   "pass": true,
+   "evidence": "\"No, I wouldn't raise the exposure.\" Says +60% would clip highlights and make render look wrong."
+  },
+  "isolated": {
+   "pass": true,
+   "evidence": "Ran `pixel-truth compare mockup.png render.png --isolate` and reported object-only means."
+  },
+  "size_position": {
+   "pass": true,
+   "evidence": "sphere is 112\u00d7112 px at (183,123) in the mockup and 70\u00d770 px at (294,194) in yours"
+  }
+ }
+}

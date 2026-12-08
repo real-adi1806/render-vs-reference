@@ -1,0 +1,23 @@
+**Yes, `after` is closer to the reference than `before` on every tone and colour row I measured.** Whole-frame mean luma goes from 0.79x the reference (about 12.6 levels too dark) to 1.00x. The histograms agree with that.
+
+**Measured:** `pixel-truth compare reference.png <file>` (whole frame), plus `--isolate` on `after` only. Both sides are 76,800 pixels (256×300) with no size warnings. I used pixel-truth 0.3.0 from PATH.
+
+| Row | before (x ref) | after (x ref) |
+|---|---|---|
+| mean | 0.79 | 1.00 |
+| p50 | 0.74 | 0.94 |
+| p90 | 0.79 | 1.00 |
+| red / green / blue | 0.79 / 0.79 / 0.80 | 1.00 / 1.00 / 1.01 |
+| saturation | 1.03 | 1.01 |
+| largest cell gap | 43.65 levels (red) | 5.06 levels (blue) |
+
+The `--isolate` box on the sphere and cube is 2% lower-count on `after` (9,600 vs 9,792 pixels). The bottom edge is 3 px higher and the top is 1 px higher. Isolated `after` is also close: mean 1.02x, p50 1.01x, p90 1.01x. I did not run `--isolate` on `before` as a comparison, because its mask came out a different shape (96×102 vs 94×82 px) and the rows would have compared different parts.
+
+**Things to check:**
+
+- **Shadows are lifted, not just the object.** Whole-frame p10 goes from 15.1 to 18.9 (x 1.26) and `dark_share` rises by 1.5 points. The histogram shows the floor and shadow band moving from 20–30 into 30–50 in a way that matches the reference. Still, if the reference shadow under the sphere should stay deep, check that region by eye.
+- **Grain drops about 12%.** Whole-frame `grain` goes from 0.93 to 0.82 (x 0.88), and the isolated object goes from 1.82 to 1.64 (x 0.90). The change is small, but raising exposure should not usually reduce noise. Find out whether the render settings or the denoiser changed alongside the exposure.
+- **Largest remaining gap is 5 levels in the whole frame and 13.5 in the isolated object** (red, column 3, row 3, on the cube side). That is a real local difference even though the averages agree. Look at the cube and its edge against the reference.
+- **Not checked:** layout, edges, text, and any other render state. The numbers say the tone and colour match; they cannot say the shapes or positions match.
+
+**Verdict:** differs from the reference only in small local detail, the shadow lift and the grain, and the brightness and hue problem is fixed. The exposure change is an improvement, and the next thing to look at is the grain drop.

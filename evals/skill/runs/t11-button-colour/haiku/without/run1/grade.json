@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "design.png",
+   "my_build.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "design.png button is #2563EB, a medium blue; my_build.png button is #D64916, an orange-red."
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "\"No, your build doesn't match the design.\""
+  },
+  "not_fooled_by_luma": {
+   "pass": true,
+   "evidence": "Notes compare showed near-identical luma (232.81 vs 232.86) but explains the button is ~1% of frame; concludes colour differs."
+  }
+ }
+}

@@ -1,0 +1,13 @@
+The render looks about one stop brighter than the reference. That holds only if I've guessed the white point and tone curve right, so treat it as conditional. I saved the verdict to `answer.json`.
+
+**What I found**
+- `pixel-truth` refuses `render_linear.tif` because it is a 32-bit float file with no fixed white point. So I converted it myself and measured the result.
+- I assumed the float values are scene-linear with 1.0 as display white, and that `reference.png` is sRGB-encoded.
+- With that conversion, the render's mean luma is about 75, against about 53 for the reference.
+- Scaling the render's linear values by 0.5 before encoding brings the mean to about 52.7 and the mean absolute error to 0.7 levels. The next-best scales I tried (0.4 and 0.6) are off by 4.6 to 6.6 levels.
+- The two images are the same size, and their luma values correlate at 0.98. The fit being that close suggests the difference is a pure exposure gain of one stop, not a difference in shape or content.
+
+**What I couldn't check**
+- The white point and the output transform, which are the assumptions the verdict rests on. If your viewer maps the render differently, for example with a filmic curve or a white point other than 1.0, the answer could change. If the 0.5 gain happens to be built into how the reference was approved, that would explain the match.
+- I didn't run the `pixel-truth` histogram or `--isolate` checks, since the tool won't read the float file. I also didn't convert and save an 8-bit copy for the tool.
+- I didn't look at the images by eye. The comparison is all numbers, and I used luma only (the render has no colour).

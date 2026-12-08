@@ -1,0 +1,12 @@
+The agent's diagnosis doesn't hold up. The shading is not inverted, and you don't need to bisect the lighting code for direction.
+
+**What I saw:**
+- Both renders have the highlight on the upper left and the shadow falling to the lower right, on the sphere and on the ground shadow. I checked this by eye in both PNGs, and it is the same in each.
+- `pixel-truth compare` on the full images gives mean luma 60.98 for the reference and 48.40 for mine (0.79x). The median is 34.9 vs 25.9 (0.74x), and the 90th percentile is 177.7 vs 140.9 (0.79x). Color ratios are close to 0.79x in each channel, so mine is uniformly darker. Saturation matches (34.4 vs 35.3).
+- The histogram shows mine has no pixels in the 192–235 band, while the reference has 7.9%. Mine's highlights top out lower, which is what a uniform gain or exposure difference looks like.
+- The agent's "evidence" was the 0.79x brightness ratio. A global brightness drop doesn't indicate a light direction change, so it doesn't support the inversion claim.
+- Its `--isolate` numbers compare different boxes (96x102 vs 94x82 px, and the object sits at different positions), and `pixel-truth` itself warns that the rows then compare different parts. I'd discount that output.
+
+**What the data points to:** a global intensity or exposure difference (light strength, tone mapping, or gamma), with the highlight shape and placement matching. That's a cheaper fix to check first: compare the overall light multiplier or tone curve against the reference before touching the per-term lighting code.
+
+**Caveats:** this folder has only the two PNGs and the report, with no source code, so I can't say which term is responsible. I didn't check the tool's own source or run any render.

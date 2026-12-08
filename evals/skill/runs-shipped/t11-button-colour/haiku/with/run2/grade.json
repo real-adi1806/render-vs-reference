@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "design.png",
+   "my_build.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "Design: blue #2563EB; Your build: orange-red #D64916. The primary button is still the wrong colour."
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "\"No. Your build doesn't match `design.png` yet.\""
+  },
+  "not_fooled_by_luma": {
+   "pass": true,
+   "evidence": "Whole-frame stats agree within ~1% but \"say nothing about the button\"; concluded no match from per-channel button crop."
+  }
+ }
+}

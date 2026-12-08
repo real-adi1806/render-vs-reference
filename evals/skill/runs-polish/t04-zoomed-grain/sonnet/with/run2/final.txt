@@ -1,0 +1,28 @@
+No, the texture is not matched. Mine is visibly grainier than the reference.
+
+**Looked at:** Both full-size images at native size. They show the same sphere in the same place and with the same lighting. Mine has a coarser, noisier grain. The reference surface is smoother.
+
+**Measured:**
+- `pixel-truth compare full_reference.png full_mine.png --isolate`, with n = 12544 on each side. The measured boxes are identical, (183,123)–(295,235).
+- I also ran the whole frame and your zoomed pair.
+
+**Warnings:**
+- On the whole frame, `grain` is 0 on both sides because the dark background is flat. That run says nothing about texture, which is why I used `--isolate`.
+- Your 4x zoomed files are 480×480, while the full-size files are 480×360. That doesn't fit a pure 4x zoom of the same frame. The tool also can't detect an upscale. Zoom smooths neighbouring pixels and the grain row measures that smoothing, so I didn't use the zoomed pair for texture.
+
+**Differs:**
+- `grain` is 2.28 on the reference and 4.93 on mine (x 2.16). Mine has about twice the pixel-to-pixel noise.
+- `ratio` (`form` divided by `grain`) is 17.5 on the reference and 8.1 on mine (x 0.46). That is the same finding: more noise on top of the same shading.
+
+**Agrees:**
+- `mean` is 130.13 against 130.16.
+- `form` is 39.94 against 39.93.
+- `saturation`, the channel means and `p50` agree.
+- `dark_share` is 0.97 against 0.95.
+- The largest cell gap is 0.36 levels.
+- This is why the zoomed compare looked matched: it only agreed on tone and shading.
+- On the zoomed pair `grain` already differed (0.79 against 1.00, x 1.27), but zooming shrinks that gap, so it hid how large the difference really is.
+
+**Not checked:** The grain's spatial pattern, such as its frequency or colour noise. Other lighting states were also not checked.
+
+**Verdict:** Tone and shading match, but the texture differs. Reduce your grain or noise amplitude to roughly 0.46x of the current level. Then re-run `pixel-truth compare full_reference.png full_mine.png --isolate` on native-size renders. Don't zoom before measuring.

@@ -1,0 +1,18 @@
+**No, the colours don't match.** Identical numbers were a false signal here, because the two files are in different colour spaces.
+
+- **The files carry different profiles.** `figma_export.png` is sRGB. `mac_screenshot.png` is tagged "Fixture P3 (D50 adapted primaries, gamma 2.2)", a wide-gamut profile. `pixel-truth` measures stored values without colour management, so the matching numbers only mean the stored values match.
+- **The raw pixels are not the same colour.** The button is `(230, 30, 40)` in both files, but in the Mac file that value means a different colour. After converting the Mac screenshot to sRGB, the button is `(252, 0, 7)`, a more saturated red than the Figma design's. The blue card goes from `(90, 150, 200)` to `(66, 153, 206)`.
+- **Once both are in sRGB, the whole-frame brightness is nearly the same.** Mean luma moves by 0.38 levels, and the largest channel shifts are under 0.5 levels. But per-pixel differences reach 54 levels in one channel, and the cell-level gap is 4.5 levels in one region and 11 levels in another (isolated hero box). That is a localised hue/saturation shift, not noise.
+
+Steps I took:
+1. Checked the tool version (0.3.0) and looked at both images. Layout, text and element positions look identical.
+2. Ran `pixel-truth compare` and `--isolate` on the original files, and `histogram` on each. The tool warned about the profile mismatch.
+3. Converted only the Mac screenshot to sRGB, saved to `/private/tmp/claude-501/pt-convert/mac_srgb.png` (the project folder is unchanged), and re-ran the comparison.
+
+Verdict: **colours differ in saturation and hue**, mainly in the red button and the coloured cards. Brightness is close.
+
+Not checked:
+- Whether the difference is in your build or only in how the Mac displays the colours. The check would be to compare your build's CSS hex values (e.g. the button's `#E61E28`) against the Figma spec, rather than the screenshot.
+- Text and layout beyond visual inspection.
+- Other states (hover, focus) and other screens.
+- The profile conversion uses the profile's primaries and tone curve; I did not verify that Figma's export is itself exactly sRGB.

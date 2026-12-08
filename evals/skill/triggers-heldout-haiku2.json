@@ -1,0 +1,110 @@
+[
+ {
+  "id": "hy1-washed-out",
+  "model": "haiku",
+  "run": 1,
+  "should_trigger": true,
+  "triggered": true,
+  "correct": true,
+  "cost_usd": 0.00495047
+ },
+ {
+  "id": "hy1-washed-out",
+  "model": "haiku",
+  "run": 2,
+  "should_trigger": true,
+  "triggered": true,
+  "correct": true,
+  "cost_usd": 0.0050184800000000005
+ },
+ {
+  "id": "hy2-warmer",
+  "model": "haiku",
+  "run": 1,
+  "should_trigger": true,
+  "triggered": true,
+  "correct": true,
+  "cost_usd": 0.004895010000000001
+ },
+ {
+  "id": "hy2-warmer",
+  "model": "haiku",
+  "run": 2,
+  "should_trigger": true,
+  "triggered": false,
+  "correct": false,
+  "cost_usd": 0.004419940000000001
+ },
+ {
+  "id": "hy3-own-script",
+  "model": "haiku",
+  "run": 1,
+  "should_trigger": true,
+  "triggered": false,
+  "correct": false,
+  "cost_usd": 0.0037294400000000005
+ },
+ {
+  "id": "hy3-own-script",
+  "model": "haiku",
+  "run": 2,
+  "should_trigger": true,
+  "triggered": false,
+  "correct": false,
+  "cost_usd": 0.0031718600000000003
+ },
+ {
+  "id": "hn1-greyscale",
+  "model": "haiku",
+  "run": 1,
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.0027588400000000007
+ },
+ {
+  "id": "hn1-greyscale",
+  "model": "haiku",
+  "run": 2,
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.0030808500000000004
+ },
+ {
+  "id": "hn2-dimensions",
+  "model": "haiku",
+  "run": 1,
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.0021249600000000004
+ },
+ {
+  "id": "hn2-dimensions",
+  "model": "haiku",
+  "run": 2,
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.0021249600000000004
+ },
+ {
+  "id": "hn3-stitch",
+  "model": "haiku",
+  "run": 1,
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.00282241
+ },
+ {
+  "id": "hn3-stitch",
+  "model": "haiku",
+  "run": 2,
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.00277686
+ }
+]

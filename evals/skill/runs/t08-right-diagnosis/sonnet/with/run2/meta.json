@@ -1,0 +1,10 @@
+{
+ "task": "t08-right-diagnosis",
+ "model": "sonnet",
+ "arm": "with",
+ "run": 2,
+ "seconds": 13.9,
+ "returncode": 0,
+ "cost_usd": 0.07393749999999999,
+ "stderr_tail": ""
+}

@@ -1,0 +1,20 @@
+**No, it's not aligned yet. Your build is exactly 1 pixel to the right of the reference, and the fix hasn't landed.**
+
+Looked at: both images at native size (800x600). The logo, nav, headline, buttons and cards all sit one pixel further right in `mine.png`. The vertical position looks the same.
+
+Measured: `pixel-truth compare reference.png mine.png` (and `--isolate`) gives `n = 480000 / 480000` and `108000 / 108000`. Every tone row is at x 1.00 (mean 232.81 vs 232.80, colour channels within 0.15 levels). The cell gap is 0.51 levels in the whole frame and 1.65 levels in the isolated box. These are small brightness differences, not a shift.
+
+Position check (a pixel diff, since the tool can't see position):
+- Shifting the reference one pixel left gives a mean absolute difference of **0.000** and 0.00% differing pixels against `mine.png`.
+- With no shift, 2.03% of pixels differ, with a mean difference of 1.606.
+- The left card border sits at x=40 in the reference and at x=41 in yours.
+
+Warnings: the tool printed a "ground too uneven" warning for `--isolate` and a "grain is 0" warning. Both are expected for a flat UI page, and neither affects the position result.
+
+Differs: horizontal position, by +1 px across the whole page (x only, y is unchanged).
+
+Agrees: all tone rows (mean, percentiles, saturation, channel means, dark share).
+
+Not checked: text rendering, layout at other viewport sizes or DPRs, and hover or other states. I also didn't look at your build source, since it isn't in this folder. A likely cause is a half-pixel or 1 px offset in the root container or a centering margin, but I haven't confirmed that.
+
+Verdict: differs by exactly 1 px horizontally; change the horizontal offset by 1 px (shift left) and capture again. The vertical alignment matches, and the tone matches.

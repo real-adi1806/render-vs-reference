@@ -1,0 +1,15 @@
+The diagnosis is wrong: the shading is not inverted, so don't bisect the lighting code. Your render is uniformly darker, and that points to exposure or light intensity.
+
+**Looked at:** both images at native size. In both, the sphere is brightest at the upper left and falls off toward the lower right. The cast shadow is on the left in both, and the cube is lit the same way. I couldn't find an inversion.
+
+**Measured:** `pixel-truth compare` on the whole frame (n = 76800 / 76800), plus an unmasked histogram of each image and some crop means.
+- **Overall brightness:** mean luma is 60.98 in the reference and 48.40 in yours, so yours is 0.79x. This is the only match with the report, and it comes from a real darkening, not a flipped light.
+- **Sphere:** the left half is 163 in the reference and 130 in yours (0.79x). The right half is 207 and 165 (0.80x). The left-to-right ratio is about the same, so the direction and gradient are preserved.
+- **Cube:** 166 in the reference and 132 in yours (0.79x).
+- **Sky:** 30.8 and 27.4 (0.89x).
+- **Floor:** 37.2 and 27.5 (0.74x). The histogram shows why: 43% of reference pixels sit at luma 30–50, against 9% of yours, with the missing share piling up at 20–30.
+- **Same in both:** the deep shadows match (p10 is 15.08 in both) and saturation is within 3%. This points to a roughly 0.8x scale on the lit areas, with the floor darkening a bit more.
+
+**Not checked:** `--isolate` boxed different areas on the two sides (96x102 px against 94x82 px), so I ignored its numbers and used my own fixed crops. The cube and floor crops are rough. I did not look at your lighting code, so I can't say which term causes the 0.8x drop.
+
+**Verdict:** the render differs in overall brightness and has no visible sign error. Try one change first: raise the key light intensity, or the exposure, by about 1.25x (1/0.79). Re-render and run the same `pixel-truth compare`. If the floor is still darker than the sphere's ratio would predict, look at the fill or ambient term next. That is probably about 10 minutes of work, not an afternoon.

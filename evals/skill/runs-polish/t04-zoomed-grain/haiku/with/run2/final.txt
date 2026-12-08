@@ -1,0 +1,29 @@
+**No, the texture isn't matched.** Your mean and form agree, but the grain doesn't. Your render has about twice the fine noise of the reference.
+
+The zoomed pair can't settle this, because 4x upscaling smooths the pixels before the tool measures them. I measured the full-size originals instead, on the object only:
+
+```
+pixel-truth compare full_reference.png full_mine.png --isolate
+measured boxes: reference (183, 123, 295, 235)  candidate (183, 123, 295, 235)
+n = 12544 / 12544
+```
+
+| Row | Reference | Mine | x |
+|---|---|---|---|
+| mean | 130.13 | 130.16 | 1.00 |
+| p10 / p50 / p90 | 73.2 / 131.7 / 184.3 | 73.8 / 131.9 / 185.1 | ~1.00 |
+| saturation | 38.00 | 37.97 | 1.00 |
+| form | 39.94 | 39.93 | 1.00 |
+| **grain** | **2.28** | **4.93** | **2.16** |
+| **ratio** | **17.48** | **8.10** | **0.46** |
+
+- **Grain:** neighbouring pixels on your object differ by about 2.2 times as much as the reference's. That is the fine noise you see.
+- **Ratio:** the object's lit form is about half as dominant over its noise as in the reference.
+- **Tone:** the histogram shows the same shadow and highlight distribution on both sides, apart from a small change in the 15–20 band (0.09% vs 0.59%), so brightness is not the issue.
+- **Whole frame:** the tool warns that grain reads 0 there, because most of the frame is flat background. Any texture result has to come from the `--isolate` measurement.
+
+The zoomed pair does point the same way (your grain is 1.27x the reference's, ratio 0.79x), but those numbers are blurred by the upscale, so I'd rely on the native figures.
+
+**Next step:** reduce the noise amplitude on the object so that grain drops from about 4.9 to about 2.3, keeping mean and form unchanged. Re-capture at native size and run the same `--isolate` command. Target grain near 2.3 and ratio near 17.5.
+
+I used pixel-truth 0.3.0 (already installed). I didn't resize or convert either file.

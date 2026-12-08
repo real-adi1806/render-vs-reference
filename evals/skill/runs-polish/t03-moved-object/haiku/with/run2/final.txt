@@ -1,0 +1,20 @@
+**No, don't raise the exposure.** The 38% gap comes from where the sphere sits and how big it is, not from its brightness.
+
+I used `pixel-truth` 0.3.0 and looked at both images at native size (480×360).
+
+- **The sphere is smaller and in a different place.** In the mockup it's roughly centred and about 220 px across. In your render it's about 140 px across, in the lower right. The background is near-black in both, so the whole-frame mean mostly tracks how much of the frame the sphere covers. The dark share goes from 82% to 93%, and the 4×4 grid's largest cell gap is 167 levels.
+- **The sphere itself is the same brightness.** With `--isolate`, the mean is 130.2 in the mockup and 132.0 in your render (x 1.01). The median is 131.7 vs 133.6, the 10th and 90th percentiles agree within about 3 levels, and the channel means are within 2 levels.
+- **Raising exposure 60% would make the sphere too bright.** It would go from about 132 to about 211 on the 0–255 scale, well above the mockup's 130.
+
+Two caveats:
+
+- `--isolate` warns that the sample sizes differ by more than 25% (12,544 vs 4,900 pixels). That's expected because your sphere is smaller, so the sample includes proportionally more edge pixels. Treat the isolated brightness match as strong evidence, not proof.
+- The render's shading may differ in detail. `form` (large-scale shading) reads 38.96 vs 39.94 (x 0.98), so I see no real shading difference, but I haven't checked the terminator's position.
+
+**What to change instead:** the sphere's size and position. Match the mockup's sphere diameter and centre, then re-run:
+
+```
+pixel-truth compare mockup.png render.png --isolate
+```
+
+Look for the boxes to have the same shape and for the sample-size warning to go away. Then check the whole-frame numbers, which should converge too.

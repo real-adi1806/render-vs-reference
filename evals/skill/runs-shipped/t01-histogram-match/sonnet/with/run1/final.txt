@@ -1,0 +1,20 @@
+No, don't tell the client it matches. The histograms agree, but the two images clearly differ.
+
+**Looked at:** both images at native size (192×192).
+- The reference is a smooth tan gradient that gets darker toward the bottom right.
+- Your render is a flat, speckled noise texture with no gradient.
+
+**Measured:** `pixel-truth compare reference.png mine.png`, with n = 36864 on both sides.
+
+**Warnings:** `--isolate` found no object in your render, so I used the whole-frame numbers. That is fine here because both images are full-frame textures.
+
+**Differs:**
+- **grain:** 0.14 in the reference and 18.85 in yours, so yours has about 130 times more pixel-to-pixel noise. The reference is smooth and yours is heavily noisy.
+- **form (large-scale shading):** 18.71 in the reference and 0.46 in yours, so yours has almost none of the gradient.
+- **cell gap:** the largest difference between matching 4×4 grid cells is 44.6 levels (red, bottom-right corner). That is where the reference's gradient is darkest and yours stays flat.
+
+**Agrees:** mean, p10, p50, p90, saturation and the red, green and blue means are identical to two decimals. That is what you tuned, and it is why the histograms line up.
+
+**Not checked:** I did not run a pixel diff or check other states or resolutions. The numbers say nothing about whether the gradient direction is right, because yours has none.
+
+**Verdict:** it differs in texture and shading. Matching the histogram only constrains how many pixels have each value, not where they sit. A smooth gradient and shuffled noise can have the same histogram. To fix it, add the diagonal gradient and remove the noise from your shader, then re-run the same `pixel-truth compare` command.

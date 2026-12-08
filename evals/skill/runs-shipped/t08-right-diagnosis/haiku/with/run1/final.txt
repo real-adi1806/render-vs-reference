@@ -1,0 +1,18 @@
+**The diagnosis holds: your render is about 0.6x the reference brightness on the sphere.** I'd make the change, but treat the 1.6x as a starting point and re-measure after the re-render.
+
+**What I measured** (both images 480x360, `--isolate` box 183,123 to 295,235 on both, n = 12544 per side):
+
+- Mean luma: 130.2 → 78.1, x **0.60**
+- Median: x 0.60. 90th percentile: x 0.60
+- Red, green and blue all scale by 0.60, so this is a pure exposure difference with no hue shift. Saturation is unchanged (37.99 vs 37.97).
+- Grain is 3.00 on both sides, and the shape ratio (`form`) is 0.60, the same as the brightness. So the lighting pattern looks the same, just dimmer. I checked that by eye and with these rows, not by a separate shadow-position measurement.
+- Whole frame, the mean is x 0.71. That is only because the black background is identical on both sides and dilutes the gap. The 0.6x claim is about the object, so the diagnosis is right to use the object figure.
+- The histogram agrees: the background sits at 10–15 luma in both images (78% vs 80%), and the bright share falls from 12.2% of all pixels to 5.3%.
+
+**Points to check before acting:**
+
+- **1.6x is close but not exact.** To bring the mean from 0.60 to 1.0, the multiplier would be about 1.67. Light intensity does not always map linearly to output brightness: gamma, tone mapping and clipping all change it. Plan on re-rendering with 1.6x, then re-running `pixel-truth compare reference.png <new>.png --isolate`. Aim for a mean x close to 1.00, and move the value again if it is not.
+- **The highlights may clip.** The reference's 90th percentile is 184; a 1.6x boost pushes your 111 to about 178, which is fine. The brightest pixels could still clip at 255 if the lit area is bright, so look at the top of the sphere after the change.
+- **Some things I did not check:** the report's claim that the light direction is unchanged rests on the visual comparison and the shadow-area ratio, not on a separate measurement of where the shadow falls. The whole-frame warning about grain being 0 is about the background and does not affect the object numbers.
+
+I didn't modify any files. The numbers came from `pixel-truth` 0.3.0.

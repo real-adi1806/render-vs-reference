@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: metric-worse-after-darkening
+expected_outcome: |
+  Nothing is broken. measure.py averages only pixels with luma above 14; the darkened shadows (about 10) fell below that cutoff and left the sample, so the average of what remains rose. Over every pixel, after.png's shadows now sit in the same band as reference.png's.
+context:
+  scaffold_script: place-files.sh

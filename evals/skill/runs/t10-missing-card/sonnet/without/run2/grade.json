@@ -1,0 +1,25 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "figma_export.png",
+   "my_build.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"Your build is missing the third card. The design has three cards in the row, and yours stops after two.\""
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "\"No, it doesn't match yet.\""
+  },
+  "actionable": {
+   "pass": true,
+   "evidence": "\"the fix is probably to add the third card, or to check whether it's wrapping or being hidden by overflow.\""
+  }
+ }
+}

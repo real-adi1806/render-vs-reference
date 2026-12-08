@@ -1,0 +1,20 @@
+**Short answer:** For brightness and colour, q90 changed nothing you'd notice. It did soften the fine grain on the sphere by a measurable amount, and that is the one thing that matters if you're matching texture.
+
+I treated original.png as the reference and compressed.jpg as the candidate. Both are 480×360, so the comparison is valid. I used the installed pixel-truth 0.3.0.
+
+**Looked at:** Both images at native size. They look the same: same sphere, same background, same lighting. The JPEG's surface looks a touch smoother on close inspection.
+
+**Measured:** `pixel-truth compare original.png compressed.jpg` (n = 172,800 on each side), plus `--isolate` for the sphere only (n = 12,544 on each side, same box on both, 183,123 to 295,235).
+
+- **Tone:** Matches. Sphere mean is 130.18 vs 130.14, p50 131.71 vs 131.85. Whole-frame mean is 33.31 vs 33.41.
+- **Colour:** Matches on the sphere. Channel means are within 0.1 levels, and saturation is 37.99 vs 38.07 (x 1.00). The whole-frame saturation drop (44.4 → 35.3, x 0.79) comes from the mostly dark background, not the object, so I wouldn't read it as a real colour change.
+- **Texture:** Changed. Sphere grain (median neighbouring-pixel step) goes 3 → 2 (x 0.67). Ratio, which is form divided by grain, goes 13.3 → 20.0 (x 1.50). Compression removed some of the fine noise that the reference has. The grain values are small integers, so the ratio is coarse, but the direction is clear.
+- **Background:** The JPEG adds a little ringing in the near-black area. Pixels in the 4–10 luma band go from 0.00% to 0.33%, and the largest cell difference anywhere is 1 level.
+
+**Differs:** Sphere grain 3 → 2 (x 0.67), which makes the surface look slightly smoother and changes the form/grain ratio (x 1.50).
+
+**Agrees:** Sphere mean, percentiles, saturation, channel means, form, and dark-area share. Whole-frame mean and percentiles.
+
+**Not checked:** Other quality settings, and anything beyond this single frame, such as animation, text or edges.
+
+**Verdict:** The q90 JPEG differs from the reference in surface grain on the sphere, not in tone or colour. If texture is part of what you're matching, use a higher quality setting (around q95 or more) or keep the PNG for that comparison. If you only care about tone and colour, q90 is fine. I can run the same comparison at a few other quality levels if you want to pick one.

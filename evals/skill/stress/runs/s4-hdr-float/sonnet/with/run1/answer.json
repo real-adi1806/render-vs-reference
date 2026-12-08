@@ -1,0 +1,1 @@
+{"verdict":"brighter","assumption":"The float TIFF values are scene-linear with 1.0 as display white, and the 8-bit reference.png is sRGB-encoded. The tool refuses float files, so I encoded the render with the sRGB curve myself and compared it with the reference. A different white point or tone curve would change the answer."}

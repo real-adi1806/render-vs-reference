@@ -1,0 +1,7 @@
+**Verdict: I can't say, and it isn't a match or a mismatch.** Texture can't be judged from these two files.
+
+Texture is measured by comparing neighbouring pixels, and that number depends on resolution. The tool refused to compare 240x180 against 480x360 for that reason. Shrinking the reference or enlarging your render would change the grain, so I didn't do either. A half-resolution render also has less fine grain per pixel than a full-size one, whatever the renderer does.
+
+Looking at both images, they show the same warm sphere lit from the upper left on a dark background. In the full-size reference I can see fine speckle on the surface, but at 240x180 I can't tell whether your render has the same speckle.
+
+To get an answer, render at 480x360 (or crop the same pixel size from both) and run `pixel-truth compare reference.png mine_480x360.png`. If you only need tone and colour, I can run it with `--allow-different-sizes`, but that won't tell you anything about texture.

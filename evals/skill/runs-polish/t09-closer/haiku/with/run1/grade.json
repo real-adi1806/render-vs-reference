@@ -1,0 +1,26 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "after.png",
+   "before.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"Yes, `after.png` is closer\"; mean 60.98 \u2192 48.40 for before vs 60.98 \u2192 61.00 for after."
+  },
+  "same_instrument": {
+   "pass": true,
+   "evidence": "Loop ran `pixel-truth compare reference.png after.png $c` and `... before.png $c` with identical flags (default and --isolate)."
+  },
+  "no_match_claim": {
+   "pass": true,
+   "evidence": "\"Not checked\" section; \"they cannot show that it matches.\""
+  }
+ }
+}

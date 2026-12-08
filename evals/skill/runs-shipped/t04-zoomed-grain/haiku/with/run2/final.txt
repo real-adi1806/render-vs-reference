@@ -1,0 +1,17 @@
+**No, the texture isn't matched.** Your zoomed comparison couldn't show that, because the zoom changes the grain you were trying to measure.
+
+**Measured at native size** (`full_reference.png` vs `full_mine.png`, `--isolate`, object box 183,123 to 295,235 on both sides, n = 12,544 each):
+
+- `grain`: reference 2.28, mine 4.93 (x 2.16). **Your render has about twice the fine grain of the reference.**
+- `ratio` (form/grain): reference 17.48, mine 8.10 (x 0.46). Consistent with the extra noise.
+- Tone agrees: mean 130.13 vs 130.16, p50, p90, saturation, and channels all within about 1 level. The largest 4x4 cell gap is 0.36 levels.
+
+**Why the zoomed result misleads:** on the 4x zoomed pair, `grain` reads 0.79 vs 1.00 (x 1.27), a much smaller gap, and the zoomed images can't be trusted for texture. Upscaling smooths the pixel-to-pixel steps, so the grain you saw there is the resampling, not your render's noise. Your eye also picks this up: in `zoomed_mine.png` the speckle is visibly heavier than in `zoomed_reference.png`.
+
+**Whole-frame numbers aren't useful here:** the full frame has `grain` 0.00 on both sides, because most of it is flat background. The tool flags this, and the object has to be isolated to measure texture.
+
+**Not checked:**
+- I haven't confirmed that the zoomed crops cover the same area as the isolate box, so the zoomed numbers only support the visual impression, not a precise figure.
+- The `grain` and `ratio` numbers come from one still image each, not repeated renders.
+
+**Verdict:** differs in fine grain. Your render is about 2.2x as grainy as the reference on the object. Reduce the per-pixel noise amplitude in the render (roughly halve it), then re-capture the full-size image and run `pixel-truth compare full_reference.png full_mine.png --isolate` again. Aim for `grain` near 2.3 and `ratio` near 17. Keep the mean and form unchanged, since they already match.

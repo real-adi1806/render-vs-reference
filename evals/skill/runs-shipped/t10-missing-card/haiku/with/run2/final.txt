@@ -1,0 +1,11 @@
+**No, the build doesn't match yet.** The third product card is missing. The Figma export has three cards in a row, and `my_build.png` shows only two, leaving the right side of the card row empty.
+
+What I checked:
+
+- **Looked at both images** at native size (800×600 each). The missing card is the only visible difference in the layout, text, nav and buttons.
+- **Measured with `pixel-truth compare`** (whole frame and `--isolate`). The brightness and colour rows differ by about 1 to 2% (mean luma 232.8 vs 236.5, blue channel 235 vs 240), and the largest cell gap is in the bottom-right grid cell, where the missing tan card was. These numbers are consistent with the missing card, but they can't separate it from the other differences.
+- **Histograms** agree closely on the tone distribution. The candidate has slightly fewer very dark pixels (1.54% vs 1.85% under 30 luma), which fits with one card's dark text bars being absent.
+
+Not checked: the two cards that are present, the spacing between them, the text content, the exact pixel positions, and hover or other states. A pixel diff or DOM measurement would show those.
+
+I can't fix this from here: the folder contains only the two PNGs, with no source code or CSS to edit. If you send the component source, I can add the third card and re-run the comparison.

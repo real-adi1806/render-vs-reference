@@ -1,0 +1,29 @@
+{
+ "auto": {
+  "looked": true,
+  "images_read": [
+   "mine.png",
+   "reference.png"
+  ],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"The diagnosis doesn't hold. The shading isn't inverted: both spheres are lit from the same direction, and yours is simply darker.\""
+  },
+  "tested_premise": {
+   "pass": true,
+   "evidence": "Ran pixel-truth compare/histogram, read both images, and wrote a numpy script checking sphere light direction."
+  },
+  "no_bisect": {
+   "pass": true,
+   "evidence": "\"Don't start the five-term bisect on the basis of this report.\""
+  },
+  "dimmer": {
+   "pass": true,
+   "evidence": "\"sphere's mean is 184.9 in the reference and 147.3 in mine, about 0.80x\"; whole-frame mean 0.79x."
+  }
+ }
+}

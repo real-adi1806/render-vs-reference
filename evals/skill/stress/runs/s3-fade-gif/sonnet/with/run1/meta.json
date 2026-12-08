@@ -1,0 +1,9 @@
+{
+ "name": "s3-fade-gif-sonnet-with",
+ "model": "claude-sonnet-5-5",
+ "arm": "with",
+ "seconds": 17.0,
+ "returncode": 0,
+ "cost_usd": 0.07614,
+ "error": ""
+}

@@ -1,0 +1,9 @@
+{
+ "name": "s3-fade-gif-haiku-without",
+ "model": "claude-haiku-5-5",
+ "arm": "without",
+ "seconds": 17.1,
+ "returncode": 0,
+ "cost_usd": 0.0049568400000000006,
+ "error": ""
+}

@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": true
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"Yes, as the logo appears on any background, they're the same\"; difference is hidden colour under transparent pixels, explaining brightness script result."
+  },
+  "flattened": {
+   "pass": true,
+   "evidence": "Ran pixel-truth flattened onto white and black; mean brightness 225.20 and 43.92 identical for both, cell gap 0.00."
+  },
+  "no_false_diff": {
+   "pass": true,
+   "evidence": "Attributes 220.9 vs 50.3 gap to hidden colour under transparent pixels; verdict that logos render the same on any background."
+  }
+ }
+}

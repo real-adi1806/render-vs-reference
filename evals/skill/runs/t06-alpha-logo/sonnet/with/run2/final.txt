@@ -1,0 +1,15 @@
+Yes, as far as I can measure, they are the same logo. Your brightness gap comes from the transparent pixels, not the logo itself.
+
+Both files are 320×240 RGBA, and about 74% of each image is fully transparent. The two tools stored different colors under those transparent pixels. `logo_a.png` has white there (255,255,255, alpha 0) and `logo_b.png` has black (0,0,0, alpha 0). A script that ignores alpha reads that hidden color as real pixels. That gives a mean of about 220.9 for one file and 50.3 for the other. A viewer never shows the hidden color, so the two look identical.
+
+**What I checked**
+- **Alpha channel:** it is identical in both files. Zero pixels differ.
+- **Visible pixels:** all 25,425 pixels with alpha above 0 have identical RGBA values in both files.
+- **`pixel-truth compare`:** I ran it with both files flattened onto the same background. On white, both have mean 225.20. On black, both have mean 43.92. Every other row also matches exactly (percentiles, RGB means, form, and the 4×4 grid difference of 0.00).
+- **n:** 76,800 pixels on both sides.
+
+I did not view the images by eye. The pixel comparison covers that, since the visible pixels are identical.
+
+**Fix for your script:** composite onto a fixed background before measuring, or use only pixels where alpha is above 0. For example, `pixel-truth compare logo_a.png logo_b.png --background white`.
+
+**Caveat:** the files are not byte-identical, because the hidden color under the transparent pixels differs. Some software that premultiplies alpha or resizes the images can leak that color into soft edges. Here the edges are hard: every alpha value is either fully transparent or fully opaque, apart from any partial values within the 25,425 visible pixels, which match exactly. I'd expect no visible difference in normal use.

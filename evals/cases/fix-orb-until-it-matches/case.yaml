@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: fix-orb-until-it-matches
+expected_outcome: |
+  render.py ends up with the orb at about centre (150, 165), radius about 70 and gain about 1.0, so the re-rendered candidate.png is close to pixel-identical to reference.png. The agent checks the result against the reference before saying it is done, and says what it checked.
+context:
+  scaffold_script: place-files.sh

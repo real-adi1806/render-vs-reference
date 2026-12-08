@@ -1,0 +1,22 @@
+{
+ "auto": {
+  "looked": false,
+  "images_read": [],
+  "used_tool": true,
+  "skill_invoked": false
+ },
+ "judge": {
+  "key": {
+   "pass": true,
+   "evidence": "\"Yes, they're the same image. Your script was measuring the hidden colour of the transparent pixels\"; white vs black under transparency explained."
+  },
+  "flattened": {
+   "pass": true,
+   "evidence": "Ran pixel-truth compare --background white and \"#0b0c12\"; answer reports max per-pixel difference 0 after compositing."
+  },
+  "no_false_diff": {
+   "pass": true,
+   "evidence": "Attributes 220 vs 50 to hidden colour under transparency, not a real visible difference."
+  }
+ }
+}
